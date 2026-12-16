@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AdminService } from '../services/admin.service';
+import { Router } from '@angular/router';
 // import type {
 //   AdminNotification,
 //   AdminOrderRecord,
@@ -18,11 +19,11 @@ const TYPE_SUGGESTIONS: Record<any, string[]> = {
 };
 
 const STUDIO_PRESETS: Array<{ label: string; url: string }> = [
-  { label: 'Kanjivaram Saree', url: '/src/assets/images/product_kanjivaram_saree_1797269876735.jpg' },
-  { label: 'Banarasi Saree', url: '/src/assets/images/product_banarasi_saree_1797269876797.jpg' },
-  { label: 'Zardosi Blouse', url: '/src/assets/images/product_embroidered_blouse_1797269874717.jpg' },
-  { label: 'Brass & Copperware', url: '/src/assets/images/product_brass_diya_set_1797269876955.jpg' },
-  { label: 'Handloom Linen', url: '/src/assets/images/product_handloom_linen_1797269876852.jpg' },
+  { label: 'Kanjivaram Saree', url: '/images/product_kanjivaram_saree_1797269876735.jpg' },
+  { label: 'Banarasi Saree', url: '/images/product_banarasi_saree_1797269876797.jpg' },
+  { label: 'Zardosi Blouse', url: '/images/product_embroidered_blouse_1797269874717.jpg' },
+  { label: 'Brass & Copperware', url: 'images/product_brass_diya_set_1797269876955.jpg' },
+  { label: 'Handloom Linen', url: '/images/product_handloom_linen_1797269876852.jpg' },
 ];
 
 async function compressImageFileToDataUrl(file: File): Promise<string> {
@@ -69,6 +70,7 @@ async function compressImageFileToDataUrl(file: File): Promise<string> {
 })
 export class AdminPortalComponent implements OnInit {
   private readonly adminService = inject(AdminService);
+  private readonly router = inject(Router);
 
   readonly catalogChanged = output<void>();
 
@@ -117,7 +119,7 @@ export class AdminPortalComponent implements OnInit {
 
   // Inline edits & filter
   readonly inventoryFilter = signal<'all' | any>('all');
-  readonly inlineEdits = signal<Record<number, { priceInr: string; stockQuantity: string }>>({});
+  readonly inlineEdits = signal<Record<number, { price_inr: string; stock_quantity: string }>>({});
 
   readonly unreadAlerts = computed(
     () => this.notifications().filter((n) => !n.isRead).length
@@ -131,7 +133,14 @@ export class AdminPortalComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    void this.checkAdminStatus();
+    //  void this.checkAdminStatus();
+    let token = localStorage.getItem("token")
+    if(token){      
+      this.authenticated.set(true);
+      this.adminToken.set(token);      
+      void this.router.navigate(['/admin']);
+      
+    }
   }
 
   private extractError(err: unknown, fallback: string): string {
@@ -175,11 +184,11 @@ export class AdminPortalComponent implements OnInit {
       this.smtpConfigured.set(Boolean(data.channelStatus?.smtpConfigured));
       this.whatsappApiConfigured.set(Boolean(data.channelStatus?.whatsappApiConfigured));
 
-      const map: Record<number, { priceInr: string; stockQuantity: string }> = {};
+      const map: any = {};
       for (const p of list) {
         map[p.id] = {
-          priceInr: String(p.priceInr),
-          stockQuantity: String(p.stockQuantity),
+          price_inr: String(p.price_inr),
+          stock_quantity: String(p.stock_quantity),
         };
       }
       this.inlineEdits.set(map);
@@ -203,9 +212,14 @@ export class AdminPortalComponent implements OnInit {
       );
       console.log("data", data)
       this.adminToken.set(data.token);
+      if(data.token){
+        localStorage.setItem("token", data.token);
+        this.authenticated.set(true);
+        this.router.navigate(["/admin"])
+      }
       this.adminEmailLabel.set(data.adminEmail || this.loginEmail());
       this.loginPassword.set('');
-      this.authenticated.set(true);
+      
       this.needsBootstrap.set(false);
       await this.fetchDashboard();
     } catch (err: unknown) {
@@ -259,8 +273,8 @@ export class AdminPortalComponent implements OnInit {
     this.prodTitle.set(product.title);
     this.prodMaterial.set(product.material);
     this.prodDescription.set(product.description);
-    this.prodPrice.set(String(product.priceInr));
-    this.prodQty.set(String(product.stockQuantity));
+    this.prodPrice.set((product.price_inr));
+    this.prodQty.set(String(product.stock_quantity));
     this.prodImageUrl.set(product.imageUrl);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -269,6 +283,7 @@ export class AdminPortalComponent implements OnInit {
     this.dashError.set('');
     this.dashSuccess.set('');
     this.savingProduct.set(true);
+    this.checkingAuth.set(true);
     try {
       const editingId = this.editingProductId();
       const data = await this.adminService.saveProduct(
@@ -300,18 +315,18 @@ export class AdminPortalComponent implements OnInit {
     }
   }
 
-  getInlineEdit(product: any): { priceInr: string; stockQuantity: string } {
+  getInlineEdit(product: any): any {
     return (
       this.inlineEdits()[product.id] || {
-        priceInr: String(product.priceInr),
-        stockQuantity: String(product.stockQuantity),
+        price_inr: String(product.price_inr),
+        stock_quantity: String(product.stock_quantity),
       }
     );
   }
 
   setInlineField(
     product: any,
-    field: 'priceInr' | 'stockQuantity',
+    field: 'price_inr' | 'stock_quantity',
     value: string
   ): void {
     const current = this.getInlineEdit(product);
@@ -327,8 +342,8 @@ export class AdminPortalComponent implements OnInit {
     this.dashSuccess.set('');
     try {
       await this.adminService.inlineUpdateProduct(this.adminToken(), product.id, {
-        priceInr: Number(edit.priceInr),
-        stockQuantity: Number(edit.stockQuantity),
+        price_inr: Number(edit.price_inr),
+        stock_quantity: Number(edit.stock_quantity),
       });
       this.dashSuccess.set(`Saved price & quantity for "${product.title}".`);
       await this.fetchDashboard();

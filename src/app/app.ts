@@ -7,6 +7,8 @@ import { FormsModule } from '@angular/forms';
 import { StoreService } from './services/store.service';
 import { AuthPageComponent } from './components/auth-page.component';
 import { AdminPortalComponent } from './components/admin-portal.component';
+import { Nav } from './components/nav/nav';
+import { Footer } from './components/footer/footer';
 // import type {
 //   ActivePage,
 //   CartItem,
@@ -17,7 +19,7 @@ import { AdminPortalComponent } from './components/admin-portal.component';
 // } from './models/store.models';
 
 @Component({
-  imports: [RouterOutlet, CommonModule, FormsModule, AuthPageComponent, AdminPortalComponent ],
+  imports: [RouterOutlet, CommonModule, FormsModule, AuthPageComponent, AdminPortalComponent, Nav, Footer ],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

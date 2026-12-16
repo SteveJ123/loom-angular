@@ -1,8 +1,4 @@
-@if (checkingAuth()) {
-  <section class="max-w-[1200px] mx-auto px-6 py-16 text-center text-sm text-[#57534E]">
-    Verifying admin session...
-  </section>
-} @else if (!authenticated()) {
+ @if (!authenticated()) {
   <section class="max-w-xl mx-auto px-6 py-14">
     <div class="bg-white border border-[#E6E2DC] rounded-lg p-8 space-y-6">
       <div class="border-b border-[#E6E2DC] pb-4">
@@ -176,7 +172,7 @@
             <div class="grid grid-cols-3 gap-2">
               @for (cat of [
                 { id: 'saree', label: 'Saree' },
-                { id: 'blouse', label: 'Blouse' },
+                { id: 'blouse', label: 'Blouse Material' },
                 { id: 'household', label: 'Household' }
               ]; track cat.id) {
                 <button
@@ -244,6 +240,7 @@
                 class="w-full px-3 py-2 text-sm font-mono tabular-nums border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
               />
             </div>
+            
             <div>
               <label class="block text-xs font-medium text-[#18181B] mb-1">Quantity (Units) *</label>
               <input
@@ -362,7 +359,7 @@
                   [class]="inventoryFilter() === cat ? 'bg-white text-[#18181B] shadow-sm' : 'text-[#57534E]'"
                   class="px-2.5 py-1 text-xs font-medium rounded capitalize cursor-pointer"
                 >
-                  {{ cat === 'all' ? 'All' : cat === 'household' ? 'Household' : cat + 's' }}
+                  {{ cat === 'all' ? 'All' : cat === 'household' ? 'Household' : cat === 'saree' ? 'saree':  cat + ' materials' }}
                 </button>
               }
             </div>
@@ -380,7 +377,7 @@
                 <div class="p-4 flex flex-col sm:flex-row sm:items-center gap-4">
                   <div class="w-20 h-16 rounded overflow-hidden bg-[#F4F2EE] shrink-0">
                     <img
-                      [src]="product.imageUrl"
+                      [src]="product.image_url"
                       [alt]="product.title"
                       referrerPolicy="no-referrer"
                       class="w-full h-full object-cover"
@@ -401,12 +398,12 @@
 
                   <div class="flex flex-wrap items-center gap-2 shrink-0">
                     <label class="text-[11px] text-[#57534E]">
-                      ₹
+                      ₹{{getInlineEdit(product)}}
                       <input
                         type="number"
                         min="1"
-                        [ngModel]="getInlineEdit(product).priceInr"
-                        (ngModelChange)="setInlineField(product, 'priceInr', $event)"
+                        [ngModel]="getInlineEdit(product).price_inr"
+                        (ngModelChange)="setInlineField(product, 'price_inr', $event)"
                         class="ml-1 w-20 px-2 py-1 text-xs font-mono tabular-nums border border-[#D6D1C9] rounded"
                       />
                     </label>
@@ -415,8 +412,8 @@
                       <input
                         type="number"
                         min="0"
-                        [ngModel]="getInlineEdit(product).stockQuantity"
-                        (ngModelChange)="setInlineField(product, 'stockQuantity', $event)"
+                        [ngModel]="getInlineEdit(product).stock_quantity"
+                        (ngModelChange)="setInlineField(product, 'stock_quantity', $event)"
                         class="ml-1 w-16 px-2 py-1 text-xs font-mono tabular-nums border border-[#D6D1C9] rounded"
                       />
                     </label>

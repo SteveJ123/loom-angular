@@ -1,0 +1,65 @@
+<div class="flex flex-col bg-[#FAF9F7] text-[#18181B]">
+    <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E6E2DC]">
+    <div class="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <button
+        type="button"
+        (click)="navigateTo('home')"
+        class="font-display text-xl font-semibold text-[#18181B] cursor-pointer"
+      >
+        Kaveri Loom &amp; Living
+      </button>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <button
+          type="button"
+          (click)="navigateTo('home')"
+          [class]="activePage() === 'home' ? 'font-semibold text-[#6E1D2F]' : 'text-[#57534E] hover:text-[#18181B]'"
+          class="cursor-pointer"
+        >
+          Home
+        </button>
+        <button
+          type="button"
+          (click)="navigateTo('products')"
+          [class]="activePage() === 'products' ? 'font-semibold text-[#6E1D2F]' : 'text-[#57534E] hover:text-[#18181B]'"
+          class="cursor-pointer"
+        >
+          Products
+        </button>
+        <button
+          type="button"
+          (click)="navigateTo('about')"
+          [class]="activePage() === 'about' ? 'font-semibold text-[#6E1D2F]' : 'text-[#57534E] hover:text-[#18181B]'"
+          class="cursor-pointer"
+        >
+          About
+        </button>
+        <button
+          type="button"
+          (click)="navigateTo('contact')"
+          [class]="activePage() === 'contact' ? 'font-semibold text-[#6E1D2F]' : 'text-[#57534E] hover:text-[#18181B]'"
+          class="cursor-pointer"
+        >
+          Contact
+        </button>
+        <button
+          type="button"
+          (click)="navigateTo('adminlogin')"
+          [class]="activePage() === 'admin' ? 'font-semibold text-[#6E1D2F]' : 'text-[#57534E] hover:text-[#18181B]'"
+          class="cursor-pointer"
+        >
+          Admin
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        (click)="cartOpen.set(true)"
+        class="px-3.5 py-2 bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-medium rounded-md cursor-pointer whitespace-nowrap"
+      >
+        Bag ({{ cartCount() }})
+      </button>
+    </div>
+  </header>
+</div>

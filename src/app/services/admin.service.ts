@@ -1,13 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-// import type {
-//   AdminNotification,
-//   AdminOrderRecord,
-//   ContactInquiry,
-//   Product,
-//   ProductCategory,
-// } from '../models/store.models';
+
+import { environment } from '../../environments/environment';
 
 export interface AdminStatusResponse {
   authenticated?: boolean;
@@ -17,25 +12,13 @@ export interface AdminStatusResponse {
   claimedAdminEmail?: string;
 }
 
-// export interface AdminDashboardResponse {
-//   products?: Product[];
-//   orders?: AdminOrderRecord[];
-//   notifications?: AdminNotification[];
-//   inquiries?: ContactInquiry[];
-//   settings?: {
-//     adminEmail?: string;
-//     adminWhatsapp?: string;
-//   };
-//   channelStatus?: {
-//     smtpConfigured?: boolean;
-//     whatsappApiConfigured?: boolean;
-//   };
-// }
+
 
 @Injectable({ providedIn: 'root' })
 export class AdminService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:3000';
+  // private readonly baseUrl = 'http://localhost:3000';
+  private readonly baseUrl = environment.apiBaseUrl;
 
   private headers(adminToken?: string): HttpHeaders {
     let h = new HttpHeaders({ 'Content-Type': 'application/json' });
@@ -45,12 +28,12 @@ export class AdminService {
     return h;
   }
 
-  async getStatus(adminToken?: string): Promise<AdminStatusResponse> {
-    return firstValueFrom(
-      this.http.get<AdminStatusResponse>(`${this.baseUrl}/api/admin/status`, {
-        headers: this.headers(adminToken),
-      })
-    );
+  async getStatus(adminToken?: string): Promise<any> {
+    // return firstValueFrom(
+    //   this.http.get<AdminStatusResponse>(`${this.baseUrl}/api/admin/status`, {
+    //     headers: this.headers(adminToken),
+    //   })
+    // );
   }
 
   async bootstrapOrLogin(
@@ -103,7 +86,7 @@ export class AdminService {
   async inlineUpdateProduct(
     adminToken: string,
     productId: number,
-    patch: { priceInr: number; stockQuantity: number }
+    patch: { price_inr: number; stock_quantity: number }
   ): Promise<void> {
     await firstValueFrom(
       this.http.put(`${this.baseUrl}/api/admin/products/${productId}`, patch, {

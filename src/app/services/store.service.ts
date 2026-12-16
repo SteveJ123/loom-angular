@@ -2,11 +2,14 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 // import type { CustomerProfile, OrderRecord, Product } from '../models/store.models';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class StoreService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:3000';
+  // private readonly baseUrl = 'http://localhost:3000';
+  // private readonly baseUrl = 'https://apiloom.younghappyandhealthy.com/';
+  private readonly baseUrl = environment.apiBaseUrl;
 
   getSessionToken(): string {
     return localStorage.getItem('customer_session_token') || '';

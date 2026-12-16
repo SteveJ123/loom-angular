@@ -1,0 +1,18 @@
+<!-- Footer -->
+  <footer class="border-t border-[#E6E2DC] bg-white mt-12">
+    <div class="max-w-[1280px] mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#57534E]">
+      <p class="font-display text-base font-semibold text-[#18181B]">
+        Kaveri Loom &amp; Living
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <button type="button" (click)="navigateTo('home')" class="hover:text-[#18181B] cursor-pointer">Home</button>
+        <button type="button" (click)="navigateTo('products')" class="hover:text-[#18181B] cursor-pointer">Products</button>
+        <button type="button" (click)="navigateTo('about')" class="hover:text-[#18181B] cursor-pointer">About</button>
+        <button type="button" (click)="navigateTo('contact')" class="hover:text-[#18181B] cursor-pointer">Contact</button>
+        <button type="button" (click)="openAuthPage('signin')" class="hover:text-[#18181B] cursor-pointer">Sign In</button>
+        <button type="button" (click)="openAuthPage('signup')" class="hover:text-[#18181B] cursor-pointer">Sign Up</button>
+        <button type="button" (click)="navigateTo('admin')" class="hover:text-[#18181B] cursor-pointer">Admin</button>
+      </div>
+      <p>© 2026 Kaveri Loom &amp; Living</p>
+    </div>
+  </footer>

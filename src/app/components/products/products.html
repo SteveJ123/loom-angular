@@ -1,0 +1,174 @@
+<section class="max-w-[1280px] mx-auto px-6 py-10 space-y-8">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E6E2DC] pb-6">
+    <div>
+      <p class="text-xs uppercase tracking-wider text-[#57534E]">Complete Catalog</p>
+      <h1 class="mt-1 font-display text-4xl font-semibold text-[#18181B]">
+        Sarees, Blouses & Household Goods
+      </h1>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      @if (isCustomerSignedIn()) {
+        <button
+          type="button"
+          (click)="openAccount.emit()"
+          class="px-3.5 py-2 bg-white border border-[#D6D1C9] hover:border-[#18181B] text-xs font-medium text-[#18181B] rounded-md cursor-pointer whitespace-nowrap"
+        >
+          {{ customerEmailLabel() }}
+        </button>
+      } @else {
+        <button
+          type="button"
+          (click)="openAuth.emit('signin')"
+          class="px-3.5 py-2 bg-white border border-[#D6D1C9] hover:border-[#18181B] text-xs font-medium text-[#18181B] rounded-md cursor-pointer whitespace-nowrap"
+        >
+          Sign In
+        </button>
+        <button
+          type="button"
+          (click)="openAuth.emit('signup')"
+          class="px-3.5 py-2 bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-medium rounded-md cursor-pointer whitespace-nowrap"
+        >
+          Sign Up
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="inline-flex items-center gap-1 p-1 bg-[#EFECE6] rounded-lg self-start">
+      @for (tab of [
+        { id: 'all', label: 'All Products' },
+        { id: 'saree', label: 'Sarees' },
+        { id: 'blouse', label: 'Blouses' },
+        { id: 'household', label: 'Household' }
+      ]; track tab.id) {
+        <button
+          type="button"
+          (click)="onSelectCategory(tab.id)"
+          [class]="
+            categoryFilter() === tab.id
+              ? 'bg-white text-[#18181B] shadow-sm'
+              : 'text-[#57534E] hover:text-[#18181B]'
+          "
+          class="px-3.5 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </div>
+
+    <input
+      type="search"
+      [ngModel]="searchQuery()"
+      (ngModelChange)="searchQuery.set($event)"
+      placeholder="Search weave, type, material..."
+      class="w-full sm:w-72 px-3 py-2 text-sm bg-white border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+    />
+  </div>
+
+  @if (catalogError()) {
+    <div class="text-sm text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-md px-4 py-3">
+      {{ catalogError() }}
+    </div>
+  }
+
+  @if (loadingProducts()) {
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+        <div class="h-96 bg-[#EFECE6] rounded-lg animate-pulse border border-[#E6E2DC]"></div>
+      }
+    </div>
+  } @else if (filteredProducts().length === 0) {
+    <div class="bg-white border border-[#E6E2DC] rounded-lg p-12 text-center space-y-2">
+      <p class="font-display text-2xl text-[#18181B]">No matching products found</p>
+      <p class="text-sm text-[#57534E]">
+        Try clearing your search or switching product categories.
+      </p>
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      @for (product of filteredProducts(); track product.id) {
+        <article class="bg-white border border-[#E6E2DC] rounded-lg overflow-hidden flex flex-col hover:-translate-y-0.5 hover:shadow-md transition-all duration-150">
+          <button
+            type="button"
+            (click)="selectProduct.emit(product)"
+            class="aspect-[4/3] w-full bg-[#F4F2EE] overflow-hidden cursor-pointer text-left"
+          >
+            <img
+              [src]="product.imageUrl"
+              [alt]="product.title"
+              referrerPolicy="no-referrer"
+              class="w-full h-full object-cover"
+            />
+          </button>
+
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-[#57534E]">
+                {{ product.category }} · {{ product.productType }}
+              </p>
+              <h2 class="mt-1.5 text-base font-semibold text-[#18181B] leading-snug">
+                <button
+                  type="button"
+                  (click)="selectProduct.emit(product)"
+                  class="text-left hover:text-[#6E1D2F] cursor-pointer"
+                >
+                  {{ product.title }}
+                </button>
+              </h2>
+              @if (product.material) {
+                <p class="mt-1 text-xs text-[#57534E] line-clamp-1">{{ product.material }}</p>
+              }
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-[#E6E2DC] flex items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-base font-medium tabular-nums text-[#18181B]">
+                  ₹{{ product.priceInr | number : '1.0-0' }}
+                </p>
+                <p
+                  class="text-xs"
+                  [class]="
+                    product.stockQuantity <= 0
+                      ? 'text-[#B91C1C]'
+                      : product.stockQuantity <= 3
+                        ? 'text-[#92400E]'
+                        : 'text-[#57534E]'
+                  "
+                >
+                  {{ product.stockQuantity <= 0 ? 'Out of stock' : product.stockQuantity + ' in stock' }}
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  (click)="selectProduct.emit(product)"
+                  class="px-3 py-2 border border-[#D6D1C9] hover:border-[#18181B] text-xs font-medium text-[#18181B] rounded-md transition-colors cursor-pointer"
+                >
+                  Details
+                </button>
+                <button
+                  type="button"
+                  [disabled]="product.stockQuantity <= 0"
+                  (click)="onAddToBag(product)"
+                  class="px-3.5 py-2 bg-[#6E1D2F] hover:bg-[#541523] disabled:bg-[#D6D1C9] disabled:text-[#57534E] text-white text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  {{ product.stockQuantity <= 0 ? 'Sold Out' : 'Add to Bag' }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>
+```[cite: 8]
+
+### How to Use It
+* **In a route (`/products`):** Render `
+<!-- <app-products-catalog (addToCart)="handleAddToCart($event.product, $event.quantity)" (selectProduct)="selectedProduct.set($event)" /> -->
+`[cite: 8].
+* **Refreshing after admin updates:** Call `productsCatalogRef.loadProducts()` via `@ViewChild(ProductsCatalogComponent)` whenever products are added or edited in the admin module.

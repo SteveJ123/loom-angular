@@ -1,0 +1,525 @@
+
+<main class="flex-1">
+    <!-- HOME VIEW -->
+    @if (activePage() === 'home') {
+      <section class="max-w-[1280px] mx-auto px-6 pt-10 pb-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-5 flex flex-col justify-between py-4 lg:py-8">
+            <div class="space-y-5">
+              <p class="text-xs uppercase tracking-widest text-[#57534E]">
+                <!-- Handwoven Heritage · Chennai Atelier -->
+              </p>
+              <h1 class="font-display text-5xl sm:text-6xl font-semibold text-[#18181B] leading-[1.06]">
+                Heirloom Sarees, Tailored Blouses &amp; Living Objects
+              </h1>
+              <p class="text-base text-[#57534E] leading-relaxed max-w-md">
+                Curated Kanjivaram silks, Zardosi-embroidered blouses, and cast-brass household essentials crafted by master Indian artisans.
+              </p>
+            </div>
+
+            <div class="pt-8 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                (click)="navigateAndFilter('all')"
+                class="px-6 py-3 bg-[#6E1D2F] hover:bg-[#541523] text-white text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer"
+              >
+                Explore Collection →
+              </button>
+
+              @if (isCustomerSignedIn()) {
+                <button
+                  type="button"
+                  (click)="accountModalOpen.set(true)"
+                  class="px-4 py-3 border border-[#D6D1C9] hover:border-[#18181B] text-sm font-medium text-[#18181B] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  My Account
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  (click)="openAuthPage('signin')"
+                  class="px-4 py-3 border border-[#D6D1C9] hover:border-[#18181B] text-sm font-medium text-[#18181B] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  (click)="openAuthPage('signup')"
+                  class="px-4 py-3 bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  Sign Up
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="aspect-[16/9] lg:h-full w-full rounded-lg overflow-hidden bg-[#EFECE6] border border-[#E6E2DC]">
+              <img
+                src="/images/hero_silk_saree_atelier_1797269874945.jpg"
+                alt="Kanjivaram crimson and gold silk saree draped beside hammered brass vessel"
+                referrerPolicy="no-referrer"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Category Strip -->
+        <div class="mt-10 pt-8 border-t border-[#E6E2DC] grid grid-cols-1 md:grid-cols-3 gap-6">
+          <button
+            type="button"
+            (click)="navigateAndFilter('saree')"
+            class="text-left p-5 bg-white border border-[#E6E2DC] hover:border-[#6E1D2F] rounded-lg transition-colors cursor-pointer group"
+          >
+            <p class="text-xs uppercase tracking-wider text-[#57534E]">01 · Drapes</p>
+            <h2 class="mt-1 font-display text-2xl font-semibold text-[#18181B] group-hover:text-[#6E1D2F]">
+              Handwoven Sarees
+            </h2>
+            <p class="mt-1 text-sm text-[#57534E]">
+              Kanjivaram mulberry silk, Banarasi organza, and festive zari weaves.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            (click)="navigateAndFilter('blouse')"
+            class="text-left p-5 bg-white border border-[#E6E2DC] hover:border-[#6E1D2F] rounded-lg transition-colors cursor-pointer group"
+          >
+            <p class="text-xs uppercase tracking-wider text-[#57534E]">02 · Tailoring</p>
+            <h2 class="mt-1 font-display text-2xl font-semibold text-[#18181B] group-hover:text-[#6E1D2F]">
+              Embroidered Blouses
+            </h2>
+            <p className="mt-1 text-sm text-[#57534E]">
+              Ready-to-wear raw silk Zardosi, brocade, and cotton-lined cuts.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            (click)="navigateAndFilter('household')"
+            class="text-left p-5 bg-white border border-[#E6E2DC] hover:border-[#6E1D2F] rounded-lg transition-colors cursor-pointer group"
+          >
+            <p class="text-xs uppercase tracking-wider text-[#57534E]">03 · Living</p>
+            <h2 class="mt-1 font-display text-2xl font-semibold text-[#18181B] group-hover:text-[#6E1D2F]">
+              Household Essentials
+            </h2>
+            <p class="mt-1 text-sm text-[#57534E]">
+              Cast brass diyas, hammered copperware, and handloom dining linens.
+            </p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Featured Arrivals -->
+      <section class="max-w-[1280px] mx-auto px-6 py-12 border-t border-[#E6E2DC]">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-[#57534E]">Curated Edit</p>
+            <h2 class="mt-1 font-display text-3xl sm:text-4xl font-semibold text-[#18181B]">
+              Featured Arrivals
+            </h2>
+          </div>
+          <button
+            type="button"
+            (click)="navigateAndFilter('all')"
+            class="text-sm font-medium text-[#6E1D2F] hover:underline cursor-pointer"
+          >
+            View all products →
+          </button>
+        </div>
+
+        @if (loadingProducts()) {
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            @for (n of [1, 2, 3]; track n) {
+              <div class="h-96 bg-[#EFECE6] rounded-lg animate-pulse border border-[#E6E2DC]"></div>
+            }
+          </div>
+        } @else {
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            @for (product of featuredProducts(); track product.id) {
+              <article class="bg-white border border-[#E6E2DC] rounded-lg overflow-hidden flex flex-col hover:-translate-y-0.5 hover:shadow-md transition-all duration-150">
+                <button
+                  type="button"
+                  (click)="selectedProduct.set(product)"
+                  class="aspect-[4/3] w-full bg-[#F4F2EE] overflow-hidden cursor-pointer text-left"
+                >
+                  <img
+                    [src]="product.imageUrl"
+                    [alt]="product.title"
+                    referrerPolicy="no-referrer"
+                    class="w-full h-full object-cover"
+                  />
+                </button>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-[#57534E]">
+                      {{ product.category }} · {{ product.productType }}
+                    </p>
+                    <h3 class="mt-1.5 text-base font-semibold text-[#18181B] leading-snug">
+                      <button
+                        type="button"
+                        (click)="selectedProduct.set(product)"
+                        class="text-left hover:text-[#6E1D2F] cursor-pointer"
+                      >
+                        {{ product.title }}
+                      </button>
+                    </h3>
+                  </div>
+
+                  <div class="mt-5 pt-4 border-t border-[#E6E2DC] flex items-center justify-between gap-3">
+                    <div>
+                      <p class="font-mono text-base font-medium tabular-nums text-[#18181B]">
+                        ₹{{ product.priceInr | number : '1.0-0' }}
+                      </p>
+                      <p
+                        class="text-xs"
+                        [class]="product.stockQuantity <= 0 ? 'text-[#B91C1C]' : product.stockQuantity <= 3 ? 'text-[#92400E]' : 'text-[#57534E]'"
+                      >
+                        {{ product.stockQuantity <= 0 ? 'Out of stock' : product.stockQuantity + ' in stock' }}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      [disabled]="product.stockQuantity <= 0"
+                      (click)="handleAddToCart(product, 1)"
+                      class="px-4 py-2 bg-[#6E1D2F] hover:bg-[#541523] disabled:bg-[#D6D1C9] disabled:text-[#57534E] text-white text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      {{ product.stockQuantity <= 0 ? 'Sold Out' : 'Add to Bag' }}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+
+      <!-- Craftsmanship Story -->
+      <section class="max-w-[1280px] mx-auto px-6 py-14 border-t border-[#E6E2DC]">
+        <div class="bg-white border border-[#E6E2DC] rounded-lg p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <p class="text-xs uppercase tracking-wider text-[#57534E]">Direct From Looms</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-[#18181B]">
+              Authentic Craftsmanship With Live Atelier Inventory
+            </h2>
+            <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+              Every saree, tailored blouse, and household object in our catalog is stocked in small batches directly from weaver cooperatives and metalcraft guilds.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
+            <button
+              type="button"
+              (click)="navigateTo('about')"
+              class="px-5 py-2.5 border border-[#D6D1C9] hover:border-[#18181B] text-sm font-medium rounded-md transition-colors cursor-pointer"
+            >
+              Read Our Story
+            </button>
+            <button
+              type="button"
+              (click)="navigateTo('contact')"
+              class="px-5 py-2.5 bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-medium rounded-md transition-colors cursor-pointer"
+            >
+              Visit or Contact Us
+            </button>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- PRODUCTS CATALOG VIEW -->
+    @if (activePage() === 'products') {
+      <section class="max-w-[1280px] mx-auto px-6 py-10 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E6E2DC] pb-6">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-[#57534E]">Complete Catalog</p>
+            <h1 class="mt-1 font-display text-4xl font-semibold text-[#18181B]">
+              Sarees, Blouses &amp; Household Goods
+            </h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            @if (isCustomerSignedIn()) {
+              <button
+                type="button"
+                (click)="accountModalOpen.set(true)"
+                class="px-3.5 py-2 bg-white border border-[#D6D1C9] hover:border-[#18181B] text-xs font-medium text-[#18181B] rounded-md cursor-pointer whitespace-nowrap"
+              >
+                {{ customerEmailLabel() }}
+              </button>
+            } @else {
+              <button
+                type="button"
+                (click)="openAuthPage('signin')"
+                class="px-3.5 py-2 bg-white border border-[#D6D1C9] hover:border-[#18181B] text-xs font-medium text-[#18181B] rounded-md cursor-pointer whitespace-nowrap"
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                (click)="openAuthPage('signup')"
+                class="px-3.5 py-2 bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-medium rounded-md cursor-pointer whitespace-nowrap"
+              >
+                Sign Up
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="inline-flex items-center gap-1 p-1 bg-[#EFECE6] rounded-lg self-start">
+            @for (tab of [
+              { id: 'all', label: 'All Products' },
+              { id: 'saree', label: 'Sarees' },
+              { id: 'blouse', label: 'Blouses' },
+              { id: 'household', label: 'Household' }
+            ]; track tab.id) {
+              <button
+                type="button"
+                (click)="categoryFilter.set(tab.id)"
+                [class]="categoryFilter() === tab.id ? 'bg-white text-[#18181B] shadow-sm' : 'text-[#57534E] hover:text-[#18181B]'"
+                class="px-3.5 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              >
+                {{ tab.label }}
+              </button>
+            }
+          </div>
+
+          <input
+            type="search"
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+            placeholder="Search weave, type, material..."
+            class="w-full sm:w-72 px-3 py-2 text-sm bg-white border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+          />
+        </div>
+
+        @if (catalogError()) {
+          <div class="text-sm text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-md px-4 py-3">
+            {{ catalogError() }}
+          </div>
+        }
+
+        @if (loadingProducts()) {
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+              <div class="h-96 bg-[#EFECE6] rounded-lg animate-pulse border border-[#E6E2DC]"></div>
+            }
+          </div>
+        } @else if (filteredProducts().length === 0) {
+          <div class="bg-white border border-[#E6E2DC] rounded-lg p-12 text-center space-y-2">
+            <p class="font-display text-2xl text-[#18181B]">No matching products found</p>
+            <p class="text-sm text-[#57534E]">
+              Try clearing your search or switching product categories.
+            </p>
+          </div>
+        } @else {
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            @for (product of filteredProducts(); track product.id) {
+              <article class="bg-white border border-[#E6E2DC] rounded-lg overflow-hidden flex flex-col hover:-translate-y-0.5 hover:shadow-md transition-all duration-150">
+                ---<button
+                  type="button"
+                  (click)="selectedProduct.set(product)"
+                  class="aspect-[4/3] w-full bg-[#F4F2EE] overflow-hidden cursor-pointer text-left"
+                >
+                  <img
+                    [src]="product.image_url"
+                    [alt]="product.title"
+                    referrerPolicy="no-referrer"
+                    class="w-full h-full object-cover"
+                  />
+                </button>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-[#57534E]">
+                      {{ product.category }} · {{ product.productType }}
+                    </p>
+                    <h2 class="mt-1.5 text-base font-semibold text-[#18181B] leading-snug">
+                      <button
+                        type="button"
+                        (click)="selectedProduct.set(product)"
+                        class="text-left hover:text-[#6E1D2F] cursor-pointer"
+                      >
+                        {{ product.title }}
+                      </button>
+                    </h2>
+                    @if (product.material) {
+                      <p class="mt-1 text-xs text-[#57534E] line-clamp-1">{{ product.material }}</p>
+                    }
+                  </div>
+
+                  <div class="mt-5 pt-4 border-t border-[#E6E2DC] flex items-center justify-between gap-3">
+                    <div>
+                      <p class="font-mono text-base font-medium tabular-nums text-[#18181B]">
+                        ₹{{ product.price_inr | number : '1.0-0' }}
+                      </p>
+                      <p
+                        class="text-xs"
+                        [class]="product.stockQuantity <= 0 ? 'text-[#B91C1C]' : product.stockQuantity <= 3 ? 'text-[#92400E]' : 'text-[#57534E]'"
+                      >
+                        {{ product.stockQuantity <= 0 ? 'Out of stock' : product.stockQuantity + ' in stock' }}
+                      </p>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        (click)="selectedProduct.set(product)"
+                        class="px-3 py-2 border border-[#D6D1C9] hover:border-[#18181B] text-xs font-medium text-[#18181B] rounded-md transition-colors cursor-pointer"
+                      >
+                        Details
+                      </button>
+                      <button
+                        type="button"
+                        [disabled]="product.stockQuantity <= 0"
+                        (click)="handleAddToCart(product, 1)"
+                        class="px-3.5 py-2 bg-[#6E1D2F] hover:bg-[#541523] disabled:bg-[#D6D1C9] disabled:text-[#57534E] text-white text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        {{ product.stockQuantity <= 0 ? 'Sold Out' : 'Add to Bag' }}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    }
+
+    <!-- ABOUT VIEW -->
+    @if (activePage() === 'about') {
+      <section class="max-w-[1100px] mx-auto px-6 py-12 space-y-12">
+        <div class="max-w-2xl space-y-4">
+          <p class="text-xs uppercase tracking-wider text-[#57534E]">About Our House</p>
+          <h1 class="font-display text-4xl sm:text-5xl font-semibold text-[#18181B]">
+            From Heritage Pit Looms to Thoughtful Living Spaces
+          </h1>
+          <p class="text-base text-[#57534E] leading-relaxed">
+            Kaveri Loom &amp; Living brings together three enduring Indian household traditions: handwoven celebratory sarees, custom-finished silk blouses, and everyday brass, copper, and handloom homewares.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white border border-[#E6E2DC] rounded-lg p-6 space-y-2">
+            <p class="text-xs font-mono text-[#6E1D2F]">01</p>
+            <h2 class="font-display text-2xl font-semibold text-[#18181B]">
+              Kanchipuram &amp; Varanasi Weavers
+            </h2>
+            <p class="text-sm text-[#57534E] leading-relaxed">
+              Each saree is woven in limited runs using pure mulberry silk and tested zari borders.
+            </p>
+          </div>
+          <div class="bg-white border border-[#E6E2DC] rounded-lg p-6 space-y-2">
+            <p class="text-xs font-mono text-[#6E1D2F]">02</p>
+            <h2 class="font-display text-2xl font-semibold text-[#18181B]">
+              Atelier Blouse Tailoring
+            </h2>
+            <p class="text-sm text-[#57534E] leading-relaxed">
+              Lined with soft breathable cotton mulmul and finished with hand-worked Zardosi or brocade sleeves.
+            </p>
+          </div>
+          <div class="bg-white border border-[#E6E2DC] rounded-lg p-6 space-y-2">
+            <p class="text-xs font-mono text-[#6E1D2F]">03</p>
+            <h2 class="font-display text-2xl font-semibold text-[#18181B]">
+              Crafted Household Goods
+            </h2>
+            <p class="text-sm text-[#57534E] leading-relaxed">
+              Cast-brass temple diyas, hammered copper carafes, and handloom dining linens built to last.
+            </p>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- CONTACT VIEW -->
+    @if (activePage() === 'contact') {
+      <section class="max-w-[1100px] mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-[#57534E]">Get in Touch</p>
+              <h1 class="mt-1 font-display text-4xl font-semibold text-[#18181B]">
+                Contact Our Studio
+              </h1>
+              <p class="mt-2 text-sm text-[#57534E] leading-relaxed">
+                Questions about saree weave provenance, custom blouse sizing, or bulk household gifting?
+              </p>
+            </div>
+
+            <div class="bg-white border border-[#E6E2DC] rounded-lg p-6 space-y-4 text-sm">
+              <div>
+                <p class="font-medium text-[#18181B]">Boutique &amp; Dispatch Atelier</p>
+                <p class="text-[#57534E]">14 Luz Church Road, Mylapore, Chennai 600004</p>
+              </div>
+              <div>
+                <p class="font-medium text-[#18181B]">Phone &amp; WhatsApp</p>
+                <p class="font-mono text-[#57534E]">+91 98400 00000</p>
+              </div>
+              <div>
+                <p class="font-medium text-[#18181B]">Email</p>
+                <p class="text-[#57534E]">jjanardhan@gmail.com</p>
+              </div>
+            </div>
+          </div>
+
+        
+        </div>
+      </section>
+    }
+
+    <!-- AUTH PLACEHOLDER VIEW -->
+    @if (activePage() === 'auth') {
+      <section >
+        <!-- <div class="bg-white border border-[#E6E2DC] rounded-lg p-6 space-y-4">
+          <p class="text-xs uppercase tracking-wider text-[#57534E]">
+            {{ authMode() === 'signup' ? 'Create Customer Account' : 'Customer Sign In' }}
+          </p>
+          <h1 class="font-display text-3xl font-semibold text-[#18181B]">
+            {{ authMode() === 'signup' ? 'Join Kaveri Loom' : 'Welcome Back' }}
+          </h1>
+          <p class="text-sm text-[#57534E]">
+            Connect your Sign In / Sign Up component to <code>/api/auth/signin</code> and <code>/api/auth/signup</code>.
+          </p>
+          <div class="flex gap-2 pt-2">
+            <button
+              type="button"
+              (click)="authMode.set(authMode() === 'signin' ? 'signup' : 'signin')"
+              class="px-3.5 py-2 border border-[#D6D1C9] text-xs font-medium rounded-md cursor-pointer"
+            >
+              Switch to {{ authMode() === 'signin' ? 'Sign Up' : 'Sign In' }}
+            </button>
+            <button
+              type="button"
+              (click)="navigateTo('products')"
+              class="px-3.5 py-2 bg-[#18181B] text-white text-xs font-medium rounded-md cursor-pointer"
+            >
+              Back to Catalog
+            </button>
+          </div>
+        </div> -->
+        <!-- <app-auth-page   
+   
+    (back)="authFromCheckout.set(false); activePage.set('products')"
+  /> -->
+      </section>
+    }
+
+    <!-- ADMIN PLACEHOLDER VIEW -->
+    @if (activePage() === 'admin') {
+      <section class="max-w-[1280px] mx-auto px-6 py-12">
+        <div class="bg-white border border-[#E6E2DC] rounded-lg p-8 space-y-3">
+          <!-- <p class="text-xs uppercase tracking-wider text-[#57534E]">Studio Management</p>
+          <h1 class="font-display text-3xl font-semibold text-[#18181B]">Admin Portal</h1> -->
+          <!-- <p class="text-sm text-[#57534E]">
+            Wire your admin dashboard component here to call <code>/api/admin/login</code>, <code>/api/admin/dashboard</code>, and product/order endpoints.
+          </p> -->
+          <!-- (catalogChanged)="loadProducts()"  -->
+          <app-admin-portal />
+        </div>
+      </section>
+    }
+  </main>
