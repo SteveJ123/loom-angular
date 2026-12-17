@@ -13,32 +13,32 @@ import { Admininventory } from './components/admin/admininventory/admininventory
 export const routes: Routes = [
     {
     path: '',
-    title: 'Kaveri Loom & Living — Handwoven Heritage & Living Objects',
+    title: 'CVR Fashion Club — Handwoven Heritage & Living Objects',
     component: Home
   },
   {
     path: 'products',    
-    title: 'Products — Kaveri Loom & Living',
+    title: 'Products — CVR Fashion Club',
     component: Products
   },
   {
     path: 'about',    
-    title: 'About — Kaveri Loom & Living',
+    title: 'About — CVR Fashion Club',
     component: About
   },
   {
     path: 'contact',    
-    title: 'Contact — Kaveri Loom & Living',
+    title: 'Contact — CVR Fashion Club',
     component: Contact
   },
   {
     path: 'adminlogin',    
-    title: 'Admin Portal — Kaveri Loom & Living',
+    title: 'Admin Portal — CVR Fashion Club',
     component: AdminPortalComponent   
   },
   {
     path: 'admin',    
-    title: 'Admin Portal — Kaveri Loom & Living',
+    title: 'Admin Portal — CVR Fashion Club',
     component: Adminlayout,
     children: [
       { path: '', redirectTo: 'products', pathMatch: 'full' },

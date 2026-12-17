@@ -1,41 +1,110 @@
- <section class="max-w-[1100px] mx-auto px-6 py-12 space-y-12">
-        <div class="max-w-2xl space-y-4">
-          <p class="text-xs uppercase tracking-wider text-[#57534E]">About Our House</p>
-          <h1 class="font-display text-4xl sm:text-5xl font-semibold text-[#18181B]">
-            From Heritage Pit Looms to Thoughtful Living Spaces
-          </h1>
-          <p class="text-base text-[#57534E] leading-relaxed">
-            Kaveri Loom &amp; Living brings together three enduring Indian household traditions: handwoven celebratory sarees, custom-finished silk blouses, and everyday brass, copper, and handloom homewares.
+<section class="max-w-[1280px] mx-auto px-6 pt-10 pb-14 space-y-12">
+  <!-- Top Editorial Split (Matches Home Hero) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+    <div class="lg:col-span-6 flex flex-col justify-between py-2 lg:py-6">
+      <div class="space-y-4">
+        <p class="text-xs uppercase tracking-widest text-[#57534E]">
+          About Our House · 14 Luz Church Road, Chennai
+        </p>
+        <h1 class="font-display text-4xl sm:text-5xl font-semibold text-[#18181B] leading-[1.08]">
+          Handwoven Sarees, Custom Blouses & Home Essentials
+        </h1>
+        <p class="text-base text-[#57534E] leading-relaxed">
+          CVR Fashion Club brings together handwoven celebratory sarees, custom-finished
+          embroidered silk blouses, and enduring brass, copper, and handloom homewares crafted in
+          small batches.
+        </p>
+        <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+          Every blouse is planned around your saree border, neckline preference, and fit—combining
+          precision embroidery with soft cotton mulmul lining and finished sleeve details.
+        </p>
+      </div>
+
+      <div class="pt-8 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          (click)="exploreCategory.emit('blouse')"
+          class="px-6 py-3 bg-[#6E1D2F] hover:bg-[#541523] text-white text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer"
+        >
+          Explore Blouses →
+        </button>
+        <button
+          type="button"
+          (click)="navigate.emit('contact')"
+          class="px-5 py-3 border border-[#D6D1C9] hover:border-[#18181B] text-sm font-medium text-[#18181B] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+        >
+          Contact Our Studio
+        </button>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      <div class="grid grid-cols-2 gap-4 h-full">
+        <div class="aspect-[4/3] lg:aspect-auto rounded-lg overflow-hidden bg-[#EFECE6] border border-[#E6E2DC]">
+          <img
+            src="/images/bluse_1.jpg"
+            alt="Maroon silk blouse with gold and white floral embroidery and tassels"
+            referrerPolicy="no-referrer"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="aspect-[4/3] lg:aspect-auto rounded-lg overflow-hidden bg-[#EFECE6] border border-[#E6E2DC]">
+          <img
+            src="/images/bluse_2.jpg"
+            alt="Emerald green blouse with brocade sleeves, mirror work, and tassels"
+            referrerPolicy="no-referrer"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Column Craftsmanship Strip (Matches Home Category Cards) -->
+  <div class="pt-10 border-t border-[#E6E2DC] grid grid-cols-1 md:grid-cols-3 gap-6">
+    @for (pillar of pillars; track pillar.code) {
+      <article class="bg-white border border-[#E6E2DC] rounded-lg overflow-hidden flex flex-col">
+        <div class="aspect-[4/3] w-full bg-[#F4F2EE] overflow-hidden border-b border-[#E6E2DC]">
+          <img
+            [src]="pillar.imageUrl"
+            [alt]="pillar.imageAlt"
+            referrerPolicy="no-referrer"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="p-6 flex-1 space-y-2">
+          <p class="text-xs font-mono text-[#6E1D2F]">{{ pillar.code }}</p>
+          <h2 class="font-display text-2xl font-semibold text-[#18181B]">
+            {{ pillar.title }}
+          </h2>
+          <p class="text-sm text-[#57534E] leading-relaxed">
+            {{ pillar.description }}
           </p>
         </div>
+      </article>
+    }
+  </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-white border border-[#E6E2DC] rounded-lg p-6 space-y-2">
-            <p class="text-xs font-mono text-[#6E1D2F]">01</p>
-            <h2 class="font-display text-2xl font-semibold text-[#18181B]">
-              Kanchipuram &amp; Varanasi Weavers
-            </h2>
-            <p class="text-sm text-[#57534E] leading-relaxed">
-              Each saree is woven in limited runs using pure mulberry silk and tested zari borders.
-            </p>
-          </div>
-          <div class="bg-white border border-[#E6E2DC] rounded-lg p-6 space-y-2">
-            <p class="text-xs font-mono text-[#6E1D2F]">02</p>
-            <h2 class="font-display text-2xl font-semibold text-[#18181B]">
-              Atelier Blouse Tailoring
-            </h2>
-            <p class="text-sm text-[#57534E] leading-relaxed">
-              Lined with soft breathable cotton mulmul and finished with hand-worked Zardosi or brocade sleeves.
-            </p>
-          </div>
-          <div class="bg-white border border-[#E6E2DC] rounded-lg p-6 space-y-2">
-            <p class="text-xs font-mono text-[#6E1D2F]">03</p>
-            <h2 class="font-display text-2xl font-semibold text-[#18181B]">
-              Crafted Household Goods
-            </h2>
-            <p class="text-sm text-[#57534E] leading-relaxed">
-              Cast-brass temple diyas, hammered copper carafes, and handloom dining linens built to last.
-            </p>
-          </div>
-        </div>
-      </section>
+  <!-- Bottom Callout Banner (Matches Home Craftsmanship Story) -->
+  <div class="bg-white border border-[#E6E2DC] rounded-lg p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <div class="lg:col-span-8 space-y-2">
+      <p class="text-xs uppercase tracking-wider text-[#57534E]">Small-Batch Atelier</p>
+      <h2 class="font-display text-3xl font-semibold text-[#18181B]">
+        Custom Necklines, Sleeve Lengths & Palette Matching
+      </h2>
+      <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+        Bring a specific saree shade or occasion timeline—we help pair motifs, borders, and finishes
+        for bridal wear, festive gifting, and everyday elegance.
+      </p>
+    </div>
+    <div class="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
+      <button
+        type="button"
+        (click)="exploreCategory.emit('all')"
+        class="px-5 py-2.5 bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-medium rounded-md transition-colors cursor-pointer"
+      >
+        Browse Full Catalog
+      </button>
+    </div>
+  </div>
+</section>

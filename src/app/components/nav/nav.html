@@ -2,13 +2,26 @@
     <!-- Top Navigation -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E6E2DC]">
     <div class="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
-      <button
+      <!-- <button
         type="button"
         (click)="navigateTo('home')"
         class="font-display text-xl font-semibold text-[#18181B] cursor-pointer"
       >
         Kaveri Loom &amp; Living
-      </button>
+      </button> -->
+      <button
+  type="button"
+  (click)="navigateTo('home')"
+  aria-label="CVR Fashion Club Home"
+  class="flex items-center gap-2.5 cursor-pointer group focus:outline-none"
+>
+  <img
+    src="/images/logo.jpeg"
+    alt="CVR Fashion Club logo"
+    class="h-8 w-8 sm:h-9 sm:w-9 object-contain transition-transform duration-200 group-hover:scale-105"
+  />
+  
+</button>
 
       <nav class="hidden md:flex items-center gap-6 text-sm">
         <button
