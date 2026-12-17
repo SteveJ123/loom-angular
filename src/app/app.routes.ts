@@ -7,6 +7,7 @@ import { AdminPortalComponent } from './components/admin-portal.component';
 import { Adminlayout } from './components/admin/adminlayout/adminlayout';
 import { Adminproduct } from './components/admin/adminproduct/adminproduct';
 import { Admininventory } from './components/admin/admininventory/admininventory';
+import { ProductDetails } from './components/product-details/product-details';
 
 
 
@@ -20,6 +21,11 @@ export const routes: Routes = [
     path: 'products',    
     title: 'Products — CVR Fashion Club',
     component: Products
+  },
+  {
+    path: 'products/:id',    
+    title: 'Products — CVR Fashion Club',
+    component: ProductDetails
   },
   {
     path: 'about',    

@@ -2,6 +2,7 @@ import { Component, OnInit, computed, inject, input, output, signal } from '@ang
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { StoreService } from '../../services/store.service';
+import { Router } from '@angular/router';
 
 export type ProductCategoryFilter = 'all' | 'saree' | 'blouse' | 'household';
 
@@ -27,6 +28,7 @@ export interface StoreProductItem {
 })
 export class Products {
     private readonly storeService = inject(StoreService);
+     private router = inject(Router);
 
   // Optional initial category from parent/route
   readonly initialCategory = input<ProductCategoryFilter>('all');
@@ -111,5 +113,11 @@ export class Products {
       return;
     }
     this.addToCart.emit({ product, quantity: 1 });
+  }
+
+  onViewDetails(product: any): void {
+    this.router.navigate(['/products', product.id], {
+      state: { product }
+    });
   }
 }
