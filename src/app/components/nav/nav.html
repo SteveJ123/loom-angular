@@ -68,7 +68,8 @@
 
       <button
         type="button"
-        (click)="cartOpen.set(true)"
+        /* (click)="cartOpen.set(true)" */
+        (click)="navigateTo('cart')"
         class="px-3.5 py-2 bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-medium rounded-md cursor-pointer whitespace-nowrap"
       >
         Bag ({{ cartCount() }})

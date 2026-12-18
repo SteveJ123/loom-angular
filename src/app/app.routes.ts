@@ -8,6 +8,7 @@ import { Adminlayout } from './components/admin/adminlayout/adminlayout';
 import { Adminproduct } from './components/admin/adminproduct/adminproduct';
 import { Admininventory } from './components/admin/admininventory/admininventory';
 import { ProductDetails } from './components/product-details/product-details';
+import { Cart } from './components/cart/cart';
 
 
 
@@ -41,6 +42,11 @@ export const routes: Routes = [
     path: 'adminlogin',    
     title: 'Admin Portal — CVR Fashion Club',
     component: AdminPortalComponent   
+  },
+  {
+    path: 'cart',
+    title: 'Cart',
+    component: Cart
   },
   {
     path: 'admin',    

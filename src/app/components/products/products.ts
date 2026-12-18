@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { StoreService } from '../../services/store.service';
 import { Router } from '@angular/router';
+import { CartService } from '../../services/cart.service';
 
 export type ProductCategoryFilter = 'all' | 'saree' | 'blouse' | 'household';
 
@@ -28,6 +29,7 @@ export interface StoreProductItem {
 })
 export class Products {
     private readonly storeService = inject(StoreService);
+    private readonly cart = inject(CartService);
      private router = inject(Router);
 
   // Optional initial category from parent/route
@@ -112,7 +114,8 @@ export class Products {
     if (product.stockQuantity <= 0) {
       return;
     }
-    this.addToCart.emit({ product, quantity: 1 });
+    // this.addToCart.emit({ product, quantity: 1 });
+    this.cart.addItem(product, 1);
   }
 
   onViewDetails(product: any): void {
