@@ -68,7 +68,7 @@ export class AdminService {
       description: string;
       priceInr: number;
       stockQuantity: number;
-      imageUrl: string;
+      imageUrl: string;      
     },
     editingId: number | null
   ): Promise<{ product: any }> {

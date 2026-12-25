@@ -18,6 +18,7 @@ export interface StoreProductItem {
   stockQuantity: number;
   imageUrl: string;
   isActive: boolean;
+  cloth_length: any;
 }
 
 
@@ -50,19 +51,50 @@ export class Products {
   readonly categoryFilter = signal<ProductCategoryFilter>('all');
   readonly searchQuery = signal<string>('');
 
+  // readonly filteredProducts = computed(() => {
+    
+  //   const cat = this.categoryFilter();
+  //   const q = this.searchQuery().trim().toLowerCase();
+
+  //   return this.products().filter((p) => {
+  //     const matchesCat = cat === 'all' || p.category === cat;
+  //     const matchesSearch =
+  //       !q ||
+  //       p.title.toLowerCase().includes(q) ||
+  //       p.productType.toLowerCase().includes(q) ||
+  //       p.material.toLowerCase().includes(q) ||
+  //       p.category.toLowerCase().includes(q);
+  //     return matchesCat && matchesSearch;
+  //   });
+  // });
+
   readonly filteredProducts = computed(() => {
     const cat = this.categoryFilter();
     const q = this.searchQuery().trim().toLowerCase();
+    const length = this.lengthFilter();
+    const priceRange = this.priceFilter();
 
     return this.products().filter((p) => {
       const matchesCat = cat === 'all' || p.category === cat;
+
       const matchesSearch =
         !q ||
         p.title.toLowerCase().includes(q) ||
         p.productType.toLowerCase().includes(q) ||
         p.material.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q);
-      return matchesCat && matchesSearch;
+
+      const normalizedLength = (p.cloth_length || '').trim().toLowerCase();
+      const matchesLength = length === 'all' || normalizedLength === length;
+
+      const price = Number(p.priceInr) || 0;
+      const matchesPrice =
+        priceRange === 'all' ||
+        (priceRange === 'under-1000' && price < 1000) ||
+        (priceRange === '1000-2500' && price >= 1000 && price <= 2500) ||
+        (priceRange === 'above-2500' && price > 2500);
+
+      return matchesCat && matchesSearch && matchesLength && matchesPrice;
     });
   });
 
@@ -73,7 +105,7 @@ export class Products {
     void this.loadProducts();
   }
 
-  private normalizeProduct(row: any): StoreProductItem {
+  private normalizeProduct(row: any): any {
     return {
       id: Number(row.id),
       title: String(row.title ?? ''),
@@ -85,6 +117,7 @@ export class Products {
       stockQuantity: Number(row.stockQuantity ?? row.stock_quantity ?? 0),
       imageUrl: String(row.imageUrl ?? row.image_url ?? ''),
       isActive: Boolean(row.isActive ?? row.is_active ?? 1),
+      cloth_length: String(row.clothLength ?? row.cloth_length ?? ''),
     };
   }
 
@@ -95,6 +128,7 @@ export class Products {
     try {
       const rows = await this.storeService.fetchProducts();
       const list = Array.isArray(rows) ? rows : [];
+      console.log("list", list)
       this.products.set(list.map((row) => this.normalizeProduct(row)));
     } catch (err: unknown) {
       const msg =
@@ -123,4 +157,15 @@ export class Products {
       state: { product }
     });
   }
+
+ 
+
+readonly lengthFilter = signal<any>('all');
+readonly priceFilter = signal<any>('all');
+
+resetFilters(): void {
+  this.searchQuery.set('');
+  this.lengthFilter.set('all');
+  this.priceFilter.set('all');
+}
 }
