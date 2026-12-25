@@ -191,7 +191,7 @@
                   type="button"
                   [disabled]="product.stockQuantity <= 0"
                   (click)="onAddToBag(product)"
-                  class="cursor-pointer whitespace-nowrap rounded-xl bg-terracotta-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-terracotta-700 disabled:bg-warm-200 disabled:text-warm-800/60"
+                  class="cursor-pointer border border-warm-200 whitespace-nowrap rounded-xl bg-terracotta-600 px-3.5 py-2 text-xs font-semibold text-black transition hover:bg-terracotta-700 disabled:bg-warm-200 disabled:text-warm-800/60"
                 >
                   {{ product.stockQuantity <= 0 ? 'Sold Out' : 'Buy Now' }}
                 </button>

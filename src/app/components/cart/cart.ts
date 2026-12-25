@@ -22,4 +22,8 @@ export class Cart {
       this.router.navigate(['/products']);
     }
   }
+
+  proceedToCheckout(): void {
+    this.router.navigate(['/checkout']);
+  }
 }
