@@ -101,6 +101,7 @@ export class Adminproduct {
     this.editingProductId.set(product.id);
     this.prodCategory.set('blouse');
     this.prodType.set(product.productType ?? product.product_type ?? '');
+    this.prodColor.set(product.color ?? product.product_color ?? '');
     this.prodClothLength.set(
       product.clothLength === '0.5m' || product.cloth_length === '0.5m' ? '0.5m' : '1m'
     );
