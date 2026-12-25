@@ -35,6 +35,42 @@ export class StoreService {
     return res.products ?? [];
   }
 
+  async fetchProductById(id: number): Promise<any | null> {
+    const numericId = Number(id);
+    if (!Number.isInteger(numericId) || numericId <= 0) {
+      return null;
+    }
+    try {
+      const res = await firstValueFrom(
+        this.http.get<{ product?: any } | any>(`${this.baseUrl}/api/admin/products/${numericId}`)
+      );
+      return res?.product ?? res ?? null;
+    } catch (err: any) {
+      if (err?.status === 404) {
+        return null;
+      }
+      throw err;
+    }
+  }
+
+  async fetchProductsByTitle(title: string, excludeId?: number): Promise<any[]> {
+    const trimmed = String(title ?? '').trim();
+    if (!trimmed) {
+      return [];
+    }
+
+    const params: Record<string, string> = { title: trimmed };
+    if (excludeId !== undefined && Number.isInteger(Number(excludeId)) && Number(excludeId) > 0) {
+      params['excludeId'] = String(Number(excludeId));
+    }
+
+    const res = await firstValueFrom(
+      this.http.get<{ products?: any[] }>(`${this.baseUrl}/api/products/by-title`, { params })
+    );
+    return res?.products ?? [];
+  }
+
+
   async fetchMe(): Promise<{ user: any | null; orders: any[] }> {
     const res = await firstValueFrom(
       this.http.get<{ user?: any | null; orders?: any[] }>(

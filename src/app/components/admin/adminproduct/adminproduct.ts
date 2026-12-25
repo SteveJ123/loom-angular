@@ -43,6 +43,7 @@ export class Adminproduct {
 
   readonly productSaved = output<SavedProduct>();
 
+  readonly prodFeatured = signal(false);
   readonly editingProductId = signal<string | number | null>(null);
   readonly prodCategory = signal<ProductCategory>('blouse');
   readonly prodType = signal('');
@@ -99,6 +100,7 @@ export class Adminproduct {
 
   populateFormForEdit(product: any): void {
     this.editingProductId.set(product.id);
+    this.prodFeatured.set(!!(product.isFeatured ?? product.is_featured));
     this.prodCategory.set('blouse');
     this.prodType.set(product.productType ?? product.product_type ?? '');
     this.prodColor.set(product.color ?? product.product_color ?? '');
@@ -141,7 +143,7 @@ export class Adminproduct {
     reader.readAsDataURL(file);
   }
 
-  loadProductForEdit(product: SavedProduct): void {
+  loadProductForEdit(product: any): void {
     this.editingProductId.set(product.id);
     this.prodCategory.set('blouse');
     this.prodType.set(product.productType);
@@ -154,6 +156,8 @@ export class Adminproduct {
     this.prodImageUrl.set(product.image_url || DEFAULT_BLOUSE_IMAGE);
     this.formError.set(null);
     this.formSuccess.set(null);
+    this.prodFeatured.set(!!product.isFeatured);
+    this.prodColor.set((product as any).color ?? '');
   }
 
   resetProductForm(): void {
@@ -168,6 +172,8 @@ export class Adminproduct {
     this.prodDescription.set('');
     this.prodImageUrl.set(DEFAULT_BLOUSE_IMAGE);
     this.formError.set(null);
+    this.prodFeatured.set(false);
+    this.prodColor.set('');
   }
 
   async handleSaveProduct(): Promise<void> {
@@ -206,7 +212,8 @@ export class Adminproduct {
       priceInr: price,
       stockQuantity: qty,
       imageUrl: this.prodImageUrl().trim(),
-      color: color
+      color: color,
+      isFeatured: this.prodFeatured(),
     };
 
     try {

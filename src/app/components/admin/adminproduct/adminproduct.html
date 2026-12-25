@@ -169,6 +169,17 @@
       ></textarea>
     </div>
 
+    <label class="flex cursor-pointer items-center gap-3 rounded-[8px] border border-[#dddddd] p-4">
+  <input
+    type="checkbox"
+    name="prodFeatured"
+    [ngModel]="prodFeatured()"
+    (ngModelChange)="prodFeatured.set($event)"
+    class="h-5 w-5 accent-[#E11A45]"
+  />
+  <span class="text-[14px] font-medium">Show in Featured Maggam Blouse Pieces</span>
+</label>
+
     <div class="space-y-2.5">
       <label class="block text-[14px] font-medium leading-[1.29] text-[#222222]">
         Blouse Photo (Upload File or Choose Studio Preset) *
