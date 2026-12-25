@@ -9,6 +9,7 @@ import { Adminproduct } from './components/admin/adminproduct/adminproduct' ;
 import { Admininventory } from './components/admin/admininventory/admininventory';
 import { ProductDetails } from './components/product-details/product-details';
 import { Cart } from './components/cart/cart';
+import { Signin } from './components/signin/signin';
 
 
 
@@ -37,6 +38,16 @@ export const routes: Routes = [
     path: 'contact',    
     title: 'Contact — CVR Fashion Club',
     component: Contact
+  },
+  {
+    path: 'signin',    
+    title: 'Signin — CVR Fashion Club',
+    component: Signin
+  },
+  {
+    path: 'signup',    
+    title: 'Signup — CVR Fashion Club',
+    component: Signin
   },
   {
     path: 'adminlogin',    

@@ -2,7 +2,7 @@ import { Component, OnInit, computed, inject, input, output, signal } from '@ang
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { StoreService } from '../../services/store.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart.service';
 
 export type ProductCategoryFilter = 'all' | 'saree' | 'blouse' | 'household';
@@ -23,7 +23,7 @@ export interface StoreProductItem {
 
 
 @Component({
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   selector: 'app-products',
   styleUrl: './products.css',
   templateUrl: './products.html',
@@ -168,4 +168,7 @@ resetFilters(): void {
   this.lengthFilter.set('all');
   this.priceFilter.set('all');
 }
+
+
+
 }

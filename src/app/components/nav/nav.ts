@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart.service';
 
@@ -11,7 +11,9 @@ import { CartService } from '../../services/cart.service';
 })
 export class Nav {
   private readonly cart = inject(CartService);
-
+readonly isCustomerSignedIn = input<boolean>(false);
+  readonly customerEmailLabel = input<string>('My Account');
+  readonly openAccount = output<void>();
   readonly cartCount = this.cart.count;
   readonly cartOpen = this.cart.isOpen;
   private readonly router = inject(Router);

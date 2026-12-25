@@ -1,59 +1,57 @@
-<section class="max-w-[1280px] mx-auto px-6 pt-10 pb-14 space-y-12">
+<section class="mx-auto max-w-[1280px] space-y-12 bg-[#ffffff] px-6 pt-12 pb-14 text-[#222222]">
   <!-- Top Editorial Split (Matches Home Hero) -->
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-    <div class="lg:col-span-6 flex flex-col justify-between py-2 lg:py-6">
+  <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+    <div class="flex flex-col justify-between py-2 lg:col-span-6 lg:py-6">
       <div class="space-y-4">
-        <p class="text-xs uppercase tracking-widest text-[#57534E]">
+        <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">
           About Our House · 14 Luz Church Road, Chennai
         </p>
-        <h1 class="font-display text-4xl sm:text-5xl font-semibold text-[#18181B] leading-[1.08]">
-          Handwoven Sarees, Custom Blouses & Home Essentials
+        <h1 class="text-[28px] font-bold leading-[1.43] text-[#222222] sm:text-[32px]">
+          Computer maggam work design beats and white pearl with blouse piece 
         </h1>
-        <p class="text-base text-[#57534E] leading-relaxed">
+        <p class="text-[16px] leading-[1.5] text-[#3f3f3f]">
           CVR Fashion Club brings together handwoven celebratory sarees, custom-finished
           embroidered silk blouses, and enduring brass, copper, and handloom homewares crafted in
           small batches.
         </p>
-        <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+        <p class="text-[14px] leading-[1.43] text-[#6a6a6a] sm:text-[16px] sm:leading-[1.5]">
           Every blouse is planned around your saree border, neckline preference, and fit—combining
           precision embroidery with soft cotton mulmul lining and finished sleeve details.
         </p>
       </div>
 
-      <div class="pt-8 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          (click)="exploreCategory.emit('blouse')"
-          class="px-6 py-3 bg-[#6E1D2F] hover:bg-[#541523] text-white text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer"
+      <div class="flex flex-wrap items-center gap-3 pt-8">
+        <a
+         routerLink="/products" 
+          class="min-h-[48px] cursor-pointer whitespace-nowrap rounded-[8px] bg-[#E11A45] px-6 py-3 text-[16px] font-medium text-[#ffffff] transition active:bg-[#e00b41]"
         >
           Explore Blouses →
-        </button>
-        <button
-          type="button"
-          (click)="navigate.emit('contact')"
-          class="px-5 py-3 border border-[#D6D1C9] hover:border-[#18181B] text-sm font-medium text-[#18181B] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+      </a>
+        <a
+        routerLink="/contact"
+          class="min-h-[48px] cursor-pointer whitespace-nowrap rounded-[8px] border border-[#222222] bg-[#ffffff] px-5 py-3 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]"
         >
           Contact Our Studio
-        </button>
+    </a>
       </div>
     </div>
 
     <div class="lg:col-span-6">
-      <div class="grid grid-cols-2 gap-4 h-full">
-        <div class="aspect-[4/3] lg:aspect-auto rounded-lg overflow-hidden bg-[#EFECE6] border border-[#E6E2DC]">
+      <div class="grid h-full grid-cols-2 gap-4">
+        <div class="aspect-[4/3] overflow-hidden rounded-[14px] border border-[#dddddd] bg-[#f7f7f7] lg:aspect-auto">
           <img
             src="/images/bluse_1.jpg"
             alt="Maroon silk blouse with gold and white floral embroidery and tassels"
             referrerPolicy="no-referrer"
-            class="w-full h-full object-cover"
+            class="h-full w-full object-cover"
           />
         </div>
-        <div class="aspect-[4/3] lg:aspect-auto rounded-lg overflow-hidden bg-[#EFECE6] border border-[#E6E2DC]">
+        <div class="aspect-[4/3] overflow-hidden rounded-[14px] border border-[#dddddd] bg-[#f7f7f7] lg:aspect-auto">
           <img
             src="/images/bluse_2.jpg"
             alt="Emerald green blouse with brocade sleeves, mirror work, and tassels"
             referrerPolicy="no-referrer"
-            class="w-full h-full object-cover"
+            class="h-full w-full object-cover"
           />
         </div>
       </div>
@@ -61,23 +59,23 @@
   </div>
 
   <!-- 3-Column Craftsmanship Strip (Matches Home Category Cards) -->
-  <div class="pt-10 border-t border-[#E6E2DC] grid grid-cols-1 md:grid-cols-3 gap-6">
+  <div class="grid grid-cols-1 gap-6 border-t border-[#ebebeb] pt-10 md:grid-cols-3">
     @for (pillar of pillars; track pillar.code) {
-      <article class="bg-white border border-[#E6E2DC] rounded-lg overflow-hidden flex flex-col">
-        <div class="aspect-[4/3] w-full bg-[#F4F2EE] overflow-hidden border-b border-[#E6E2DC]">
+      <article class="flex flex-col overflow-hidden rounded-[14px] border border-[#dddddd] bg-[#ffffff] transition-shadow duration-150 hover:shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]">
+        <div class="aspect-[4/3] w-full overflow-hidden rounded-[14px] border-b border-[#ebebeb] bg-[#f7f7f7]">
           <img
             [src]="pillar.imageUrl"
             [alt]="pillar.imageAlt"
             referrerPolicy="no-referrer"
-            class="w-full h-full object-cover"
+            class="h-full w-full object-cover"
           />
         </div>
-        <div class="p-6 flex-1 space-y-2">
-          <p class="text-xs font-mono text-[#6E1D2F]">{{ pillar.code }}</p>
-          <h2 class="font-display text-2xl font-semibold text-[#18181B]">
+        <div class="flex-1 space-y-2 p-6">
+          <p class="font-mono text-[12px] font-bold text-[#ff385c]">{{ pillar.code }}</p>
+          <h2 class="text-[20px] font-semibold leading-[1.2] text-[#222222]">
             {{ pillar.title }}
           </h2>
-          <p class="text-sm text-[#57534E] leading-relaxed">
+          <p class="text-[14px] leading-[1.43] text-[#6a6a6a]">
             {{ pillar.description }}
           </p>
         </div>
@@ -86,25 +84,24 @@
   </div>
 
   <!-- Bottom Callout Banner (Matches Home Craftsmanship Story) -->
-  <div class="bg-white border border-[#E6E2DC] rounded-lg p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-    <div class="lg:col-span-8 space-y-2">
-      <p class="text-xs uppercase tracking-wider text-[#57534E]">Small-Batch Atelier</p>
-      <h2 class="font-display text-3xl font-semibold text-[#18181B]">
+  <div class="grid grid-cols-1 items-center gap-6 rounded-[20px] border border-[#dddddd] bg-[#ffffff] p-8 shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0] md:p-10 lg:grid-cols-12">
+    <div class="space-y-2 lg:col-span-8">
+      <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">Small-Batch Atelier</p>
+      <h2 class="text-[22px] font-medium leading-[1.18] tracking-[-0.02em] text-[#222222] sm:text-[28px] sm:font-bold">
         Custom Necklines, Sleeve Lengths & Palette Matching
       </h2>
-      <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+      <p class="text-[14px] leading-[1.43] text-[#3f3f3f] sm:text-[16px] sm:leading-[1.5]">
         Bring a specific saree shade or occasion timeline—we help pair motifs, borders, and finishes
         for bridal wear, festive gifting, and everyday elegance.
       </p>
     </div>
-    <div class="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
-      <button
-        type="button"
-        (click)="exploreCategory.emit('all')"
-        class="px-5 py-2.5 bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-medium rounded-md transition-colors cursor-pointer"
+    <div class="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+      <a
+       routerLink="/products"
+        class="min-h-[48px] cursor-pointer rounded-[8px] bg-[#E11A45] px-6 py-3 text-[14px] font-medium text-[#ffffff] transition active:bg-[#e00b41]"
       >
         Browse Full Catalog
-      </button>
+    </a>
     </div>
   </div>
 </section>

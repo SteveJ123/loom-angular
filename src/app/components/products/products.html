@@ -1,42 +1,45 @@
-<section class="mx-auto max-w-[1280px] space-y-8 px-6 py-10">
-  <div class="flex flex-col justify-between gap-4 border-b border-warm-200 pb-6 md:flex-row md:items-end">
+<section class="mx-auto max-w-[1280px] space-y-8 bg-[#ffffff] px-6 py-12 text-[#222222]">
+  <div class="flex flex-col justify-between gap-4 border-b border-[#ebebeb] pb-6 md:flex-row md:items-end">
     <div>
-      <p class="text-xs font-semibold uppercase tracking-wider text-warm-800/70">Blouse Atelier Catalog</p>
-      <h1 class="mt-1 font-serif text-4xl font-bold text-warm-900">
+      <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">
+        Blouse Atelier Catalog
+      </p>
+      <h1 class="mt-1 text-[28px] font-bold leading-[1.43] text-[#222222]">
         Blouses
       </h1>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2.5">
+    <!-- <div class="flex flex-wrap items-center gap-2.5">
       @if (isCustomerSignedIn()) {
         <button
           type="button"
           (click)="openAccount.emit()"
-          class="cursor-pointer whitespace-nowrap rounded-full border border-warm-200 bg-white px-4 py-2 text-xs font-semibold text-warm-900 transition hover:border-terracotta-500"
+          class="cursor-pointer whitespace-nowrap rounded-full border border-[#dddddd] bg-[#ffffff] px-5 py-2.5 text-[14px] font-medium text-[#222222] transition hover:border-[#222222]"
         >
           {{ customerEmailLabel() }}
         </button>
       } @else {
-        <button
-          type="button"
-          (click)="openAuth.emit('signin')"
-          class="cursor-pointer whitespace-nowrap rounded-full border border-warm-200 bg-white px-4 py-2 text-xs font-semibold text-warm-900 transition hover:border-terracotta-500"
+        <a
+          routerLink="/signin"
+          class="cursor-pointer whitespace-nowrap rounded-full border border-[#dddddd] bg-[#ffffff] px-5 py-2.5 text-[14px] font-medium text-[#222222] transition hover:border-[#222222]"
         >
           Sign In
-        </button>
-        <button
-          type="button"
-          (click)="openAuth.emit('signup')"
-          class="cursor-pointer whitespace-nowrap rounded-full bg-warm-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-warm-800"
+        </a>
+        <a
+          routerLink="/signin"
+          [queryParams]="{ mode: 'signup' }"
+          class="cursor-pointer whitespace-nowrap rounded-full bg-[#E11A45] px-5 py-2.5 text-[14px] font-medium text-[#ffffff] transition active:bg-[#e00b41]"
         >
           Sign Up
-        </button>
+        </a>
       }
-    </div>
+    </div> -->
   </div>
 
   <!-- Search & Blouse Filters (Length + Price) -->
-  <div class="rounded-2xl border border-warm-200 bg-white p-4 shadow-sm">
+  <div
+    class="rounded-[20px] border border-[#dddddd] bg-[#ffffff] p-4 shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]"
+  >
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-center">
       <!-- Search -->
       <div class="lg:col-span-4">
@@ -47,7 +50,7 @@
           [ngModel]="searchQuery()"
           (ngModelChange)="searchQuery.set($event)"
           placeholder="Search weave, type, material..."
-          class="w-full rounded-xl border border-warm-200 bg-warm-50 px-3.5 py-2 text-sm text-warm-900 outline-none transition focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20"
+          class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
         />
       </div>
 
@@ -58,7 +61,7 @@
           id="length-filter"
           [ngModel]="lengthFilter()"
           (ngModelChange)="lengthFilter.set($event)"
-          class="w-full cursor-pointer rounded-xl border border-warm-200 bg-warm-50 px-3.5 py-2 text-sm font-medium text-warm-900 outline-none transition focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20"
+          class="h-[48px] w-full cursor-pointer rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] font-medium text-[#222222] outline-none transition focus:border-[2px] focus:border-[#222222]"
         >
           <option value="all">All Lengths</option>
           <option value="1m">1 Meter (1m)</option>
@@ -73,7 +76,7 @@
           id="price-filter"
           [ngModel]="priceFilter()"
           (ngModelChange)="priceFilter.set($event)"
-          class="w-full cursor-pointer rounded-xl border border-warm-200 bg-warm-50 px-3.5 py-2 text-sm font-medium text-warm-900 outline-none transition focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20"
+          class="h-[48px] w-full cursor-pointer rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] font-medium text-[#222222] outline-none transition focus:border-[2px] focus:border-[#222222]"
         >
           <option value="all">All Prices</option>
           <option value="under-1000">Under ₹1,000</option>
@@ -87,7 +90,7 @@
         <button
           type="button"
           (click)="resetFilters()"
-          class="w-full cursor-pointer whitespace-nowrap rounded-xl border border-warm-200 bg-warm-100 px-3.5 py-2 text-xs font-semibold text-warm-900 transition hover:bg-warm-200 lg:w-auto"
+          class="h-[48px] w-full cursor-pointer whitespace-nowrap rounded-[8px] border border-[#222222] bg-[#ffffff] px-4 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] lg:w-auto"
         >
           Reset Filters
         </button>
@@ -96,32 +99,34 @@
   </div>
 
   @if (catalogError()) {
-    <div class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+    <div class="rounded-[14px] border border-[#c13515]/30 bg-[#f7f7f7] px-4 py-3 text-[14px] text-[#c13515]">
       {{ catalogError() }}
     </div>
   }
 
   @if (loadingProducts()) {
-    <div class="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
       @for (n of [1, 2, 3, 4, 5, 6]; track n) {
-        <div class="h-96 animate-pulse rounded-2xl border border-warm-200 bg-warm-100"></div>
+        <div class="h-96 animate-pulse rounded-[14px] border border-[#ebebeb] bg-[#f7f7f7]"></div>
       }
     </div>
   } @else if (filteredProducts().length === 0) {
-    <div class="space-y-2 rounded-2xl border border-warm-200 bg-white p-12 text-center">
-      <p class="font-serif text-2xl font-bold text-warm-900">No matching blouses found</p>
-      <p class="text-sm text-warm-800/80">
+    <div class="space-y-2 rounded-[14px] border border-[#dddddd] bg-[#ffffff] p-12 text-center">
+      <p class="text-[20px] font-semibold leading-[1.2] text-[#222222]">No matching blouses found</p>
+      <p class="text-[14px] text-[#6a6a6a]">
         Try clearing your search or adjusting the cloth length and price filters.
       </p>
     </div>
   } @else {
-    <div class="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
       @for (product of filteredProducts(); track product.id) {
-        <article class="flex flex-col overflow-hidden rounded-2xl border border-warm-200 bg-white transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md">
+        <article
+          class="flex flex-col overflow-hidden rounded-[14px] bg-[#ffffff] transition-shadow duration-150 hover:shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]"
+        >
           <button
             type="button"
             (click)="selectProduct.emit(product)"
-            class="aspect-[4/3] w-full cursor-pointer overflow-hidden bg-warm-100 text-left"
+            class="w-full cursor-pointer overflow-hidden rounded-[14px] bg-[#f7f7f7] text-left"
           >
             <img
               [src]="product.imageUrl"
@@ -131,48 +136,49 @@
             />
           </button>
 
-          <div class="flex flex-1 flex-col justify-between p-5">
+          <div class="flex flex-1 flex-col justify-between pt-4 pb-2">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <p class="text-xs font-semibold uppercase tracking-wider text-warm-800/70">
+                <p class="text-[12px] font-bold uppercase tracking-[0.02em] text-[#6a6a6a]">
                   blouse · {{ product.productType }}
                 </p>
-                {{product?.cloth_length}}
                 @if (product?.cloth_length) {
-                  <span class="rounded-full bg-warm-100 px-2.5 py-0.5 text-[11px] font-semibold text-terracotta-700">
+                  <span
+                    class="rounded-full border border-[#dddddd] bg-[#ffffff] px-2.5 py-1 text-[11px] font-semibold text-[#222222] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]"
+                  >
                     {{ product?.cloth_length === '0.5m' ? '0.5m' : '1m' }}
                   </span>
                 }
               </div>
 
-              <h2 class="mt-1.5 text-base font-semibold leading-snug text-warm-900">
+              <h2 class="mt-1.5 text-[16px] font-semibold leading-[1.25] text-[#222222]">
                 <button
                   type="button"
                   (click)="selectProduct.emit(product)"
-                  class="cursor-pointer text-left hover:text-terracotta-600"
+                  class="cursor-pointer text-left hover:underline"
                 >
                   {{ product.title }}
                 </button>
               </h2>
 
               @if (product.material) {
-                <p class="mt-1 line-clamp-1 text-xs text-warm-800/80">{{ product.material }}</p>
+                <p class="mt-1 line-clamp-1 text-[14px] text-[#6a6a6a]">{{ product.material }}</p>
               }
             </div>
 
-            <div class="mt-5 flex items-center justify-between gap-3 border-t border-warm-200 pt-4">
+            <div class="mt-4 flex items-center justify-between gap-3 border-t border-[#ebebeb] pt-3.5">
               <div>
-                <p class="font-mono text-base font-medium tabular-nums text-warm-900">
+                <p class="font-mono text-[14px] font-semibold tabular-nums text-[#222222]">
                   ₹{{ product.priceInr | number : '1.0-0' }}
                 </p>
                 <p
-                  class="text-xs"
+                  class="text-[13px]"
                   [class]="
                     product.stockQuantity <= 0
-                      ? 'text-red-600'
+                      ? 'text-[#c13515]'
                       : product.stockQuantity <= 3
-                        ? 'text-amber-700'
-                        : 'text-warm-800/70'
+                        ? 'text-[#3f3f3f]'
+                        : 'text-[#6a6a6a]'
                   "
                 >
                   {{ product.stockQuantity <= 0 ? 'Out of stock' : product.stockQuantity + ' in stock' }}
@@ -183,7 +189,7 @@
                 <button
                   type="button"
                   (click)="onViewDetails(product)"
-                  class="cursor-pointer rounded-xl border border-warm-200 px-3 py-2 text-xs font-semibold text-warm-900 transition hover:border-terracotta-500"
+                  class="cursor-pointer rounded-[8px] border border-[#222222] bg-[#ffffff] px-3.5 py-2 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]"
                 >
                   Details
                 </button>
@@ -191,7 +197,7 @@
                   type="button"
                   [disabled]="product.stockQuantity <= 0"
                   (click)="onAddToBag(product)"
-                  class="cursor-pointer border border-warm-200 whitespace-nowrap rounded-xl bg-terracotta-600 px-3.5 py-2 text-xs font-semibold text-black transition hover:bg-terracotta-700 disabled:bg-warm-200 disabled:text-warm-800/60"
+                  class="cursor-pointer whitespace-nowrap rounded-[8px] bg-[#E11A45] px-4 py-2 text-[14px] font-medium text-[#ffffff] transition active:bg-[#e00b41] disabled:cursor-not-allowed disabled:bg-[#ffd1da] disabled:text-[#ffffff]"
                 >
                   {{ product.stockQuantity <= 0 ? 'Sold Out' : 'Buy Now' }}
                 </button>

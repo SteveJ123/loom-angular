@@ -1,0 +1,197 @@
+<div class="space-y-6">
+  <div class="border-b border-[#E6E2DC] pb-4 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <p class="text-xs uppercase tracking-wider text-[#57534E]">Catalog Stock</p>
+      <h2 class="mt-1 font-display text-3xl font-semibold text-[#18181B]">
+        Live Inventory ({{ filteredInventory().length }})
+      </h2>
+    </div>
+
+    <div class="inline-flex items-center gap-1 p-1 bg-[#F4F2EE] rounded-lg">
+      @for (cat of ['all', 'saree', 'blouse', 'household']; track cat) {
+        <button
+          type="button"
+          (click)="inventoryFilter.set(cat)"
+          [class]="inventoryFilter() === cat ? 'bg-white text-[#18181B] shadow-sm' : 'text-[#57534E]'"
+          class="px-2.5 py-1 text-xs font-medium rounded capitalize cursor-pointer"
+        >
+          {{ cat === 'all' ? 'All' : cat === 'household' ? 'Household' : cat === 'saree' ? 'saree' : cat + ' materials' }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (dashError()) {
+    <div class="text-sm text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-md px-4 py-3">
+      {{ dashError() }}
+    </div>
+  }
+
+  @if (dashSuccess()) {
+    <div class="text-sm text-[#0F5132] bg-[#ECFDF5] border border-[#A7F3D0] rounded-md px-4 py-3">
+      {{ dashSuccess() }}
+    </div>
+  }
+
+  <div class="bg-white border border-[#E6E2DC] rounded-lg overflow-hidden">
+    @if (loadingDash()) {
+      <div class="p-8 text-center text-sm text-[#57534E]">Loading inventory...</div>
+    } @else if (filteredInventory().length === 0) {
+      <div class="p-8 text-center text-sm text-[#57534E]">
+        No products in this category yet.
+      </div>
+    } @else {
+      <div class="divide-y divide-[#E6E2DC]">
+        @for (product of filteredInventory(); track product.id) {
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-20 h-16 rounded overflow-hidden bg-[#F4F2EE] shrink-0">
+              <img
+                [src]="product.image_url"
+                [alt]="product.title"
+                referrerPolicy="no-referrer"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <p class="text-[11px] uppercase tracking-wider text-[#57534E]">
+                {{ product.category }} · {{ product.productType }}
+                @if (!product.isActive) {
+                  <span> · Archived</span>
+                }
+              </p>
+              <h3 class="text-sm font-semibold text-[#18181B] truncate">
+                {{ product.title }}
+              </h3>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <label class="text-[11px] text-[#57534E]">
+                ₹
+                <input
+                  type="number"
+                  min="1"
+                  [ngModel]="getInlineEdit(product).price_inr"
+                  (ngModelChange)="setInlineField(product, 'price_inr', $event)"
+                  class="ml-1 w-20 px-2 py-1 text-xs font-mono tabular-nums border border-[#D6D1C9] rounded"
+                />
+              </label>
+
+              <label class="text-[11px] text-[#57534E]">
+                Qty
+                <input
+                  type="number"
+                  min="0"
+                  [ngModel]="getInlineEdit(product).stock_quantity"
+                  (ngModelChange)="setInlineField(product, 'stock_quantity', $event)"
+                  class="ml-1 w-16 px-2 py-1 text-xs font-mono tabular-nums border border-[#D6D1C9] rounded"
+                />
+              </label>
+
+              <button
+                type="button"
+                (click)="handleInlineSave(product)"
+                class="px-2.5 py-1.5 bg-[#18181B] hover:bg-[#27272A] text-white text-xs rounded cursor-pointer"
+              >
+                Save
+              </button>
+
+              <button
+                type="button"
+                (click)="startEditProduct(product)"
+                class="px-2.5 py-1.5 text-xs text-[#57534E] hover:text-[#18181B] border border-[#E6E2DC] rounded cursor-pointer"
+              >
+                Edit
+              </button>
+               <!-- handleDeleteProduct(product) -->
+              <button
+                type="button"
+                (click)="openDeleteModal(product)"
+                class="px-2.5 py-1.5 text-xs text-[#57534E] hover:text-[#B91C1C] border border-[#E6E2DC] rounded cursor-pointer"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+  <!-- Delete Confirmation Modal -->
+@if (productToDelete(); as targetProduct) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-[#18181B]/50 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="delete-modal-title"
+    (click)="closeDeleteModal()"
+  >
+    <div
+      class="w-full max-w-md bg-white border border-[#E6E2DC] rounded-lg shadow-xl p-6 space-y-5"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-[#B91C1C] font-medium">
+            Confirm Deletion
+          </p>
+          <h3 id="delete-modal-title" class="mt-1 font-display text-xl font-semibold text-[#18181B]">
+            Delete product?
+          </h3>
+        </div>
+
+        <button
+          type="button"
+          (click)="closeDeleteModal()"
+          aria-label="Close modal"
+          class="text-[#57534E] hover:text-[#18181B] text-lg leading-none px-1.5 py-0.5 rounded cursor-pointer"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 p-3 bg-[#F4F2EE] border border-[#E6E2DC] rounded-md">
+        <img
+          [src]="targetProduct.image_url"
+          [alt]="targetProduct.title"
+          referrerPolicy="no-referrer"
+          class="w-14 h-12 rounded object-cover bg-white shrink-0"
+        />
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-[#18181B] truncate">
+            {{ targetProduct.title }}
+          </p>
+          <p class="text-xs text-[#57534E] capitalize">
+            {{ targetProduct.category }} · ₹{{ targetProduct.price_inr }} · Qty: {{ targetProduct.stock_quantity }}
+          </p>
+        </div>
+      </div>
+
+      <p class="text-sm text-[#57534E]">
+        Are you sure you want to remove <span class="font-medium text-[#18181B]">{{ targetProduct.title }}</span> from inventory? This action cannot be undone.
+      </p>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button
+          type="button"
+          [disabled]="isDeleting()"
+          (click)="closeDeleteModal()"
+          class="px-3.5 py-2 text-xs font-medium text-[#57534E] hover:text-[#18181B] border border-[#E6E2DC] rounded cursor-pointer disabled:opacity-50"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          [disabled]="isDeleting()"
+          (click)="confirmDeleteProduct()"
+          class="px-3.5 py-2 text-xs font-medium bg-[#B91C1C] hover:bg-[#991B1B] text-white rounded cursor-pointer disabled:opacity-50"
+        >
+          {{ isDeleting() ? 'Deleting...' : 'Delete Product' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+</div>

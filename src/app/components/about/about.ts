@@ -1,5 +1,6 @@
 import { Component, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 export type PageRoute = 'home' | 'products' | 'about' | 'contact' | 'auth' | 'admin';
 export type CategoryFilter = 'all' | 'saree' | 'blouse' | 'household';
@@ -13,7 +14,7 @@ interface CraftPillar {
 }
 
 @Component({
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   selector: 'app-about',
   styleUrl: './about.css',
   templateUrl: './about.html',

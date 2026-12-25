@@ -1,49 +1,48 @@
-<section class="max-w-[1280px] mx-auto px-6 py-10">
-  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E6E2DC] pb-6 mb-8">
+<section class="mx-auto max-w-[1280px] bg-[#ffffff] px-6 py-10 text-[#222222]">
+  <div class="mb-8 flex flex-col justify-between gap-4 border-b border-[#ebebeb] pb-6 md:flex-row md:items-end">
     <div>
-      <p class="text-xs uppercase tracking-wider text-[#57534E]">
+      <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">
         CVR Fashion Club · Admin Workspace
       </p>
-      <h1 class="mt-1 font-display text-4xl font-semibold text-[#18181B]">
+      <h1 class="mt-1 text-[28px] font-bold leading-[1.43] text-[#222222]">
         Atelier Catalog & Stock
       </h1>
     </div>
-    
 
     <div class="flex items-center gap-3">
-      <span class="text-xs text-[#57534E]">{{ adminLabel() }}</span>
+      <span class="text-[13px] text-[#6a6a6a]">{{ adminLabel() }}</span>
       <button
-        type="button"        
+        type="button"
         (click)="logout()"
-        class="px-4 py-2 border border-[#D6D1C9] hover:border-[#18181B] text-xs font-medium text-[#18181B] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+        class="h-[40px] cursor-pointer whitespace-nowrap rounded-full border border-[#dddddd] bg-[#ffffff] px-4 text-[13px] font-medium text-[#222222] transition hover:border-[#222222]"
       >
         Logout
       </button>
     </div>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
     <!-- Left Sidebar -->
-    <aside class="min-h-screen lg:col-span-3 bg-white border border-[#E6E2DC] rounded-lg p-3 space-y-1.5">
-      <p class="px-3 pt-1 pb-2 text-xs uppercase tracking-wider text-[#57534E] border-b border-[#E6E2DC]">
+    <aside class="space-y-1.5 rounded-[20px] border border-[#dddddd] bg-[#ffffff] p-3 shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0] lg:col-span-3 lg:min-h-[calc(100vh-14rem)]">
+      <p class="border-b border-[#ebebeb] px-3 pt-1 pb-2 text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">
         Management
       </p>
 
-      <nav aria-label="Admin Sidebar" class="flex lg:flex-col gap-1.5 pt-1">
+      <nav aria-label="Admin Sidebar" class="flex gap-1.5 pt-1 lg:flex-col">
         <a
           routerLink="/admin/products"
-          routerLinkActive="bg-[#6E1D2F] text-white"
+          routerLinkActive="bg-[#E11A45] text-[#ffffff]"
           [routerLinkActiveOptions]="{ exact: true }"
-          class="flex-1 lg:flex-none px-4 py-2.5 rounded-md text-sm font-medium text-[#18181B] hover:bg-[#F4F2EE] transition-colors whitespace-nowrap"
+          class="flex-1 whitespace-nowrap rounded-[8px] px-4 py-2.5 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] lg:flex-none"
         >
           Products
         </a>
 
         <a
           routerLink="/admin/inventory"
-          routerLinkActive="bg-[#6E1D2F] text-white"
+          routerLinkActive="bg-[#E11A45] text-[#ffffff]"
           [routerLinkActiveOptions]="{ exact: true }"
-          class="flex-1 lg:flex-none px-4 py-2.5 rounded-md text-sm font-medium text-[#18181B] hover:bg-[#F4F2EE] transition-colors whitespace-nowrap"
+          class="flex-1 whitespace-nowrap rounded-[8px] px-4 py-2.5 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] lg:flex-none"
         >
           Inventory
         </a>
@@ -51,8 +50,8 @@
     </aside>
 
     <!-- Right Content Area -->
-    <div class="lg:col-span-9 min-w-0">
-      <div class="bg-white border border-[#E6E2DC] rounded-lg p-6 md:p-8">
+    <div class="min-w-0 lg:col-span-9">
+      <div class="rounded-[20px] border border-[#dddddd] bg-[#ffffff] p-6 shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0] md:p-8">
         <router-outlet />
       </div>
     </div>

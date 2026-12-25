@@ -1,81 +1,78 @@
 <!-- @if (cart.isOpen()) { -->
-<div class="max-w-[1280px] mx-auto px-6 py-10 space-y-8">
-  <button
-    type="button"
-    aria-label="Close bag"
-    (click)="goBack()"
-    class="cursor-pointer"
-  ></button>
-
+<div class="mx-auto max-w-[1280px] space-y-6 bg-[#ffffff] px-6 py-12 text-[#222222]">
   <!-- Drawer -->
-  <aside class="w-full h-full border-l border-[#E6E2DC] flex flex-col">
-    <div class="px-6 py-4 bg-white border-b border-[#E6E2DC] flex items-center justify-between">
+  <aside class="flex h-full w-full flex-col overflow-hidden rounded-[20px] border border-[#dddddd] bg-[#ffffff] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]">
+    <div class="flex items-center justify-between border-b border-[#ebebeb] bg-[#ffffff] px-6 py-4">
       <button
         type="button"
+        aria-label="Close bag"
         (click)="goBack()"
-        class="text-sm text-[#57534E] hover:text-[#18181B] cursor-pointer"
+        class="inline-flex h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[#dddddd] bg-[#f2f2f2] px-4 text-[14px] font-medium text-[#222222] transition hover:border-[#222222]"
       >
-        ← Back
+        <span aria-hidden="true">←</span>
+        <span>Back</span>
       </button>
-      <h2 class="font-display text-xl font-semibold text-[#18181B]">
+      <h2 class="text-[20px] font-semibold leading-[1.2] text-[#222222]">
         Your Bag ({{ cart.count() }})
       </h2>
     </div>
 
-    <div class="flex-1 overflow-y-auto p-6 space-y-4">
+    <div class="flex-1 space-y-4 overflow-y-auto p-6">
       @if (cart.items().length === 0) {
-        <div class="text-center py-16 space-y-2">
-          <p class="font-display text-xl text-[#18181B]">Your bag is empty</p>
-          <p class="text-sm text-[#57534E]">
+        <div class="space-y-2 rounded-[14px] border border-[#ebebeb] bg-[#f7f7f7] px-6 py-16 text-center">
+          <p class="text-[20px] font-semibold leading-[1.2] text-[#222222]">Your bag is empty</p>
+          <p class="text-[14px] text-[#6a6a6a]">
             Click Buy Now on any saree, blouse, or household item.
           </p>
         </div>
       } @else {
         @for (item of cart.items(); track item.product.id) {
-          <div class="bg-white border border-[#E6E2DC] rounded-lg p-4 flex gap-4">
+          <div class="flex gap-4 rounded-[14px] border border-[#dddddd] bg-[#ffffff] p-4 transition-shadow duration-150 hover:shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]">
             <img
               [src]="item.product.imageUrl"
               [alt]="item.product.title"
               referrerPolicy="no-referrer"
-              class="w-20 h-24 object-cover rounded bg-[#F4F2EE] shrink-0"
+              class="h-24 w-20 shrink-0 rounded-[8px] bg-[#f7f7f7] object-cover"
             />
-            <div class="flex-1 min-w-0">
+            <div class="min-w-0 flex-1">
               <div class="flex items-start justify-between gap-3">
-                <h3 class="text-sm font-semibold text-[#18181B] truncate">
+                <h3 class="truncate text-[16px] font-semibold leading-[1.25] text-[#222222]">
                   {{ item.product.title }}
                 </h3>
-                <span class="font-mono text-sm font-semibold text-[#18181B] tabular-nums shrink-0">
+                <span class="shrink-0 font-mono text-[14px] font-semibold tabular-nums text-[#222222]">
                   ₹{{ item.product.priceInr * item.quantity | number : '1.0-0' }}
                 </span>
               </div>
 
               <!-- Unit price × quantity breakdown -->
-              <p class="mt-0.5 font-mono text-xs text-[#57534E] tabular-nums">
+              <p class="mt-1 font-mono text-[13px] tabular-nums text-[#6a6a6a]">
                 ₹{{ item.product.priceInr | number : '1.0-0' }} × {{ item.quantity }}
                 @if (item.quantity > 1) {
-                  <span class="text-[#18181B] font-medium">
+                  <span class="font-medium text-[#222222]">
                     = ₹{{ item.product.priceInr * item.quantity | number : '1.0-0' }}
                   </span>
                 }
               </p>
 
-              <div class="mt-3 flex items-center justify-between">
-                <div class="inline-flex items-center border border-[#D6D1C9] rounded-md">
+              <div class="mt-3 flex items-center justify-between gap-3">
+                <div class="inline-flex h-[36px] items-center rounded-[8px] border border-[#dddddd] bg-[#ffffff]">
                   <button
                     type="button"
+                    aria-label="Decrease quantity"
                     (click)="cart.updateQuantity(item.product.id, item.quantity - 1)"
-                    class="px-2.5 py-1 text-xs text-[#18181B] hover:bg-[#EFECE6] cursor-pointer"
+                    class="h-full cursor-pointer px-3 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]"
                   >
                     −
                   </button>
-                  <span class="px-3 py-1 text-xs font-mono tabular-nums">
+                  <span class="px-3 font-mono text-[13px] font-medium tabular-nums text-[#222222]">
                     {{ item.quantity }}
                   </span>
                   <button
                     type="button"
+                    aria-label="Increase quantity"
                     [disabled]="item.quantity >= item.product.stockQuantity"
                     (click)="cart.updateQuantity(item.product.id, item.quantity + 1)"
-                    class="px-2.5 py-1 text-xs text-[#18181B] hover:bg-[#EFECE6] disabled:opacity-40 cursor-pointer"
+                    class="h-full cursor-pointer px-3 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:text-[#929292]"
                   >
                     +
                   </button>
@@ -84,7 +81,7 @@
                 <button
                   type="button"
                   (click)="cart.removeItem(item.product.id)"
-                  class="text-xs text-[#B91C1C] hover:underline cursor-pointer"
+                  class="cursor-pointer rounded-[8px] px-2 py-1 text-[13px] font-medium text-[#c13515] transition hover:bg-[#f7f7f7] hover:text-[#b32505]"
                 >
                   Remove
                 </button>
@@ -96,21 +93,21 @@
     </div>
 
     @if (cart.items().length > 0) {
-      <div class="px-6 py-4 bg-white border-t border-[#E6E2DC] space-y-3">
-        <div class="flex items-center justify-between text-xs text-[#57534E]">
+      <div class="space-y-3 border-t border-[#ebebeb] bg-[#ffffff] px-6 py-5">
+        <div class="flex items-center justify-between text-[13px] text-[#6a6a6a]">
           <span>Items</span>
-          <span class="font-mono tabular-nums">{{ cart.count() }}</span>
+          <span class="font-mono tabular-nums text-[#3f3f3f]">{{ cart.count() }}</span>
         </div>
-        <div class="flex items-center justify-between text-sm">
-          <span class="text-[#57534E]">Subtotal</span>
-          <span class="font-mono text-base font-semibold text-[#18181B] tabular-nums">
+        <div class="flex items-center justify-between text-[16px]">
+          <span class="font-medium text-[#3f3f3f]">Subtotal</span>
+          <span class="font-mono text-[18px] font-semibold tabular-nums text-[#222222]">
             ₹{{ cart.subtotalInr() | number : '1.0-0' }}
           </span>
         </div>
         <button
           type="button"
           (click)="proceedToCheckout()"
-          class="w-full py-2.5 bg-[#6E1D2F] hover:bg-[#541523] text-white text-sm font-medium rounded-md cursor-pointer"
+          class="min-h-[48px] w-full cursor-pointer rounded-[8px] bg-[#E11A45] px-6 py-3 text-[16px] font-medium text-[#ffffff] transition active:bg-[#e00b41]"
         >
           Proceed to Checkout
         </button>
@@ -118,4 +115,3 @@
     }
   </aside>
 </div>
-<!-- } -->

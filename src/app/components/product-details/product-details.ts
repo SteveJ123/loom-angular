@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { CartService } from '../../services/cart.service';
 
 export function normalizeProduct(raw: any): any {
   return {
@@ -118,5 +119,14 @@ export class ProductDetails {
 
   goBack(): void {
     this.router.navigate(['/products']);
+  }
+
+  private readonly cart = inject(CartService);
+onAddToBag(product: any): void {
+    if (product.stockQuantity <= 0) {
+      return;
+    }
+    // this.addToCart.emit({ product, quantity: 1 });
+    this.cart.addItem(product, 1);
   }
 }

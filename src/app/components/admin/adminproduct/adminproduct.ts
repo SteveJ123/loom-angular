@@ -46,6 +46,7 @@ export class Adminproduct {
   readonly editingProductId = signal<string | number | null>(null);
   readonly prodCategory = signal<ProductCategory>('blouse');
   readonly prodType = signal('');
+  readonly prodColor = signal('');
   readonly prodClothLength = signal<ClothLengthOption>('1m');
   readonly prodTitle = signal('');
   readonly prodPrice = signal<number | null>(null);
@@ -174,6 +175,7 @@ export class Adminproduct {
 
     const price = Number(this.prodPrice());
     const qty = Number(this.prodQty());
+    const color = this.prodColor();
 
     if (!this.prodTitle().trim() || !this.prodType().trim() || !Number.isFinite(price) || price <= 0) {
       this.formError.set('Please provide product type, title, and a valid price (₹).');
@@ -203,6 +205,7 @@ export class Adminproduct {
       priceInr: price,
       stockQuantity: qty,
       imageUrl: this.prodImageUrl().trim(),
+      color: color
     };
 
     try {

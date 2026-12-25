@@ -1,28 +1,29 @@
 <!-- Footer -->
-  <footer class="border-t border-[#E6E2DC] bg-white mt-12">
-    <div class="max-w-[1280px] mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#57534E]">
-      <button
-  type="button"
-  (click)="navigateTo('home')"
-  aria-label="CVR Fashion Club Home"
-  class="flex items-center gap-2.5 cursor-pointer group focus:outline-none"
->
-  <img
-    src="/images/logo.jpeg"
-    alt="CVR Fashion Club logo"
-    class="h-8 w-8 sm:h-9 sm:w-9 object-contain transition-transform duration-200 group-hover:scale-105"
-  />
-  
-</button>
-      <div class="flex flex-wrap items-center justify-center gap-6">
-        <button type="button" (click)="navigateTo('home')" class="hover:text-[#18181B] cursor-pointer">Home</button>
-        <button type="button" (click)="navigateTo('products')" class="hover:text-[#18181B] cursor-pointer">Products</button>
-        <button type="button" (click)="navigateTo('about')" class="hover:text-[#18181B] cursor-pointer">About</button>
-        <button type="button" (click)="navigateTo('contact')" class="hover:text-[#18181B] cursor-pointer">Contact</button>
-        <button type="button" (click)="openAuthPage('signin')" class="hover:text-[#18181B] cursor-pointer">Sign In</button>
-        <button type="button" (click)="openAuthPage('signup')" class="hover:text-[#18181B] cursor-pointer">Sign Up</button>
-        <button type="button" (click)="navigateTo('admin')" class="hover:text-[#18181B] cursor-pointer">Admin</button>
-      </div>
-      <p>© 2026 Kaveri Loom &amp; Living</p>
+<footer class="mt-12 border-t border-[#dddddd] bg-[#ffffff] text-[#222222]">
+  <div class="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-6 px-6 py-10 text-[13px] text-[#6a6a6a] sm:flex-row">
+    <button
+      type="button"
+      (click)="navigateTo('home')"
+      aria-label="CVR Fashion Club Home"
+      class="group flex cursor-pointer items-center gap-2.5 focus:outline-none"
+    >
+      <img
+        src="/images/logo.jpeg"
+        alt="CVR Fashion Club logo"
+        class="h-9 w-9 rounded-full border border-[#ebebeb] bg-[#f7f7f7] object-contain p-0.5 transition-transform duration-200 group-hover:scale-105"
+      />
+    </button>
+
+    <div class="flex flex-wrap items-center justify-center gap-6 text-[14px] font-medium text-[#222222]">
+      <button type="button" (click)="navigateTo('home')" class="cursor-pointer transition hover:underline">Home</button>
+      <button type="button" (click)="navigateTo('products')" class="cursor-pointer transition hover:underline">Products</button>
+      <button type="button" (click)="navigateTo('about')" class="cursor-pointer transition hover:underline">About</button>
+      <button type="button" (click)="navigateTo('contact')" class="cursor-pointer transition hover:underline">Contact</button>
+      <button type="button" (click)="openAuthPage('signin')" class="cursor-pointer transition hover:underline">Sign In</button>
+      <button type="button" (click)="openAuthPage('signup')" class="cursor-pointer transition hover:underline">Sign Up</button>
+      <button type="button" (click)="navigateTo('admin')" class="cursor-pointer transition hover:underline">Admin</button>
     </div>
-  </footer>
+
+    <p class="text-[13px] text-[#6a6a6a]">© 2026 Kaveri Loom & Living</p>
+  </div>
+</footer>

@@ -1,12 +1,12 @@
- @if (!authenticated()) {
-  <section class="max-w-xl mx-auto px-6 py-14">
-    <div class="bg-white border border-[#E6E2DC] rounded-lg p-8 space-y-6">
-      <div class="border-b border-[#E6E2DC] pb-4">
-        <p class="text-xs uppercase tracking-wider text-[#57534E]">Store Management</p>
-        <h1 class="mt-1 font-display text-3xl font-semibold text-[#18181B]">
+@if (!authenticated()) {
+  <section class="mx-auto max-w-xl bg-[#ffffff] px-6 py-14 text-[#222222]">
+    <div class="space-y-6 rounded-[20px] border border-[#dddddd] bg-[#ffffff] p-8 shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]">
+      <div class="border-b border-[#ebebeb] pb-4">
+        <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">Store Management</p>
+        <h1 class="mt-1 text-[28px] font-bold leading-[1.43] text-[#222222]">
           {{ needsBootstrap() ? 'Claim Admin Portal Access' : 'Admin Sign In' }}
         </h1>
-        <p class="mt-1.5 text-sm text-[#57534E]">
+        <p class="mt-1.5 text-[14px] leading-[1.43] text-[#6a6a6a]">
           @if (needsBootstrap()) {
             Set your admin email and password once to secure inventory uploads and purchase alerts.
           } @else {
@@ -17,7 +17,7 @@
 
       <form (ngSubmit)="handleBootstrapOrLogin()" class="space-y-4">
         <div>
-          <label class="block text-xs font-medium text-[#18181B] mb-1">Admin Username</label>
+          <label class="mb-1.5 block text-[14px] font-medium leading-[1.29] text-[#222222]">Admin Username</label>
           <input
             type="text"
             name="adminLoginEmail"
@@ -25,12 +25,12 @@
             [ngModel]="loginEmail()"
             (ngModelChange)="loginEmail.set($event)"
             placeholder="username"
-            class="w-full px-3 py-2 text-sm border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+            class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
           />
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-[#18181B] mb-1">
+          <label class="mb-1.5 block text-[14px] font-medium leading-[1.29] text-[#222222]">
             @if (needsBootstrap()) {
               Create Admin Password (min 6 characters)
             } @else if (hasEnvPasscode()) {
@@ -47,12 +47,12 @@
             [ngModel]="loginPassword()"
             (ngModelChange)="loginPassword.set($event)"
             placeholder="••••••••"
-            class="w-full px-3 py-2 text-sm border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+            class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
           />
         </div>
 
         @if (authError()) {
-          <div class="text-xs text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded px-3 py-2">
+          <div class="rounded-[8px] border border-[#c13515]/30 bg-[#f7f7f7] px-3.5 py-2.5 text-[13px] text-[#c13515]">
             {{ authError() }}
           </div>
         }
@@ -60,12 +60,12 @@
         <button
           type="submit"
           [disabled]="authSubmitting()"
-          class="w-full py-2.5 px-4 bg-[#6E1D2F] hover:bg-[#541523] disabled:opacity-50 text-white text-sm font-medium rounded-md transition-colors cursor-pointer"
+          class="min-h-[48px] w-full cursor-pointer rounded-[8px] bg-[#E11A45] px-6 py-3 text-[16px] font-medium text-[#ffffff] transition active:bg-[#e00b41] disabled:cursor-not-allowed disabled:bg-[#ffd1da] disabled:text-[#ffffff]"
         >
           @if (authSubmitting()) {
             Authenticating...
           } @else if (needsBootstrap()) {
-            Create Admin Credentials &amp; Enter
+            Create Admin Credentials & Enter
           } @else {
             Sign in to Admin Portal
           }
@@ -74,51 +74,67 @@
     </div>
   </section>
 } @else {
-  <section class="max-w-[1280px] mx-auto px-6 py-10 space-y-8">
+  <section class="mx-auto max-w-[1280px] space-y-8 bg-[#ffffff] px-6 py-12 text-[#222222]">
     <!-- Header Bar -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E6E2DC] pb-6">
+    <div class="flex flex-col justify-between gap-4 border-b border-[#ebebeb] pb-6 md:flex-row md:items-end">
       <div>
-        <p class="text-xs uppercase tracking-wider text-[#57534E]">
+        <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">
           Admin Workspace · {{ adminEmailLabel() || 'Store Manager' }}
         </p>
-        <h1 class="mt-1 font-display text-4xl font-semibold text-[#18181B]">
-          Inventory &amp; Order Alerts
+        <h1 class="mt-1 text-[28px] font-bold leading-[1.43] text-[#222222]">
+          Inventory & Order Alerts
         </h1>
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
-        <div class="inline-flex items-center gap-1 p-1 bg-[#EFECE6] rounded-lg">
+        <div class="inline-flex items-center gap-1 rounded-full border border-[#dddddd] bg-[#f7f7f7] p-1">
           <button
             type="button"
             (click)="activeTab.set('inventory')"
-            [class]="activeTab() === 'inventory' ? 'bg-white text-[#18181B] shadow-sm' : 'text-[#57534E] hover:text-[#18181B]'"
-            class="px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            [class]="
+              activeTab() === 'inventory'
+                ? 'rounded-full bg-[#ffffff] px-4 py-2 text-[14px] font-medium text-[#222222] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]'
+                : 'rounded-full px-4 py-2 text-[14px] font-medium text-[#6a6a6a] transition hover:text-[#222222]'
+            "
+            class="shrink-0 cursor-pointer whitespace-nowrap"
           >
-            Products &amp; Upload
+            Products & Upload
           </button>
           <button
             type="button"
             (click)="activeTab.set('notifications')"
-            [class]="activeTab() === 'notifications' ? 'bg-white text-[#18181B] shadow-sm' : 'text-[#57534E] hover:text-[#18181B]'"
-            class="px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            [class]="
+              activeTab() === 'notifications'
+                ? 'rounded-full bg-[#ffffff] px-4 py-2 text-[14px] font-medium text-[#222222] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]'
+                : 'rounded-full px-4 py-2 text-[14px] font-medium text-[#6a6a6a] transition hover:text-[#222222]'
+            "
+            class="shrink-0 cursor-pointer whitespace-nowrap"
           >
             Alerts ({{ unreadAlerts() }})
           </button>
           <button
             type="button"
             (click)="activeTab.set('orders')"
-            [class]="activeTab() === 'orders' ? 'bg-white text-[#18181B] shadow-sm' : 'text-[#57534E] hover:text-[#18181B]'"
-            class="px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            [class]="
+              activeTab() === 'orders'
+                ? 'rounded-full bg-[#ffffff] px-4 py-2 text-[14px] font-medium text-[#222222] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]'
+                : 'rounded-full px-4 py-2 text-[14px] font-medium text-[#6a6a6a] transition hover:text-[#222222]'
+            "
+            class="shrink-0 cursor-pointer whitespace-nowrap"
           >
             Orders ({{ orders().length }})
           </button>
           <button
             type="button"
             (click)="activeTab.set('settings')"
-            [class]="activeTab() === 'settings' ? 'bg-white text-[#18181B] shadow-sm' : 'text-[#57534E] hover:text-[#18181B]'"
-            class="px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            [class]="
+              activeTab() === 'settings'
+                ? 'rounded-full bg-[#ffffff] px-4 py-2 text-[14px] font-medium text-[#222222] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]'
+                : 'rounded-full px-4 py-2 text-[14px] font-medium text-[#6a6a6a] transition hover:text-[#222222]'
+            "
+            class="shrink-0 cursor-pointer whitespace-nowrap"
           >
-            Settings &amp; Inquiries
+            Settings & Inquiries
           </button>
         </div>
 
@@ -126,7 +142,7 @@
           <button
             type="button"
             (click)="lockAdmin()"
-            class="px-3 py-2 text-xs font-medium text-[#57534E] hover:text-[#B91C1C] border border-[#D6D1C9] rounded-md whitespace-nowrap shrink-0 cursor-pointer"
+            class="h-[40px] shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-[#dddddd] bg-[#ffffff] px-4 text-[14px] font-medium text-[#c13515] transition hover:border-[#c13515] hover:text-[#b32505]"
           >
             Lock Admin
           </button>
@@ -135,32 +151,32 @@
     </div>
 
     @if (dashError()) {
-      <div class="text-sm text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-md px-4 py-3">
+      <div class="rounded-[14px] border border-[#c13515]/30 bg-[#f7f7f7] px-4 py-3 text-[14px] text-[#c13515]">
         {{ dashError() }}
       </div>
     }
     @if (dashSuccess()) {
-      <div class="text-sm text-[#0F5132] bg-[#ECFDF5] border border-[#A7F3D0] rounded-md px-4 py-3">
+      <div class="rounded-[14px] border border-[#dddddd] bg-[#f7f7f7] px-4 py-3 text-[14px] text-[#222222]">
         {{ dashSuccess() }}
       </div>
     }
 
     <!-- TAB 1: INVENTORY & UPLOAD -->
     @if (activeTab() === 'inventory') {
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         <form
           (ngSubmit)="handleSaveProduct()"
-          class="lg:col-span-5 bg-white border border-[#E6E2DC] rounded-lg p-6 space-y-4"
+          class="space-y-4 rounded-[20px] border border-[#dddddd] bg-[#ffffff] p-6 shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0] lg:col-span-5"
         >
-          <div class="flex items-center justify-between border-b border-[#E6E2DC] pb-3">
-            <h2 class="font-display text-2xl font-semibold text-[#18181B]">
+          <div class="flex items-center justify-between border-b border-[#ebebeb] pb-3">
+            <h2 class="text-[20px] font-semibold leading-[1.2] text-[#222222]">
               {{ editingProductId() ? 'Edit Product' : 'Upload New Product' }}
             </h2>
             @if (editingProductId()) {
               <button
                 type="button"
                 (click)="resetProductForm()"
-                class="text-xs text-[#6E1D2F] hover:underline cursor-pointer"
+                class="cursor-pointer text-[13px] font-medium text-[#222222] underline hover:text-[#ff385c]"
               >
                 Cancel edit
               </button>
@@ -168,7 +184,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1.5">Category *</label>
+            <label class="mb-1.5 block text-[14px] font-medium text-[#222222]">Category *</label>
             <div class="grid grid-cols-3 gap-2">
               @for (cat of [
                 { id: 'saree', label: 'Saree' },
@@ -178,8 +194,12 @@
                 <button
                   type="button"
                   (click)="onCategorySelect(cat.id)"
-                  [class]="prodCategory() === cat.id ? 'bg-[#6E1D2F] text-white border-[#6E1D2F]' : 'bg-[#FAF9F7] text-[#18181B] border-[#D6D1C9] hover:border-[#18181B]'"
-                  class="py-2 px-3 text-xs font-medium rounded-md border transition-colors cursor-pointer"
+                  [class]="
+                    prodCategory() === cat.id
+                      ? 'border-[#ff385c] bg-[#E11A45] text-[#ffffff]'
+                      : 'border-[#dddddd] bg-[#ffffff] text-[#222222] hover:border-[#222222]'
+                  "
+                  class="cursor-pointer rounded-[8px] border px-3 py-2.5 text-[13px] font-medium transition"
                 >
                   {{ cat.label }}
                 </button>
@@ -188,7 +208,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">
+            <label class="mb-1.5 block text-[14px] font-medium text-[#222222]">
               Product Type / Variety *
             </label>
             <input
@@ -198,14 +218,14 @@
               [ngModel]="prodType()"
               (ngModelChange)="prodType.set($event)"
               placeholder="e.g., Kanjivaram Silk, Zardosi Blouse, Brassware"
-              class="w-full px-3 py-2 text-sm border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+              class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
             />
-            <div class="mt-1.5 flex flex-wrap gap-1.5">
+            <div class="mt-2 flex flex-wrap gap-1.5">
               @for (suggestion of typeSuggestions[prodCategory()]; track suggestion) {
                 <button
                   type="button"
                   (click)="prodType.set(suggestion)"
-                  class="text-[11px] px-2 py-0.5 bg-[#F4F2EE] hover:bg-[#E6E2DC] text-[#57534E] rounded transition-colors cursor-pointer"
+                  class="cursor-pointer rounded-full border border-[#dddddd] bg-[#f7f7f7] px-2.5 py-1 text-[11px] font-medium text-[#3f3f3f] transition hover:border-[#222222]"
                 >
                   {{ suggestion }}
                 </button>
@@ -214,7 +234,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">Product Title *</label>
+            <label class="mb-1.5 block text-[14px] font-medium text-[#222222]">Product Title *</label>
             <input
               type="text"
               name="prodTitle"
@@ -222,13 +242,13 @@
               [ngModel]="prodTitle()"
               (ngModelChange)="prodTitle.set($event)"
               placeholder="e.g., Royal Peacock Kanjivaram Zari Saree"
-              class="w-full px-3 py-2 text-sm border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+              class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
             />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium text-[#18181B] mb-1">Price (₹) *</label>
+              <label class="mb-1.5 block text-[14px] font-medium text-[#222222]">Price (₹) *</label>
               <input
                 type="number"
                 name="prodPrice"
@@ -237,12 +257,12 @@
                 [ngModel]="prodPrice()"
                 (ngModelChange)="prodPrice.set($event)"
                 placeholder="4500"
-                class="w-full px-3 py-2 text-sm font-mono tabular-nums border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+                class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 font-mono text-[14px] tabular-nums text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
               />
             </div>
-            
+
             <div>
-              <label class="block text-xs font-medium text-[#18181B] mb-1">Quantity (Units) *</label>
+              <label class="mb-1.5 block text-[14px] font-medium text-[#222222]">Quantity (Units) *</label>
               <input
                 type="number"
                 name="prodQty"
@@ -251,25 +271,25 @@
                 [ngModel]="prodQty()"
                 (ngModelChange)="prodQty.set($event)"
                 placeholder="10"
-                class="w-full px-3 py-2 text-sm font-mono tabular-nums border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+                class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 font-mono text-[14px] tabular-nums text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
               />
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">Material / Fabric</label>
+            <label class="mb-1.5 block text-[14px] font-medium text-[#222222]">Material / Fabric</label>
             <input
               type="text"
               name="prodMaterial"
               [ngModel]="prodMaterial()"
               (ngModelChange)="prodMaterial.set($event)"
               placeholder="e.g., Pure Mulberry Silk & Tested Zari"
-              class="w-full px-3 py-2 text-sm border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+              class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
             />
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">Description *</label>
+            <label class="mb-1.5 block text-[14px] font-medium text-[#222222]">Description *</label>
             <textarea
               name="prodDescription"
               required
@@ -277,17 +297,17 @@
               [ngModel]="prodDescription()"
               (ngModelChange)="prodDescription.set($event)"
               placeholder="Weave heritage, dimensions, care notes..."
-              class="w-full px-3 py-2 text-sm border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+              class="w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 py-3 text-[14px] text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
             ></textarea>
           </div>
 
-          <div class="space-y-2">
-            <label class="block text-xs font-medium text-[#18181B]">
+          <div class="space-y-2.5">
+            <label class="block text-[14px] font-medium text-[#222222]">
               Product Photo (Upload File or Choose Studio Preset) *
             </label>
 
             <div class="flex items-center gap-3">
-              <label class="px-3 py-2 bg-[#F4F2EE] hover:bg-[#EAE6DF] border border-[#D6D1C9] rounded-md text-xs font-medium text-[#18181B] cursor-pointer whitespace-nowrap shrink-0">
+              <label class="inline-flex h-[48px] shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[8px] border border-[#222222] bg-[#ffffff] px-4 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]">
                 Upload Photo
                 <input
                   type="file"
@@ -304,7 +324,7 @@
                 [ngModel]="prodImageUrl()"
                 (ngModelChange)="prodImageUrl.set($event)"
                 placeholder="https://... or /src/assets/..."
-                class="flex-1 min-w-0 px-3 py-2 text-xs border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+                class="h-[48px] min-w-0 flex-1 rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[13px] text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
               />
             </div>
 
@@ -313,19 +333,19 @@
                 <button
                   type="button"
                   (click)="prodImageUrl.set(preset.url)"
-                  class="text-[11px] px-2 py-1 border border-[#E6E2DC] hover:border-[#6E1D2F] rounded text-[#57534E] cursor-pointer"
+                  class="cursor-pointer rounded-full border border-[#dddddd] bg-[#ffffff] px-3 py-1 text-[11px] font-medium text-[#3f3f3f] transition hover:border-[#222222]"
                 >
                   {{ preset.label }}
                 </button>
               }
             </div>
 
-            <div class="w-full h-36 rounded-md overflow-hidden bg-[#F4F2EE] border border-[#E6E2DC]">
+            <div class="h-36 w-full overflow-hidden rounded-[14px] border border-[#ebebeb] bg-[#f7f7f7]">
               <img
                 [src]="prodImageUrl()"
                 [alt]="prodTitle() || 'Product Preview'"
                 referrerPolicy="no-referrer"
-                class="w-full h-full object-cover"
+                class="h-full w-full object-cover"
               />
             </div>
           </div>
@@ -333,7 +353,7 @@
           <button
             type="submit"
             [disabled]="savingProduct()"
-            class="w-full py-2.5 px-4 bg-[#6E1D2F] hover:bg-[#541523] disabled:opacity-50 text-white text-sm font-medium rounded-md transition-colors cursor-pointer"
+            class="min-h-[48px] w-full cursor-pointer rounded-[8px] bg-[#E11A45] px-6 py-3 text-[16px] font-medium text-[#ffffff] transition active:bg-[#e00b41] disabled:cursor-not-allowed disabled:bg-[#ffd1da] disabled:text-[#ffffff]"
           >
             @if (savingProduct()) {
               Saving...
@@ -346,82 +366,86 @@
         </form>
 
         <!-- Inventory List -->
-        <div class="lg:col-span-7 bg-white border border-[#E6E2DC] rounded-lg overflow-hidden">
-          <div class="px-6 py-4 border-b border-[#E6E2DC] flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-display text-2xl font-semibold text-[#18181B]">
+        <div class="overflow-hidden rounded-[20px] border border-[#dddddd] bg-[#ffffff] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0] lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebebeb] px-6 py-4">
+            <h2 class="text-[20px] font-semibold leading-[1.2] text-[#222222]">
               Live Inventory ({{ filteredInventory().length }})
             </h2>
-            <div class="inline-flex items-center gap-1 p-1 bg-[#F4F2EE] rounded-lg">
+            <div class="inline-flex items-center gap-1 rounded-full border border-[#dddddd] bg-[#f7f7f7] p-1">
               @for (cat of ['all', 'saree', 'blouse', 'household']; track cat) {
                 <button
                   type="button"
                   (click)="inventoryFilter.set(cat)"
-                  [class]="inventoryFilter() === cat ? 'bg-white text-[#18181B] shadow-sm' : 'text-[#57534E]'"
-                  class="px-2.5 py-1 text-xs font-medium rounded capitalize cursor-pointer"
+                  [class]="
+                    inventoryFilter() === cat
+                      ? 'rounded-full bg-[#ffffff] px-3 py-1.5 text-[12px] font-semibold text-[#222222] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]'
+                      : 'rounded-full px-3 py-1.5 text-[12px] font-medium text-[#6a6a6a] hover:text-[#222222]'
+                  "
+                  class="cursor-pointer capitalize"
                 >
-                  {{ cat === 'all' ? 'All' : cat === 'household' ? 'Household' : cat === 'saree' ? 'saree':  cat + ' materials' }}
+                  {{ cat === 'all' ? 'All' : cat === 'household' ? 'Household' : cat === 'saree' ? 'saree' : cat + ' materials' }}
                 </button>
               }
             </div>
           </div>
 
           @if (loadingDash()) {
-            <div class="p-8 text-center text-sm text-[#57534E]">Loading inventory...</div>
+            <div class="p-8 text-center text-[14px] text-[#6a6a6a]">Loading inventory...</div>
           } @else if (filteredInventory().length === 0) {
-            <div class="p-8 text-center text-sm text-[#57534E]">
+            <div class="p-8 text-center text-[14px] text-[#6a6a6a]">
               No products in this category yet.
             </div>
           } @else {
-            <div class="divide-y divide-[#E6E2DC]">
+            <div class="divide-y divide-[#ebebeb]">
               @for (product of filteredInventory(); track product.id) {
-                <div class="p-4 flex flex-col sm:flex-row sm:items-center gap-4">
-                  <div class="w-20 h-16 rounded overflow-hidden bg-[#F4F2EE] shrink-0">
+                <div class="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
+                  <div class="h-16 w-20 shrink-0 overflow-hidden rounded-[8px] bg-[#f7f7f7]">
                     <img
                       [src]="product.image_url"
                       [alt]="product.title"
                       referrerPolicy="no-referrer"
-                      class="w-full h-full object-cover"
+                      class="h-full w-full object-cover"
                     />
                   </div>
 
-                  <div class="flex-1 min-w-0">
-                    <p class="text-[11px] uppercase tracking-wider text-[#57534E]">
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">
                       {{ product.category }} · {{ product.productType }}
                       @if (!product.isActive) {
                         <span> · Archived</span>
                       }
                     </p>
-                    <h3 class="text-sm font-semibold text-[#18181B] truncate">
+                    <h3 class="truncate text-[16px] font-semibold text-[#222222]">
                       {{ product.title }}
                     </h3>
                   </div>
 
-                  <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <label class="text-[11px] text-[#57534E]">
-                      ₹{{getInlineEdit(product)}}
+                  <div class="flex shrink-0 flex-wrap items-center gap-2">
+                    <label class="text-[12px] text-[#6a6a6a]">
+                      ₹{{ getInlineEdit(product) }}
                       <input
                         type="number"
                         min="1"
                         [ngModel]="getInlineEdit(product).price_inr"
                         (ngModelChange)="setInlineField(product, 'price_inr', $event)"
-                        class="ml-1 w-20 px-2 py-1 text-xs font-mono tabular-nums border border-[#D6D1C9] rounded"
+                        class="ml-1 w-20 rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-2 py-1.5 font-mono text-[12px] tabular-nums text-[#222222] outline-none focus:border-[2px] focus:border-[#222222]"
                       />
                     </label>
-                    <label class="text-[11px] text-[#57534E]">
+                    <label class="text-[12px] text-[#6a6a6a]">
                       Qty
                       <input
                         type="number"
                         min="0"
                         [ngModel]="getInlineEdit(product).stock_quantity"
                         (ngModelChange)="setInlineField(product, 'stock_quantity', $event)"
-                        class="ml-1 w-16 px-2 py-1 text-xs font-mono tabular-nums border border-[#D6D1C9] rounded"
+                        class="ml-1 w-16 rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-2 py-1.5 font-mono text-[12px] tabular-nums text-[#222222] outline-none focus:border-[2px] focus:border-[#222222]"
                       />
                     </label>
 
                     <button
                       type="button"
                       (click)="handleInlineSave(product)"
-                      class="px-2.5 py-1.5 bg-[#18181B] hover:bg-[#27272A] text-white text-xs rounded cursor-pointer"
+                      class="cursor-pointer rounded-[8px] border border-[#222222] bg-[#ffffff] px-3 py-1.5 text-[12px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]"
                     >
                       Save
                     </button>
@@ -429,7 +453,7 @@
                     <button
                       type="button"
                       (click)="startEditProduct(product)"
-                      class="px-2 py-1.5 text-xs text-[#57534E] hover:text-[#18181B] border border-[#E6E2DC] rounded cursor-pointer"
+                      class="cursor-pointer rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3 py-1.5 text-[12px] font-medium text-[#3f3f3f] transition hover:border-[#222222]"
                     >
                       Edit
                     </button>
@@ -437,7 +461,7 @@
                     <button
                       type="button"
                       (click)="handleDeleteProduct(product)"
-                      class="px-2 py-1.5 text-xs text-[#57534E] hover:text-[#B91C1C] border border-[#E6E2DC] rounded cursor-pointer"
+                      class="cursor-pointer rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3 py-1.5 text-[12px] font-medium text-[#c13515] transition hover:border-[#c13515] hover:text-[#b32505]"
                     >
                       Delete
                     </button>
@@ -453,12 +477,12 @@
     <!-- TAB 2: NOTIFICATIONS -->
     @if (activeTab() === 'notifications') {
       <div class="space-y-6">
-        <div class="bg-white border border-[#E6E2DC] rounded-lg p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-[#dddddd] bg-[#ffffff] p-5">
           <div class="space-y-1">
-            <p class="text-sm font-semibold text-[#18181B]">
+            <p class="text-[14px] font-semibold text-[#222222]">
               Dispatch Channels: Email ({{ adminNotifyEmail() }}) · WhatsApp ({{ adminNotifyWhatsapp() }})
             </p>
-            <p class="text-xs text-[#57534E]">
+            <p class="text-[13px] text-[#6a6a6a]">
               SMTP Email: {{ smtpConfigured() ? 'Live SMTP Connected' : 'Direct mailto & portal log active' }}
               · WhatsApp API: {{ whatsappApiConfigured() ? 'Live Cloud API Connected' : 'Direct WhatsApp Web & portal log active' }}
             </p>
@@ -466,32 +490,32 @@
           <button
             type="button"
             (click)="activeTab.set('settings')"
-            class="px-3 py-1.5 text-xs font-medium border border-[#D6D1C9] rounded-md hover:border-[#18181B] cursor-pointer"
+            class="h-[40px] cursor-pointer rounded-[8px] border border-[#222222] bg-[#ffffff] px-4 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]"
           >
             Configure Recipients
           </button>
         </div>
 
         @if (notifications().length === 0) {
-          <div class="bg-white border border-[#E6E2DC] rounded-lg p-12 text-center text-sm text-[#57534E]">
-            No purchase notifications yet. When a customer completes an order, WhatsApp &amp; Email delivery alerts appear here automatically.
+          <div class="rounded-[14px] border border-[#dddddd] bg-[#f7f7f7] p-12 text-center text-[14px] text-[#6a6a6a]">
+            No purchase notifications yet. When a customer completes an order, WhatsApp & Email delivery alerts appear here automatically.
           </div>
         } @else {
           <div class="space-y-4">
             @for (note of notifications(); track note.id) {
               <article
-                [class]="note.isRead ? 'border-[#E6E2DC]' : 'border-[#6E1D2F]'"
-                class="bg-white border rounded-lg p-6 space-y-4"
+                [class]="note.isRead ? 'border-[#dddddd]' : 'border-[#ff385c]'"
+                class="space-y-4 rounded-[14px] border bg-[#ffffff] p-6 shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]"
               >
-                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#E6E2DC] pb-3">
+                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#ebebeb] pb-3">
                   <div>
-                    <p class="text-xs uppercase tracking-wider text-[#57534E]">
+                    <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">
                       Order #{{ note.orderNumber }} · {{ note.createdAt | date : 'medium' }}
                       @if (!note.isRead) {
-                        <span> · Unread</span>
+                        <span class="text-[#ff385c]"> · Unread</span>
                       }
                     </p>
-                    <h3 class="mt-1 text-base font-semibold text-[#18181B]">
+                    <h3 class="mt-1 text-[16px] font-semibold text-[#222222]">
                       {{ note.emailSubject }}
                     </h3>
                   </div>
@@ -501,13 +525,13 @@
                       [href]="buildWhatsAppUrl(note)"
                       target="_blank"
                       rel="noreferrer"
-                      class="px-3 py-1.5 bg-[#0F5132] hover:bg-[#0B3D25] text-white text-xs font-medium rounded-md whitespace-nowrap"
+                      class="inline-flex h-[36px] items-center whitespace-nowrap rounded-[8px] border border-[#222222] bg-[#ffffff] px-3.5 text-[13px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]"
                     >
                       Open WhatsApp ↗
                     </a>
                     <a
                       [href]="buildMailUrl(note)"
-                      class="px-3 py-1.5 bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-medium rounded-md whitespace-nowrap"
+                      class="inline-flex h-[36px] items-center whitespace-nowrap rounded-[8px] border border-[#222222] bg-[#f2f2f2] px-3.5 text-[13px] font-medium text-[#222222] transition hover:bg-[#ebebeb]"
                     >
                       Email Client
                     </a>
@@ -515,7 +539,7 @@
                       <button
                         type="button"
                         (click)="handleMarkNotificationRead(note.id)"
-                        class="px-3 py-1.5 border border-[#D6D1C9] text-xs font-medium text-[#18181B] rounded-md cursor-pointer"
+                        class="h-[36px] cursor-pointer rounded-[8px] bg-[#E11A45] px-3.5 text-[13px] font-medium text-[#ffffff] transition active:bg-[#e00b41]"
                       >
                         Mark Read
                       </button>
@@ -523,17 +547,17 @@
                   </div>
                 </div>
 
-                <pre class="whitespace-pre-wrap font-sans text-sm text-[#18181B] bg-[#FAF9F7] border border-[#E6E2DC] rounded-md p-4 leading-relaxed">{{ note.messageBody }}</pre>
+                <pre class="whitespace-pre-wrap rounded-[8px] border border-[#ebebeb] bg-[#f7f7f7] p-4 font-sans text-[14px] leading-[1.5] text-[#222222]">{{ note.messageBody }}</pre>
 
-                <div class="text-xs text-[#57534E] flex flex-wrap gap-4">
+                <div class="flex flex-wrap gap-4 text-[13px] text-[#6a6a6a]">
                   <span>
-                    Email ({{ note.recipientEmail }}): <strong class="text-[#18181B]">{{ note.emailStatus }}</strong>
+                    Email ({{ note.recipientEmail }}): <strong class="text-[#222222]">{{ note.emailStatus }}</strong>
                   </span>
                   <span>
-                    WhatsApp ({{ note.recipientWhatsapp }}): <strong class="text-[#18181B]">{{ note.whatsappStatus }}</strong>
+                    WhatsApp ({{ note.recipientWhatsapp }}): <strong class="text-[#222222]">{{ note.whatsappStatus }}</strong>
                   </span>
                   @if (note.dispatchError) {
-                    <span class="text-[#B91C1C]">{{ note.dispatchError }}</span>
+                    <span class="text-[#c13515]">{{ note.dispatchError }}</span>
                   }
                 </div>
               </article>
@@ -545,34 +569,34 @@
 
     <!-- TAB 3: ORDERS -->
     @if (activeTab() === 'orders') {
-      <div class="bg-white border border-[#E6E2DC] rounded-lg overflow-hidden">
-        <div class="px-6 py-4 border-b border-[#E6E2DC]">
-          <h2 class="font-display text-2xl font-semibold text-[#18181B]">
+      <div class="overflow-hidden rounded-[20px] border border-[#dddddd] bg-[#ffffff] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]">
+        <div class="border-b border-[#ebebeb] px-6 py-4">
+          <h2 class="text-[20px] font-semibold leading-[1.2] text-[#222222]">
             Customer Orders ({{ orders().length }})
           </h2>
         </div>
 
         @if (orders().length === 0) {
-          <div class="p-10 text-center text-sm text-[#57534E]">No customer orders placed yet.</div>
+          <div class="p-10 text-center text-[14px] text-[#6a6a6a]">No customer orders placed yet.</div>
         } @else {
-          <div class="divide-y divide-[#E6E2DC]">
+          <div class="divide-y divide-[#ebebeb]">
             @for (order of orders(); track order.id) {
-              <div class="p-6 space-y-3">
+              <div class="space-y-3 p-6">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p class="font-mono text-sm font-semibold text-[#18181B]">#{{ order.id }}</p>
-                    <p class="text-xs text-[#57534E]">
+                    <p class="font-mono text-[14px] font-semibold text-[#222222]">#{{ order.id }}</p>
+                    <p class="text-[13px] text-[#6a6a6a]">
                       {{ order.createdAt | date : 'medium' }} · {{ order.customerName }}
                     </p>
                   </div>
                   <div class="flex items-center gap-4">
-                    <span class="font-mono text-base font-semibold tabular-nums text-[#18181B]">
+                    <span class="font-mono text-[16px] font-semibold tabular-nums text-[#222222]">
                       ₹{{ order.totalInr | number : '1.0-0' }}
                     </span>
                     <select
                       [ngModel]="order.status"
                       (ngModelChange)="handleUpdateOrderStatus(order.id, $event)"
-                      class="px-3 py-1.5 text-xs font-medium border border-[#D6D1C9] rounded-md bg-white focus:outline-none focus:border-[#6E1D2F]"
+                      class="h-[40px] rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3 text-[13px] font-medium text-[#222222] outline-none focus:border-[2px] focus:border-[#222222]"
                     >
                       <option value="confirmed">Confirmed</option>
                       <option value="packed">Packed</option>
@@ -582,17 +606,17 @@
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs bg-[#FAF9F7] border border-[#E6E2DC] rounded-md p-3.5">
+                <div class="grid grid-cols-1 gap-4 rounded-[14px] border border-[#ebebeb] bg-[#f7f7f7] p-4 text-[13px] md:grid-cols-2">
                   <div class="space-y-1">
-                    <p class="uppercase tracking-wider text-[#57534E]">Customer Contact</p>
-                    <p class="text-[#18181B]">Email: {{ order.customerEmail }}</p>
-                    <p class="text-[#18181B] font-mono tabular-nums">Mobile: {{ order.customerMobile }}</p>
-                    <p class="text-[#18181B]">Mailing Address: {{ order.shippingAddress }}</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">Customer Contact</p>
+                    <p class="text-[#222222]">Email: {{ order.customerEmail }}</p>
+                    <p class="font-mono tabular-nums text-[#222222]">Mobile: {{ order.customerMobile }}</p>
+                    <p class="text-[#222222]">Mailing Address: {{ order.shippingAddress }}</p>
                   </div>
                   <div class="space-y-1">
-                    <p class="uppercase tracking-wider text-[#57534E]">Items Purchased</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">Items Purchased</p>
                     @for (item of order.items; track $index) {
-                      <p class="text-[#18181B]">
+                      <p class="text-[#222222]">
                         {{ item.productTitle }} ({{ item.productCategory }} · {{ item.productType }}) ×
                         <span class="font-mono">{{ item.quantity }}</span> —
                         <span class="font-mono tabular-nums">₹{{ item.lineTotalInr | number : '1.0-0' }}</span>
@@ -609,19 +633,19 @@
 
     <!-- TAB 4: SETTINGS & INQUIRIES -->
     @if (activeTab() === 'settings') {
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         <form
           (ngSubmit)="handleSaveSettings()"
-          class="lg:col-span-5 bg-white border border-[#E6E2DC] rounded-lg p-6 space-y-4"
+          class="space-y-4 rounded-[20px] border border-[#dddddd] bg-[#ffffff] p-6 shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0] lg:col-span-5"
         >
-          <div class="border-b border-[#E6E2DC] pb-3">
-            <h2 class="font-display text-2xl font-semibold text-[#18181B]">
+          <div class="border-b border-[#ebebeb] pb-3">
+            <h2 class="text-[20px] font-semibold leading-[1.2] text-[#222222]">
               Admin Alert Recipients
             </h2>
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">
+            <label class="mb-1.5 block text-[14px] font-medium text-[#222222]">
               Admin Notification Email *
             </label>
             <input
@@ -630,12 +654,12 @@
               required
               [ngModel]="adminNotifyEmail()"
               (ngModelChange)="adminNotifyEmail.set($event)"
-              class="w-full px-3 py-2 text-sm border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+              class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
             />
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-[#18181B] mb-1">
+            <label class="mb-1.5 block text-[14px] font-medium text-[#222222]">
               Admin WhatsApp Number (with country code) *
             </label>
             <input
@@ -645,41 +669,41 @@
               [ngModel]="adminNotifyWhatsapp()"
               (ngModelChange)="adminNotifyWhatsapp.set($event)"
               placeholder="+91 98400 00000"
-              class="w-full px-3 py-2 text-sm font-mono border border-[#D6D1C9] rounded-md focus:outline-none focus:border-[#6E1D2F]"
+              class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 font-mono text-[14px] text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
             />
           </div>
 
           <button
             type="submit"
-            class="px-4 py-2.5 bg-[#6E1D2F] hover:bg-[#541523] text-white text-sm font-medium rounded-md transition-colors cursor-pointer"
+            class="min-h-[48px] cursor-pointer rounded-[8px] bg-[#E11A45] px-6 py-3 text-[16px] font-medium text-[#ffffff] transition active:bg-[#e00b41]"
           >
             Save Alert Settings
           </button>
         </form>
 
-        <div class="lg:col-span-7 bg-white border border-[#E6E2DC] rounded-lg overflow-hidden">
-          <div class="px-6 py-4 border-b border-[#E6E2DC]">
-            <h2 class="font-display text-2xl font-semibold text-[#18181B]">
+        <div class="overflow-hidden rounded-[20px] border border-[#dddddd] bg-[#ffffff] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0] lg:col-span-7">
+          <div class="border-b border-[#ebebeb] px-6 py-4">
+            <h2 class="text-[20px] font-semibold leading-[1.2] text-[#222222]">
               Contact Page Inquiries ({{ inquiries().length }})
             </h2>
           </div>
 
           @if (inquiries().length === 0) {
-            <div class="p-8 text-center text-sm text-[#57534E]">
+            <div class="p-8 text-center text-[14px] text-[#6a6a6a]">
               No customer messages received yet.
             </div>
           } @else {
-            <div class="divide-y divide-[#E6E2DC]">
+            <div class="divide-y divide-[#ebebeb]">
               @for (msg of inquiries(); track msg.id) {
-                <div class="p-5 space-y-1.5">
+                <div class="space-y-1.5 p-5">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <p class="text-sm font-semibold text-[#18181B]">{{ msg.subject }}</p>
-                    <span class="text-xs text-[#57534E]">{{ msg.createdAt | date : 'mediumDate' }}</span>
+                    <p class="text-[15px] font-semibold text-[#222222]">{{ msg.subject }}</p>
+                    <span class="text-[12px] text-[#6a6a6a]">{{ msg.createdAt | date : 'mediumDate' }}</span>
                   </div>
-                  <p class="text-xs text-[#57534E]">
-                    {{ msg.name }} · {{ msg.email }} · <span class="font-mono">{{ msg.mobile }}</span>
+                  <p class="text-[13px] text-[#6a6a6a]">
+                    {{ msg.name }} · {{ msg.email }} · <span class="font-mono text-[#3f3f3f]">{{ msg.mobile }}</span>
                   </p>
-                  <p class="text-sm text-[#18181B] pt-1">{{ msg.message }}</p>
+                  <p class="pt-1 text-[14px] text-[#222222]">{{ msg.message }}</p>
                 </div>
               }
             </div>

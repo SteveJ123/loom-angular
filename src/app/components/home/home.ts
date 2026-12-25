@@ -5,9 +5,10 @@ import { FormsModule } from '@angular/forms';
 import { StoreService } from '../../services/store.service';
 import { Footer } from '../footer/footer';
 import { Nav } from '../nav/nav';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [CommonModule, FormsModule, AdminPortalComponent,  Nav, Footer],
+  imports: [CommonModule, FormsModule, AdminPortalComponent, Nav, Footer, RouterLink],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',
@@ -15,6 +16,7 @@ import { Nav } from '../nav/nav';
 export class Home {
 
   readonly store = inject(StoreService);
+  readonly router = inject(Router);
   readonly activePage = signal<any>('home');
   readonly categoryFilter = signal<'all' | any>('all');
   readonly customerProfile = signal<any | null>(null);
@@ -51,9 +53,10 @@ readonly filteredProducts = computed(() => {
   
 
   navigateAndFilter(category: 'all' | any): void {
-    this.categoryFilter.set(category);
-    this.activePage.set('products');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // this.categoryFilter.set(category);
+    // this.activePage.set('products');
+    // window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.router.navigate(['/products'])
   }
 
    readonly isCustomerSignedIn = computed(() => Boolean(this.customerProfile()));
