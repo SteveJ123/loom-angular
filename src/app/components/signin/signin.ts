@@ -125,49 +125,7 @@ export class Signin {
         const ctrl = this.form.controls[name];
         return ctrl.invalid && (ctrl.touched || this.isSubmitted());
     }
-
-    //   onSubmit(): void {
-    //     this.isSubmitted.set(true);
-
-    //     if (this.form.invalid) {
-    //       this.form.markAllAsTouched();
-    //       return;
-    //     }
-
-    //     const {
-    //       fullName,
-    //       mobileNumber,
-    //       email,
-    //       addressLine1,
-    //       city,
-    //       pincode,
-    //       state,
-    //       password,
-    //     } = this.form.getRawValue();
-
-    //     if (this.mode() === 'signup') {
-    //       this.submittedAuth.emit({
-    //         mode: 'signup',
-    //         fullName: fullName.trim(),
-    //         mobileNumber: mobileNumber.trim(),
-    //         email: email.trim(),
-    //         password,
-    //         address: {
-    //           addressLine1: addressLine1.trim(),
-    //           city: city.trim(),
-    //           state: state.trim(),
-    //           pincode: pincode.trim(),
-    //         },
-    //       });
-    //     } else {
-    //       this.submittedAuth.emit({
-    //         mode: 'signin',
-    //         email: email.trim(),
-    //         password,
-    //       });
-    //     }
-    //   }
-
+    
     private readonly authService = inject(AuthService);
 
     readonly isSubmitting = signal(false);

@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
 import { CommonModule, DecimalPipe, Location } from '@angular/common';
 import { CartService } from '../../services/cart.service';
 import { Router } from '@angular/router';
@@ -18,6 +18,7 @@ export class Cart {
   private readonly router = inject(Router);
   private readonly storeService = inject(StoreService);
   private readonly authService = inject(AuthService);
+  private readonly cd = inject(ChangeDetectorRef);
 
   goBack(): void {
     if (window.history.length > 1) {

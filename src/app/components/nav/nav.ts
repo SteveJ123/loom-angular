@@ -1,7 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, inject, input, output, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart.service';
+import { AuthService } from '../../services/auth.service';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [CommonModule, RouterLink],
@@ -10,34 +12,59 @@ import { CartService } from '../../services/cart.service';
   templateUrl: './nav.html',
 })
 export class Nav {
-  private readonly cart = inject(CartService);
-readonly isCustomerSignedIn = input<boolean>(false);
-  readonly customerEmailLabel = input<string>('My Account');
-  readonly openAccount = output<void>();
-  readonly cartCount = this.cart.count;
-  readonly cartOpen = this.cart.isOpen;
+  private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
-  readonly activePage = signal<any>('home');
-  // readonly cart = signal<any[]>([]);
+  private readonly cd = inject(ChangeDetectorRef);
 
-  // navigateTo(page: any): void {
-    // this.activePage.set(page);
-    // window.scrollTo({ top: 0, behavior: 'smooth' });
-  //   const targetPath = page === 'home' ? '/' : `/${page}`;
-  //   this.router.navigate([targetPath])
-  // }
+  readonly activePage = input<'home' | 'products' | 'about' | 'contact' | 'admin' | 'cart'>('home');
+  readonly cartCount = input<number>(0);
 
-  // readonly cartOpen = signal<boolean>(false);
+  readonly openAccount = output<void>();
+  readonly loggedOut = output<void>();
+  readonly navigate = output<any>();
 
-  // readonly cartCount = computed(() =>
-  //   this.cart().reduce((sum, item) => sum + item.quantity, 0)
-  // );
+  // readonly isCustomerSignedIn = computed(() => this.authService.hasValidToken());
 
-   navigateTo(page: string): void {
-    // existing navigation logic
-     this.activePage.set(page);
-    const targetPath = page === 'home' ? '/' : `/${page}`;
-    this.router.navigate([targetPath]);
-    window.scrollTo({ top: 0, behavior: 'smooth' });  
+  // readonly customerEmailLabel = computed(() => {
+  //   const user = this.authService.currentUser();
+  //   return user?.email || user?.fullName || 'Account';
+  // });
+
+//   private readonly session = toSignal(this.authService.session$, { requireSync: true });
+
+// readonly isCustomerSignedIn = computed(() => !!this.session().token);
+
+private readonly session = toSignal(this.authService.session$, { requireSync: true });
+
+readonly isCustomerSignedIn = computed(() => !!this.session().token);
+readonly customerEmailLabel = computed(
+  () => this.session().user?.email || this.session().user?.fullName || 'Account'
+);
+
+// readonly customerEmailLabel = computed(() => {
+//   const user = this.session().user;
+//   return user?.email || user?.fullName || 'Account';
+// });
+
+  navigateTo(page: any): void {
+    this.navigate.emit(page);
+
+    const routeMap: Record<any, string> = {
+      home: '/',
+      products: '/products',
+      about: '/about',
+      contact: '/contact',
+      adminlogin: '/adminlogin',
+      cart: '/cart',
+    };
+
+    void this.router.navigate([routeMap[page]]);
+  }
+
+  onLogout(): void {
+    this.authService.logout();
+    this.loggedOut.emit();
+    void this.router.navigate(['/signin']);
+    this.cd.detectChanges();
   }
 }

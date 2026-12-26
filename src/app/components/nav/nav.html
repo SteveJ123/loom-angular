@@ -2,114 +2,71 @@
   <!-- Top Navigation -->
   <header class="sticky top-0 z-30 h-20 border-b border-[#dddddd] bg-[#ffffff]/95 backdrop-blur">
     <div class="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-4 px-6">
-      <button
-        type="button"
-        (click)="navigateTo('home')"
-        aria-label="CVR Fashion Club Home"
-        class="group flex cursor-pointer items-center gap-2.5 focus:outline-none"
-      >
-        <img
-          src="/images/logo.jpeg"
-          alt="CVR Fashion Club logo"
-          class="h-9 w-9 rounded-full border border-[#ebebeb] bg-[#f7f7f7] object-contain p-0.5 transition-transform duration-200 group-hover:scale-105"
-        />
+      <button type="button" (click)="navigateTo('home')" aria-label="CVR Fashion Club Home"
+        class="group flex cursor-pointer items-center gap-2.5 focus:outline-none">
+        <img src="/images/logo.jpeg" alt="CVR Fashion Club logo"
+          class="h-9 w-9 rounded-full border border-[#ebebeb] bg-[#f7f7f7] object-contain p-0.5 transition-transform duration-200 group-hover:scale-105" />
       </button>
 
       <nav class="hidden items-center gap-6 md:flex">
-        <button
-          type="button"
-          (click)="navigateTo('home')"
-          [class]="
+        <button type="button" (click)="navigateTo('home')" [class]="
             activePage() === 'home'
               ? 'border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
               : 'pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
-          "
-          class="cursor-pointer whitespace-nowrap"
-        >
+          " class="cursor-pointer whitespace-nowrap">
           Home
         </button>
-        <button
-          type="button"
-          (click)="navigateTo('products')"
-          [class]="
+        <button type="button" (click)="navigateTo('products')" [class]="
             activePage() === 'products'
               ? 'border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
               : 'pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
-          "
-          class="cursor-pointer whitespace-nowrap"
-        >
+          " class="cursor-pointer whitespace-nowrap">
           Products
         </button>
-        <button
-          type="button"
-          (click)="navigateTo('about')"
-          [class]="
+        <button type="button" (click)="navigateTo('about')" [class]="
             activePage() === 'about'
               ? 'border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
               : 'pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
-          "
-          class="cursor-pointer whitespace-nowrap"
-        >
+          " class="cursor-pointer whitespace-nowrap">
           About
         </button>
-        <button
-          type="button"
-          (click)="navigateTo('contact')"
-          [class]="
+        <button type="button" (click)="navigateTo('contact')" [class]="
             activePage() === 'contact'
               ? 'border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
               : 'pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
-          "
-          class="cursor-pointer whitespace-nowrap"
-        >
+          " class="cursor-pointer whitespace-nowrap">
           Contact
         </button>
-        <button
-          type="button"
-          (click)="navigateTo('adminlogin')"
-          [class]="
+        <button type="button" (click)="navigateTo('adminlogin')" [class]="
             activePage() === 'admin'
               ? 'border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
               : 'pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
-          "
-          class="cursor-pointer whitespace-nowrap"
-        >
+          " class="cursor-pointer whitespace-nowrap">
           Admin
         </button>
       </nav>
 
       <div class="flex items-center gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
-          @if (isCustomerSignedIn()) {
-            <button
-              type="button"
-              (click)="openAccount.emit()"
-              class="h-[40px] cursor-pointer whitespace-nowrap rounded-full border border-[#dddddd] bg-[#ffffff] px-4 text-[14px] font-medium text-[#222222] transition hover:border-[#222222]"
-            >
-              {{ customerEmailLabel() }}
-            </button>
+          @if (isCustomerSignedIn()) {          
+          <button type="button" (click)="onLogout()"
+            class="h-[40px] cursor-pointer whitespace-nowrap rounded-full border border-[#dddddd] bg-[#f7f7f7] px-4 text-[14px] font-medium text-[#222222] transition hover:border-[#222222] hover:bg-[#ebebeb]">
+            Log out
+          </button>
           } @else {
-            <a
-              routerLink="/signin"
-              class="inline-flex h-[40px] cursor-pointer items-center whitespace-nowrap rounded-full border border-[#dddddd] bg-[#ffffff] px-4 text-[14px] font-medium text-[#222222] transition hover:border-[#222222]"
-            >
-              Sign In
-            </a>
-            <a
-              routerLink="/signin"
-              [queryParams]="{ mode: 'signup' }"
-              class="inline-flex h-[40px] cursor-pointer items-center whitespace-nowrap rounded-full bg-[#E11A45] px-5 text-[14px] font-medium text-[#ffffff] transition active:bg-[#e00b41]"
-            >
-              Sign Up
-            </a>
+          <a routerLink="/signin"
+            class="inline-flex h-[40px] cursor-pointer items-center whitespace-nowrap rounded-full border border-[#dddddd] bg-[#ffffff] px-4 text-[14px] font-medium text-[#222222] transition hover:border-[#222222]">
+            Sign In
+          </a>
+          <a routerLink="/signin" [queryParams]="{ mode: 'signup' }"
+            class="inline-flex h-[40px] cursor-pointer items-center whitespace-nowrap rounded-full bg-[#E11A45] px-5 text-[14px] font-medium text-[#ffffff] transition active:bg-[#e00b41]">
+            Sign Up
+          </a>
           }
         </div>
 
-        <button
-          type="button"
-          (click)="navigateTo('cart')"
-          class="h-[40px] cursor-pointer whitespace-nowrap rounded-full border border-[#222222] bg-[#f2f2f2] px-4 text-[14px] font-medium text-[#222222] transition hover:bg-[#ebebeb]"
-        >
+        <button type="button" (click)="navigateTo('cart')"
+          class="h-[40px] cursor-pointer whitespace-nowrap rounded-full border border-[#222222] bg-[#f2f2f2] px-4 text-[14px] font-medium text-[#222222] transition hover:bg-[#ebebeb]">
           Bag ({{ cartCount() }})
         </button>
       </div>

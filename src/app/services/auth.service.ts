@@ -1,144 +1,111 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { firstValueFrom } from 'rxjs';
-// import type { CustomerProfile, OrderRecord } from '../models/store.models';
+import { BehaviorSubject, firstValueFrom } from 'rxjs';
 
-// export interface AuthResponse {
-//   token: string;
-//   user: CustomerProfile;
-//   orders?: OrderRecord[];
-// }
+export interface Session {
+  token: string | null;
+  user: any | null;
+}
 
 const TOKEN_KEY = 'cvr_auth_token';
 const USER_KEY = 'cvr_user';
 
 @Injectable({ providedIn: 'root' })
-
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = 'http://localhost:3000';
-  private readonly tokenKey = 'customer_session_token';
 
-  getSessionToken(): string {
-    return localStorage.getItem(this.tokenKey) || '';
+  private readonly session = new BehaviorSubject<Session>(this.readSession());
+  readonly session$ = this.session.asObservable();
+  readonly currentUser = signal<any | null>(this.session.value.user);
+
+  constructor() {
+    window.addEventListener('storage', () => this.sync());
+    setInterval(() => this.sync(), 1000);
   }
 
-  setSessionToken(token: string | null): void {
-    if (token) {
-      localStorage.setItem(this.tokenKey, token);
-    } else {
-      localStorage.removeItem(this.tokenKey);
-    }
+  authenticate(payload: any): Promise<any> {
+    const { mode, ...body } = payload;
+    return this.post(mode === 'signup' ? '/api/auth/register' : '/api/auth/login', body);
   }
 
-  async signIn(email: string, password: string): Promise<any> {
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/api/auth/signin`, {
-        email: email.trim(),
-        password,
-      })
-    );
+  onAuthSubmit(payload: any): Promise<any> {
+    return this.authenticate(payload);
   }
 
-  async signUp(payload: {
-    name: string;
-    email: string;
-    mobileNumber: string;
-    defaultAddress: string;
-    password: string;
-  }): Promise<any> {
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/api/auth/signup`, {
-        name: payload.name.trim(),
-        email: payload.email.trim(),
-        mobileNumber: payload.mobileNumber.trim(),
-        defaultAddress: payload.defaultAddress.trim(),
-        password: payload.password,
-      })
-    );
+  signIn(email: string, password: string): Promise<any> {
+    return this.post('/api/auth/signin', { email: email.trim(), password });
   }
 
-  async onAuthSubmit(payload: any): Promise<void> {
-  const endpoint = payload.mode === 'signup' ? '/api/auth/register' : '/api/auth/login';
-  const res = await firstValueFrom(
-    this.http.post<{ token: string; user: any }>(`${this.baseUrl}${endpoint}`, payload)
-  );
-  localStorage.setItem('cvr_auth_token', res.token);
-  localStorage.setItem('cvr_user', JSON.stringify(res.user));
-}
-
-readonly currentUser = signal<any | null>(this.readStoredUser());
-
-
-  async authenticate(payload: any): Promise<any> {
-    const endpoint = payload.mode === 'signup' ? '/api/auth/register' : '/api/auth/login';
-
-    const body =
-      payload.mode === 'signup'
-        ? {
-            fullName: payload.fullName,
-            mobileNumber: payload.mobileNumber,
-            email: payload.email,
-            password: payload.password,
-            address: payload.address,
-          }
-        : {
-            email: payload.email,
-            password: payload.password,
-          };
-
-    const res = await firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}${endpoint}`, body)
-    );
-
-    if (res?.token) {
-      localStorage.setItem(TOKEN_KEY, res.token);
-    }
-    if (res?.user) {
-      localStorage.setItem(USER_KEY, JSON.stringify(res.user));
-      this.currentUser.set(res.user);
-    }
-
-    return res;
+  signUp(payload: any): Promise<any> {
+    return this.post('/api/auth/signup', payload);
   }
 
   getToken(): string | null {
-    return localStorage.getItem(TOKEN_KEY);
+    return this.session.value.token;
+  }
+
+  getSessionToken(): string {
+    return this.getToken() ?? '';
+  }
+
+  setSessionToken(token: string | null): void {
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+    else localStorage.removeItem(TOKEN_KEY);
+    this.sync();
+  }
+
+  hasValidToken(): boolean {
+    return this.isValid(this.getToken());
   }
 
   logout(): void {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
-    this.currentUser.set(null);
+    this.sync();
   }
 
-   hasValidToken(): boolean {
-    const token = this.getToken();
-    console.log('token', token);
-    if (!token) return false;
+  private async post(url: string, body: any): Promise<any> {
+    const res = await firstValueFrom(this.http.post<any>(`${this.baseUrl}${url}`, body));
+    console.log('auth response', res);
+    if (res?.user) localStorage.setItem(USER_KEY, JSON.stringify(res.user));
+    if (res?.token) localStorage.setItem(TOKEN_KEY, res.token);
+    this.sync();
+    return res;
+  }
 
+  private sync(): void {
+    const next = this.readSession();
+    if (next.token !== this.session.value.token) {
+      this.currentUser.set(next.user);
+      this.session.next(next); // this updates the nav
+    }
+  }
+
+  private readSession(): Session {
+    const token = localStorage.getItem(TOKEN_KEY);
+    return this.isValid(token)
+      ? { token, user: this.readStoredUser() }
+      : { token: null, user: null };
+  }
+
+  private isValid(token: string | null): boolean {
+    if (!token) return false;
     const parts = token.split('.');
     if (parts.length !== 3) return false;
-
     try {
-      const normalized = parts[1].replace(/-/g, '+').replace(/_/g, '/');
-      const payload = JSON.parse(atob(normalized)) as { exp?: number };
-      if (typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now()) {
-        return false;
-      }
-      return true;
+      const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return !payload.exp || payload.exp * 1000 > Date.now();
     } catch {
       return false;
     }
   }
-  
+
   private readStoredUser(): any | null {
     try {
-      const raw = localStorage.getItem(USER_KEY);
-      return raw ? (JSON.parse(raw) as any) : null;
+      return JSON.parse(localStorage.getItem(USER_KEY) ?? 'null');
     } catch {
       return null;
     }
   }
-
 }
