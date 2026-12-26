@@ -15,7 +15,8 @@ export function normalizeProduct(raw: any): any {
     description: raw.description ?? '',
     priceInr: raw.priceInr ?? raw.price_inr ?? 0,
     stockQuantity: raw.stockQuantity ?? raw.stock_quantity ?? 0,
-    imageUrl: raw.imageUrl ?? raw.image_url ?? ''
+    imageUrl: raw.imageUrl ?? raw.image_url ?? '',
+    color: raw.color ?? '',
   };
 }
 
@@ -248,4 +249,12 @@ export class ProductDetails {
     // a mouse already zooms on hover, so only taps toggle
     if (this.lastPointer !== 'mouse') this.toggleZoom();
   }
+
+  readonly hoveredIndex = signal<number | null>(null);
+
+readonly colorLabel = computed(() => {
+  console.log("this.variants()", this.variants());
+  const variant = this.variants()[this.hoveredIndex() ?? this.activeIndex()];
+  return variant?.color?.trim() || variant?.title || 'Not specified';
+});
 }

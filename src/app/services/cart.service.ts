@@ -8,6 +8,9 @@ export interface CartProduct {
   category?: string;
   productType?: string;
   stockQuantity: number;
+  color?: string;
+  material?: string;
+  description?: string;
 }
 
 export interface CartItem {

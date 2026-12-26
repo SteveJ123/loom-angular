@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 // import type { CustomerProfile, OrderRecord } from '../models/store.models';
@@ -9,7 +9,11 @@ import { firstValueFrom } from 'rxjs';
 //   orders?: OrderRecord[];
 // }
 
+const TOKEN_KEY = 'cvr_auth_token';
+const USER_KEY = 'cvr_user';
+
 @Injectable({ providedIn: 'root' })
+
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = 'http://localhost:3000';
@@ -53,4 +57,88 @@ export class AuthService {
       })
     );
   }
+
+  async onAuthSubmit(payload: any): Promise<void> {
+  const endpoint = payload.mode === 'signup' ? '/api/auth/register' : '/api/auth/login';
+  const res = await firstValueFrom(
+    this.http.post<{ token: string; user: any }>(`${this.baseUrl}${endpoint}`, payload)
+  );
+  localStorage.setItem('cvr_auth_token', res.token);
+  localStorage.setItem('cvr_user', JSON.stringify(res.user));
+}
+
+readonly currentUser = signal<any | null>(this.readStoredUser());
+
+
+  async authenticate(payload: any): Promise<any> {
+    const endpoint = payload.mode === 'signup' ? '/api/auth/register' : '/api/auth/login';
+
+    const body =
+      payload.mode === 'signup'
+        ? {
+            fullName: payload.fullName,
+            mobileNumber: payload.mobileNumber,
+            email: payload.email,
+            password: payload.password,
+            address: payload.address,
+          }
+        : {
+            email: payload.email,
+            password: payload.password,
+          };
+
+    const res = await firstValueFrom(
+      this.http.post<any>(`${this.baseUrl}${endpoint}`, body)
+    );
+
+    if (res?.token) {
+      localStorage.setItem(TOKEN_KEY, res.token);
+    }
+    if (res?.user) {
+      localStorage.setItem(USER_KEY, JSON.stringify(res.user));
+      this.currentUser.set(res.user);
+    }
+
+    return res;
+  }
+
+  getToken(): string | null {
+    return localStorage.getItem(TOKEN_KEY);
+  }
+
+  logout(): void {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+    this.currentUser.set(null);
+  }
+
+   hasValidToken(): boolean {
+    const token = this.getToken();
+    console.log('token', token);
+    if (!token) return false;
+
+    const parts = token.split('.');
+    if (parts.length !== 3) return false;
+
+    try {
+      const normalized = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(atob(normalized)) as { exp?: number };
+      if (typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now()) {
+        return false;
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  
+  private readStoredUser(): any | null {
+    try {
+      const raw = localStorage.getItem(USER_KEY);
+      return raw ? (JSON.parse(raw) as any) : null;
+    } catch {
+      return null;
+    }
+  }
+
 }

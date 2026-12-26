@@ -37,7 +37,7 @@
           {{
             mode() === 'signin'
               ? 'Enter your credentials to continue.'
-              : 'Fill in your details to get started.'
+              : 'Fill in your details and delivery address to get started.'
           }}
         </p>
       </div>
@@ -55,6 +55,21 @@
             <p class="mt-1.5 text-[13px] text-[#c13515]">Please enter your full name.</p>
           }
         </div>
+
+        <div>
+          <label class="mb-1.5 block text-[14px] font-medium leading-[1.29] text-[#222222]">Mobile Number *</label>
+          <input
+            type="tel"
+            inputmode="numeric"
+            maxlength="10"
+            formControlName="mobileNumber"
+            placeholder="10-digit mobile number"
+            class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 font-mono text-[14px] text-[#222222] outline-none transition placeholder:text-[#6a6a6a] placeholder:opacity-100 focus:border-[2px] focus:border-[#222222]"
+          />
+          @if (hasError('mobileNumber')) {
+            <p class="mt-1.5 text-[13px] text-[#c13515]">Enter a valid 10-digit mobile number.</p>
+          }
+        </div>
       }
 
       <div>
@@ -69,6 +84,72 @@
           <p class="mt-1.5 text-[13px] text-[#c13515]">Enter a valid email address.</p>
         }
       </div>
+
+      @if (mode() === 'signup') {
+        <div class="space-y-3 rounded-[14px] border border-[#ebebeb] bg-[#f7f7f7] p-4">
+          <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">
+            Delivery Address
+          </p>
+
+          <div>
+            <label class="mb-1.5 block text-[14px] font-medium leading-[1.29] text-[#222222]">
+              Street Address / Door No. *
+            </label>
+            <textarea
+              rows="2"
+              formControlName="addressLine1"
+              placeholder="House/Flat no., street, locality"
+              class="w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 py-2.5 text-[14px] text-[#222222] outline-none transition placeholder:text-[#6a6a6a] placeholder:opacity-100 focus:border-[2px] focus:border-[#222222]"
+            ></textarea>
+            @if (hasError('addressLine1')) {
+              <p class="mt-1.5 text-[13px] text-[#c13515]">Please enter your delivery address.</p>
+            }
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label class="mb-1.5 block text-[14px] font-medium leading-[1.29] text-[#222222]">City *</label>
+              <input
+                type="text"
+                formControlName="city"
+                placeholder="e.g. Chennai"
+                class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] text-[#222222] outline-none transition placeholder:text-[#6a6a6a] placeholder:opacity-100 focus:border-[2px] focus:border-[#222222]"
+              />
+              @if (hasError('city')) {
+                <p class="mt-1.5 text-[13px] text-[#c13515]">City is required.</p>
+              }
+            </div>
+
+            <div>
+              <label class="mb-1.5 block text-[14px] font-medium leading-[1.29] text-[#222222]">PIN Code *</label>
+              <input
+                type="text"
+                inputmode="numeric"
+                maxlength="6"
+                formControlName="pincode"
+                placeholder="6-digit PIN"
+                class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 font-mono text-[14px] text-[#222222] outline-none transition placeholder:text-[#6a6a6a] placeholder:opacity-100 focus:border-[2px] focus:border-[#222222]"
+              />
+              @if (hasError('pincode')) {
+                <p class="mt-1.5 text-[13px] text-[#c13515]">Enter a valid 6-digit PIN.</p>
+              }
+            </div>
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-[14px] font-medium leading-[1.29] text-[#222222]">State *</label>
+            <input
+              type="text"
+              formControlName="state"
+              placeholder="e.g. Tamil Nadu"
+              class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] text-[#222222] outline-none transition placeholder:text-[#6a6a6a] placeholder:opacity-100 focus:border-[2px] focus:border-[#222222]"
+            />
+            @if (hasError('state')) {
+              <p class="mt-1.5 text-[13px] text-[#c13515]">State is required.</p>
+            }
+          </div>
+        </div>
+      }
 
       <div>
         <label class="mb-1.5 block text-[14px] font-medium leading-[1.29] text-[#222222]">Password *</label>

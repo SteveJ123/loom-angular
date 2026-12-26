@@ -38,31 +38,21 @@
 
   <!-- Search & Blouse Filters (Length + Price) -->
   <div
-    class="rounded-[20px] border border-[#dddddd] bg-[#ffffff] p-4 shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]"
-  >
+    class="rounded-[20px] border border-[#dddddd] bg-[#ffffff] p-4 shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]">
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-center">
       <!-- Search -->
       <div class="lg:col-span-4">
         <label for="blouse-search" class="sr-only">Search blouses</label>
-        <input
-          id="blouse-search"
-          type="search"
-          [ngModel]="searchQuery()"
-          (ngModelChange)="searchQuery.set($event)"
+        <input id="blouse-search" type="search" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)"
           placeholder="Search weave, type, material..."
-          class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]"
-        />
+          class="h-[48px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] text-[#222222] placeholder:text-[#6a6a6a] placeholder:opacity-100 outline-none transition focus:border-[2px] focus:border-[#222222]" />
       </div>
 
       <!-- Cloth Length Filter -->
       <div class="lg:col-span-3">
         <label for="length-filter" class="sr-only">Filter by cloth length</label>
-        <select
-          id="length-filter"
-          [ngModel]="lengthFilter()"
-          (ngModelChange)="lengthFilter.set($event)"
-          class="h-[48px] w-full cursor-pointer rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] font-medium text-[#222222] outline-none transition focus:border-[2px] focus:border-[#222222]"
-        >
+        <select id="length-filter" [ngModel]="lengthFilter()" (ngModelChange)="lengthFilter.set($event)"
+          class="h-[48px] w-full cursor-pointer rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] font-medium text-[#222222] outline-none transition focus:border-[2px] focus:border-[#222222]">
           <option value="all">All Lengths</option>
           <option value="1m">1 Meter (1m)</option>
           <option value="0.5m">Half Meter (0.5m)</option>
@@ -72,12 +62,8 @@
       <!-- Max Price Filter -->
       <div class="lg:col-span-3">
         <label for="price-filter" class="sr-only">Filter by price range</label>
-        <select
-          id="price-filter"
-          [ngModel]="priceFilter()"
-          (ngModelChange)="priceFilter.set($event)"
-          class="h-[48px] w-full cursor-pointer rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] font-medium text-[#222222] outline-none transition focus:border-[2px] focus:border-[#222222]"
-        >
+        <select id="price-filter" [ngModel]="priceFilter()" (ngModelChange)="priceFilter.set($event)"
+          class="h-[48px] w-full cursor-pointer rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[14px] font-medium text-[#222222] outline-none transition focus:border-[2px] focus:border-[#222222]">
           <option value="all">All Prices</option>
           <option value="under-1000">Under ₹1,000</option>
           <option value="1000-2500">₹1,000 – ₹2,500</option>
@@ -87,11 +73,8 @@
 
       <!-- Clear Filters -->
       <div class="flex lg:col-span-2 lg:justify-end">
-        <button
-          type="button"
-          (click)="resetFilters()"
-          class="h-[48px] w-full cursor-pointer whitespace-nowrap rounded-[8px] border border-[#222222] bg-[#ffffff] px-4 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] lg:w-auto"
-        >
+        <button type="button" (click)="resetFilters()"
+          class="h-[48px] w-full cursor-pointer whitespace-nowrap rounded-[8px] border border-[#222222] bg-[#ffffff] px-4 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] lg:w-auto">
           Reset Filters
         </button>
       </div>
@@ -99,113 +82,102 @@
   </div>
 
   @if (catalogError()) {
-    <div class="rounded-[14px] border border-[#c13515]/30 bg-[#f7f7f7] px-4 py-3 text-[14px] text-[#c13515]">
-      {{ catalogError() }}
-    </div>
+  <div class="rounded-[14px] border border-[#c13515]/30 bg-[#f7f7f7] px-4 py-3 text-[14px] text-[#c13515]">
+    {{ catalogError() }}
+  </div>
   }
 
   @if (loadingProducts()) {
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-      @for (n of [1, 2, 3, 4, 5, 6]; track n) {
-        <div class="h-96 animate-pulse rounded-[14px] border border-[#ebebeb] bg-[#f7f7f7]"></div>
-      }
-    </div>
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+    <div class="h-96 animate-pulse rounded-[14px] border border-[#ebebeb] bg-[#f7f7f7]"></div>
+    }
+  </div>
   } @else if (filteredProducts().length === 0) {
-    <div class="space-y-2 rounded-[14px] border border-[#dddddd] bg-[#ffffff] p-12 text-center">
-      <p class="text-[20px] font-semibold leading-[1.2] text-[#222222]">No matching blouses found</p>
-      <p class="text-[14px] text-[#6a6a6a]">
-        Try clearing your search or adjusting the cloth length and price filters.
-      </p>
-    </div>
+  <div class="space-y-2 rounded-[14px] border border-[#dddddd] bg-[#ffffff] p-12 text-center">
+    <p class="text-[20px] font-semibold leading-[1.2] text-[#222222]">No matching blouses found</p>
+    <p class="text-[14px] text-[#6a6a6a]">
+      Try clearing your search or adjusting the cloth length and price filters.
+    </p>
+  </div>
   } @else {
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-      @for (product of filteredProducts(); track product.id) {
-        <article
-          class="flex flex-col overflow-hidden rounded-[14px] bg-[#ffffff] transition-shadow duration-150 hover:shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]"
-        >
-          <button
-            type="button"
-            (click)="selectProduct.emit(product)"
-            class="w-full cursor-pointer overflow-hidden rounded-[14px] bg-[#f7f7f7] text-left"
-          >
-            <img
-              [src]="product.imageUrl"
-              [alt]="product.title"
-              referrerpolicy="no-referrer"
-              class="h-full w-full object-cover"
-            />
-          </button>
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    @for (product of filteredProducts(); track product.id) {
+    <article
+      class="flex flex-col overflow-hidden rounded-[14px] bg-[#ffffff] transition-shadow duration-150 hover:shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]">
+      <button type="button" (click)="selectProduct.emit(product)"
+        class="w-full cursor-pointer overflow-hidden rounded-[14px] bg-[#f7f7f7] text-left">
+        <img [src]="product.imageUrl" [alt]="product.title" referrerpolicy="no-referrer"
+          class="h-full w-full object-cover" />
+      </button>
 
-          <div class="flex flex-1 flex-col justify-between pt-4 pb-2">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <p class="text-[12px] font-bold uppercase tracking-[0.02em] text-[#6a6a6a]">
-                  blouse · {{ product.productType }}
-                </p>
-                @if (product?.cloth_length) {
-                  <span
-                    class="rounded-full border border-[#dddddd] bg-[#ffffff] px-2.5 py-1 text-[11px] font-semibold text-[#222222] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]"
-                  >
-                    {{ product?.cloth_length === '0.5m' ? '0.5m' : '1m' }}
-                  </span>
-                }
-              </div>
+      <div class="flex flex-1 flex-col justify-between pt-4 pb-2">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[12px] font-bold uppercase tracking-[0.02em] text-[#6a6a6a]">
+              blouse · {{ product.productType }}
+            </p>
+            @if (product?.cloth_length) {
+            <span
+              class="rounded-full border border-[#dddddd] bg-[#ffffff] px-2.5 py-1 text-[11px] font-semibold text-[#222222] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]">
+              {{ product?.cloth_length === '0.5m' ? '0.5m' : '1m' }}
+            </span>
+            }
+          </div>
 
-              <h2 class="mt-1.5 text-[16px] font-semibold leading-[1.25] text-[#222222]">
-                <button
-                  type="button"
-                  (click)="selectProduct.emit(product)"
-                  class="cursor-pointer text-left hover:underline"
-                >
-                  {{ product.title }}
-                </button>
-              </h2>
+          <h2 class="mt-1.5 text-[16px] font-semibold leading-[1.25] text-[#222222]">
+            <button type="button" (click)="selectProduct.emit(product)"
+              class="cursor-pointer text-left hover:underline">
+              {{ product.title }}
+            </button>
+          </h2>
 
-              @if (product.material) {
-                <p class="mt-1 line-clamp-1 text-[14px] text-[#6a6a6a]">{{ product.material }}</p>
-              }
-            </div>
+          @if (product.material) {
+          <p class="mt-1 line-clamp-1 text-[14px] text-[#6a6a6a]">{{ product.material }}</p>
+          }
+        </div>
 
-            <div class="mt-4 flex items-center justify-between gap-3 border-t border-[#ebebeb] pt-3.5">
-              <div>
-                <p class="font-mono text-[14px] font-semibold tabular-nums text-[#222222]">
-                  ₹{{ product.priceInr | number : '1.0-0' }}
-                </p>
-                <p
-                  class="text-[13px]"
-                  [class]="
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-[#ebebeb] pt-3.5">
+          <div>
+            <p class="font-mono text-[14px] font-semibold tabular-nums text-[#222222]">
+              ₹{{ product.priceInr | number : '1.0-0' }}
+            </p>
+            <p class="text-[13px]" [class]="
                     product.stockQuantity <= 0
                       ? 'text-[#c13515]'
                       : product.stockQuantity <= 3
                         ? 'text-[#3f3f3f]'
                         : 'text-[#6a6a6a]'
-                  "
-                >
-                  {{ product.stockQuantity <= 0 ? 'Out of stock' : product.stockQuantity + ' in stock' }}
-                </p>
-              </div>
-
-              <div class="flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  (click)="onViewDetails(product)"
-                  class="cursor-pointer rounded-[8px] border border-[#222222] bg-[#ffffff] px-3.5 py-2 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]"
-                >
-                  Details
-                </button>
-                <button
-                  type="button"
-                  [disabled]="product.stockQuantity <= 0"
-                  (click)="onAddToBag(product)"
-                  class="cursor-pointer whitespace-nowrap rounded-[8px] bg-[#E11A45] px-4 py-2 text-[14px] font-medium text-[#ffffff] transition active:bg-[#e00b41] disabled:cursor-not-allowed disabled:bg-[#ffd1da] disabled:text-[#ffffff]"
-                >
-                  {{ product.stockQuantity <= 0 ? 'Sold Out' : 'Buy Now' }}
-                </button>
-              </div>
-            </div>
+                  ">
+              {{ product.stockQuantity <= 0 ? 'Out of stock' : product.stockQuantity + ' in stock' }} </p>
           </div>
-        </article>
-      }
-    </div>
+
+          <div class="inline-flex h-10 items-center rounded-full border border-[#222222] bg-white px-1 text-[#222222]"
+            role="group" aria-label="Quantity">
+            <button type="button" aria-label="Decrease quantity" (click)="decreaseQuantity(product)"
+              [disabled]="quantityFor(product) <= 1 || product.stockQuantity <= 0"
+              class="h-8 w-8 cursor-pointer rounded-full text-[18px] hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:opacity-40">−</button>
+            <span class="min-w-[2.5rem] text-center font-mono text-[15px] font-semibold tabular-nums">
+              {{ quantityFor(product) }}
+            </span>
+            <button type="button" aria-label="Increase quantity" (click)="increaseQuantity(product)"
+              [disabled]="product.stockQuantity <= 0 || quantityFor(product) >= product.stockQuantity"
+              class="h-8 w-8 cursor-pointer rounded-full text-[18px] hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:opacity-40">+</button>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-2">
+            <button type="button" (click)="onViewDetails(product)"
+              class="cursor-pointer rounded-[8px] border border-[#222222] bg-[#ffffff] px-3.5 py-2 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]">
+              Details
+            </button>
+            <button type="button" [disabled]="product.stockQuantity <= 0" (click)="onAddToBag(product, quantityFor(product))"
+              class="cursor-pointer whitespace-nowrap rounded-[8px] bg-[#E11A45] px-4 py-2 text-[14px] font-medium text-[#ffffff] transition active:bg-[#e00b41] disabled:cursor-not-allowed disabled:bg-[#ffd1da] disabled:text-[#ffffff]">
+              {{ product.stockQuantity <= 0 ? 'Sold Out' : 'Buy Now' }} </button>
+          </div>
+        </div>
+      </div>
+    </article>
+    }
+  </div>
   }
 </section>

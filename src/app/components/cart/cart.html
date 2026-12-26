@@ -114,4 +114,85 @@
       </div>
     }
   </aside>
+  @if (showDummyRazorpay()) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Dummy Razorpay Checkout"
+  >
+    <div class="w-full max-w-md overflow-hidden rounded-[20px] border border-[#dddddd] bg-[#ffffff] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]">
+      <!-- Header -->
+      <div class="flex items-center justify-between border-b border-[#ebebeb] bg-[#f7f7f7] px-6 py-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#6a6a6a]">Test Mode · Razorpay</p>
+          <h3 class="text-[18px] font-semibold text-[#222222]">CVR Fashion Club</h3>
+        </div>
+        <button
+          type="button"
+          (click)="closeDummyRazorpay()"
+          [disabled]="processingPayment()"
+          class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#dddddd] bg-[#ffffff] text-[#222222] disabled:opacity-40"
+        >
+          ×
+        </button>
+      </div>
+
+      <!-- Summary -->
+      <div class="space-y-4 p-6">
+        <div class="max-h-52 space-y-2.5 overflow-y-auto rounded-[14px] border border-[#ebebeb] bg-[#f7f7f7] p-4">
+          @for (item of cart.items(); track item.product.id) {
+            <div class="flex items-center justify-between gap-3 text-[14px]">
+              <div class="min-w-0">
+                <p class="truncate font-medium text-[#222222]">{{ item.product.title }}</p>
+                <p class="text-[12px] text-[#6a6a6a]">
+                  Qty: <span class="font-mono font-semibold text-[#222222]">{{ item.quantity }}</span>
+                  @if (item?.product?.color) {
+                    · {{ item?.product?.color }}
+                  }
+                </p>
+              </div>
+              <span class="shrink-0 font-mono font-semibold tabular-nums text-[#222222]">
+                ₹{{ item.product.priceInr * item.quantity | number : '1.0-0' }}
+              </span>
+            </div>
+          }
+        </div>
+
+        <div class="flex items-center justify-between border-t border-[#ebebeb] pt-3">
+          <span class="text-[14px] font-medium text-[#6a6a6a]">Total Payable</span>
+          <span class="font-mono text-[20px] font-bold tabular-nums text-[#222222]">
+            ₹{{ cart.subtotalInr() | number : '1.0-0' }}
+          </span>
+        </div>
+
+        @if (checkoutError()) {
+          <div class="rounded-[8px] border border-[#c13515]/30 bg-[#f7f7f7] px-3.5 py-2.5 text-[13px] text-[#c13515]">
+            {{ checkoutError() }}
+          </div>
+        }
+
+        <div class="flex items-center gap-3 pt-1">
+          <button
+            type="button"
+            (click)="closeDummyRazorpay()"
+            [disabled]="processingPayment()"
+            class="min-h-[48px] flex-1 cursor-pointer rounded-[8px] border border-[#222222] bg-[#ffffff] px-4 py-3 text-[15px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] disabled:opacity-40"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            (click)="confirmDummyPayment()"
+            [disabled]="processingPayment()"
+            class="min-h-[48px] flex-[1.5] cursor-pointer rounded-[8px] bg-[#E11A45] px-5 py-3 text-[15px] font-medium text-[#ffffff] transition active:bg-[#e00b41] disabled:cursor-not-allowed disabled:bg-[#ffd1da]"
+          >
+            {{ processingPayment() ? 'Updating DB...' : 'Pay Now (Dummy)' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
 </div>

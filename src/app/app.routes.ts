@@ -10,6 +10,7 @@ import { Admininventory } from './components/admin/admininventory/admininventory
 import { ProductDetails } from './components/product-details/product-details';
 import { Cart } from './components/cart/cart';
 import { Signin } from './components/signin/signin';
+import { CheckoutSuccessComponent } from './components/checkout/checkout-success';
 
 
 
@@ -58,6 +59,11 @@ export const routes: Routes = [
     path: 'cart',
     title: 'Cart',
     component: Cart
+  },
+  {
+    path: 'checkout',
+    title: 'Checkout — CVR Fashion Club',
+    component: CheckoutSuccessComponent 
   },
   {
     path: 'admin',    

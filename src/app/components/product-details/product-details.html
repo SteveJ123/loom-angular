@@ -198,8 +198,8 @@
 
             <!-- Right-Side Color / Title-Match Swatches -->
             @if (variants().length > 0) {
-            <div class="space-y-2.5">
-                <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">
+            <!-- <div class="space-y-2.5">
+                <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">                
                     Color: <span class="text-[#222222]">{{ item.color || 'Standard' }}</span>
                 </p>
                 <div class="flex flex-wrap gap-2">
@@ -210,6 +210,27 @@
                       ? 'border-[#E11A45] ring-2 ring-[#E11A45]/20'
                       : 'border-[#dddddd] hover:border-[#222222]'
                   ">
+                        <img [src]="variant.imageUrl" [alt]="variant.color || variant.title"
+                            referrerPolicy="no-referrer" class="h-full w-full object-cover" />
+                    </button>
+                    }
+                </div>
+            </div> -->
+            <div class="space-y-2.5">
+                <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">
+                    Color: <span class="text-[#222222]">{{ colorLabel() }}</span>
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    @for (variant of variants(); track variant.id; let i = $index) {
+                    <button type="button" (click)="selectVariant(i)" [title]="variant.color || variant.title"
+                        (mouseenter)="hoveredIndex.set(i)" (mouseleave)="hoveredIndex.set(null)"
+                        (focus)="hoveredIndex.set(i)" (blur)="hoveredIndex.set(null)"
+                        [attr.aria-pressed]="activeIndex() === i"
+                        class="h-14 w-14 cursor-pointer overflow-hidden rounded-[8px] border-2 transition" [class]="
+                activeIndex() === i
+                  ? 'border-[#E11A45] ring-2 ring-[#E11A45]/20'
+                  : 'border-[#dddddd] hover:border-[#222222]'
+              ">
                         <img [src]="variant.imageUrl" [alt]="variant.color || variant.title"
                             referrerPolicy="no-referrer" class="h-full w-full object-cover" />
                     </button>

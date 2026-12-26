@@ -22,7 +22,7 @@
               (click)="navigateAndFilter('all')"
               class="min-h-[48px] cursor-pointer whitespace-nowrap rounded-[8px] bg-[#E11A45] px-6 py-3 text-[16px] font-medium text-[#ffffff] transition active:bg-[#e00b41]"
             >
-              Explore Blouse Pieces →
+              Same Design, More Colours →
             </button>
 
             <!-- @if (isCustomerSignedIn()) {
@@ -134,7 +134,7 @@
               <button
                 type="button"
                 (click)="selectedProduct.set(product)"
-                class="aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-[14px] bg-[#f7f7f7] text-left"
+                class="w-full cursor-pointer overflow-hidden rounded-[14px] bg-[#f7f7f7] text-left"
               >
                 <img
                   [src]="product.imageUrl"
@@ -315,11 +315,12 @@
       } @else {
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           @for (product of filteredProducts(); track product.id) {
+            
             <article class="flex flex-col overflow-hidden rounded-[14px] bg-[#ffffff] transition-shadow duration-150 hover:shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]">
               <button
                 type="button"
                 (click)="selectedProduct.set(product)"
-                class="aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-[14px] bg-[#f7f7f7] text-left"
+                class="w-full cursor-pointer overflow-hidden rounded-[14px] bg-[#f7f7f7] text-left"
               >
                 <img
                   [src]="product.image_url"

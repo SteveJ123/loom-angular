@@ -29,9 +29,9 @@ export interface StoreProductItem {
   templateUrl: './products.html',
 })
 export class Products {
-    private readonly storeService = inject(StoreService);
-    private readonly cart = inject(CartService);
-     private router = inject(Router);
+  private readonly storeService = inject(StoreService);
+  private readonly cart = inject(CartService);
+  private router = inject(Router);
 
   // Optional initial category from parent/route
   readonly initialCategory = input<ProductCategoryFilter>('all');
@@ -52,7 +52,7 @@ export class Products {
   readonly searchQuery = signal<string>('');
 
   // readonly filteredProducts = computed(() => {
-    
+
   //   const cat = this.categoryFilter();
   //   const q = this.searchQuery().trim().toLowerCase();
 
@@ -144,12 +144,12 @@ export class Products {
     this.categoryFilter.set(cat as ProductCategoryFilter);
   }
 
-  onAddToBag(product: StoreProductItem): void {
+  onAddToBag(product: StoreProductItem, quantity = 1): void {
     if (product.stockQuantity <= 0) {
       return;
     }
     // this.addToCart.emit({ product, quantity: 1 });
-    this.cart.addItem(product, 1);
+    this.cart.addItem(product, quantity);
   }
 
   onViewDetails(product: any): void {
@@ -158,17 +158,30 @@ export class Products {
     });
   }
 
- 
-
-readonly lengthFilter = signal<any>('all');
-readonly priceFilter = signal<any>('all');
-
-resetFilters(): void {
-  this.searchQuery.set('');
-  this.lengthFilter.set('all');
-  this.priceFilter.set('all');
-}
 
 
+  readonly lengthFilter = signal<any>('all');
+  readonly priceFilter = signal<any>('all');
 
+  resetFilters(): void {
+    this.searchQuery.set('');
+    this.lengthFilter.set('all');
+    this.priceFilter.set('all');
+  }
+
+  readonly quantities = signal<Record<number, number>>({});
+
+  quantityFor(product: StoreProductItem): number {
+    return this.quantities()[product.id] ?? 1;
+  }
+
+  increaseQuantity(product: StoreProductItem): void {
+    const next = Math.min(this.quantityFor(product) + 1, product.stockQuantity);
+    this.quantities.update((q) => ({ ...q, [product.id]: next }));
+  }
+
+  decreaseQuantity(product: StoreProductItem): void {
+    const next = Math.max(this.quantityFor(product) - 1, 1);
+    this.quantities.update((q) => ({ ...q, [product.id]: next }));
+  }
 }
