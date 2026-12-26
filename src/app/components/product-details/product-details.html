@@ -1,10 +1,10 @@
 <section class="mx-auto max-w-[1280px] space-y-8 bg-[#ffffff] px-6 py-10 text-[#222222]">
-    <div class="flex items-center justify-between">
+    <!-- <div class="flex items-center justify-between">
         <a routerLink="/products"
             class="inline-flex items-center gap-2 text-[14px] font-medium text-[#6a6a6a] transition hover:text-[#222222]">
             ← Back to All Products
         </a>
-    </div>
+    </div> -->
 
     @if (loading()) {
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -19,9 +19,13 @@
     <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
         <!-- Left: Zoomable Product Image + Prev/Next Arrows + Thumbnails Below -->
         <div class="space-y-3">
-            <div (click)="toggleZoom()" (pointermove)="onPointerMove($event)" (pointerleave)="resetZoom()"
+            <!-- <div (click)="toggleZoom()" (pointermove)="onPointerMove($event)" (pointerleave)="resetZoom()"
                 class="group relative w-full select-none touch-none overflow-hidden rounded-[14px] border border-[#dddddd] bg-[#f7f7f7]"
-                [class.cursor-zoom-in]="!isZoomed()" [class.cursor-zoom-out]="isZoomed()">
+                [class.cursor-zoom-in]="!isZoomed()" [class.cursor-zoom-out]="isZoomed()"> -->
+            <div (pointerenter)="onPointerEnter($event)" (pointermove)="onPointerMove($event)"
+                (pointerleave)="onPointerLeave($event)" (click)="onImageClick()"
+                class="group relative w-full select-none overflow-hidden rounded-[14px] border border-[#dddddd] bg-[#f7f7f7] cursor-zoom-in"
+                [class.touch-none]="isZoomed()">
                 <img [src]="item.imageUrl" [alt]="item.title" referrerPolicy="no-referrer"
                     [style.transform]="'scale(' + zoomScale() + ')'"
                     [style.transform-origin]="originX() + '% ' + originY() + '%'"
@@ -81,7 +85,7 @@
             }
 
             <!-- Zoom Toolbar -->
-            <div
+            <!-- <div
                 class="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#dddddd] bg-[#ffffff] px-4 py-2.5">
                 <span class="text-[13px] text-[#6a6a6a]">
                     {{ isZoomed() ? 'Move cursor to inspect details' : 'Click image or use controls to zoom' }}
@@ -100,7 +104,7 @@
                         Reset
                     </button>
                 </div>
-            </div>
+            </div> -->
         </div>
 
         <!-- Right: Full Product Information + Color Variant Swatches -->
@@ -111,7 +115,7 @@
                     {{ item.category }} · {{ item.productType }}
                 </p>
                 <h1
-                    class="text-[22px] font-medium leading-[1.18] tracking-[-0.02em] text-[#222222] capitalize sm:text-[28px] sm:font-bold sm:leading-[1.43] sm:tracking-normal">
+                    class="text-[24px] font-medium leading-[1.18] tracking-[-0.02em] text-[#222222] capitalize sm:text-[14px] sm:font-bold sm:leading-[1.43] sm:tracking-normal">
                     {{ item.title }}
                 </h1>
                 <div class="flex items-baseline gap-4 pt-2">
@@ -131,7 +135,7 @@
 
             <!-- Shipping, Delivery & Guarantee Highlights -->
             <ul class="divide-y divide-[#ebebeb] border-y border-[#ebebeb] text-[14px] leading-[1.43] text-[#222222]">
-                <li class="flex items-center gap-3.5 py-3">
+                <li class="flex items-center gap-3.5 py-1">
                     <span
                         class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f7f7f7] text-[#222222]">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4"
@@ -145,7 +149,7 @@
                     </span>
                 </li>
 
-                <li class="flex items-center gap-3.5 py-3">
+                <li class="flex items-center gap-3.5 py-1">
                     <span
                         class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f7f7f7] text-[#222222]">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4"
@@ -161,7 +165,7 @@
                     </span>
                 </li>
 
-                <li class="flex items-center gap-3.5 py-3">
+                <li class="flex items-center gap-3.5 py-1">
                     <span
                         class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f7f7f7] text-[#222222]">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4"
@@ -176,7 +180,7 @@
                     </span>
                 </li>
 
-                <li class="flex items-center gap-3.5 py-3">
+                <li class="flex items-center gap-3.5 py-1">
                     <span
                         class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f7f7f7] text-[#222222]">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4"
@@ -214,6 +218,33 @@
             </div>
             }
 
+            <div class="flex flex-wrap items-center gap-3 border-t border-[#ebebeb] pt-5">
+                <div class="inline-flex h-[48px] items-center rounded-full border border-[#222222] bg-[#ffffff] px-1 text-[#222222]"
+                    role="group" aria-label="Quantity">
+                    <button type="button" aria-label="Decrease quantity" (click)="decreaseQuantity()"
+                        [disabled]="quantity() <= 1 || item.stockQuantity <= 0"
+                        class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[18px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:opacity-40">
+                        −
+                    </button>
+                    <span
+                        class="min-w-[2.5rem] text-center font-mono text-[15px] font-semibold tabular-nums text-[#222222]">
+                        {{ quantity() }}
+                    </span>
+                    <button type="button" aria-label="Increase quantity" (click)="increaseQuantity()"
+                        [disabled]="item.stockQuantity <= 0 || quantity() >= item.stockQuantity"
+                        class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[18px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:opacity-40">
+                        +
+                    </button>
+                </div>
+                <button type="button" [disabled]="item.stockQuantity <= 0"
+                    class="min-h-[48px] cursor-pointer rounded-[8px] bg-[#E11A45] px-6 py-3 text-[16px] font-medium text-[#ffffff] transition active:bg-[#e00b41] disabled:cursor-not-allowed disabled:bg-[#ffd1da] disabled:text-[#ffffff]"
+                    (click)="onAddToBag(item, quantity())">
+                    {{ item.stockQuantity <= 0 ? 'Sold Out' : 'Buy Now' }} </button>
+                        <button type="button" (click)="goBack()"
+                            class="min-h-[48px] cursor-pointer rounded-[8px] border border-[#222222] bg-[#ffffff] px-5 py-3 text-[16px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]">
+                            Continue Browsing
+                        </button>
+            </div>
             <dl class="grid grid-cols-1 gap-4 text-[14px] sm:grid-cols-2">
                 <div class="rounded-[14px] border border-[#ebebeb] bg-[#f7f7f7] p-3.5">
                     <dt class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">Product Type</dt>
@@ -230,44 +261,6 @@
                 <p class="text-[16px] leading-[1.5] text-[#3f3f3f]">
                     {{ item.description || 'No additional description available.' }}
                 </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 border-t border-[#ebebeb] pt-5">
-                <div
-            class="inline-flex h-[48px] items-center rounded-full border border-[#222222] bg-[#ffffff] px-1 text-[#222222]"
-            role="group"
-            aria-label="Quantity"
-          >
-            <button
-              type="button"
-              aria-label="Decrease quantity"
-              (click)="decreaseQuantity()"
-              [disabled]="quantity() <= 1 || item.stockQuantity <= 0"
-              class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[18px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              −
-            </button>
-            <span class="min-w-[2.5rem] text-center font-mono text-[15px] font-semibold tabular-nums text-[#222222]">
-              {{ quantity() }}
-            </span>
-            <button
-              type="button"
-              aria-label="Increase quantity"
-              (click)="increaseQuantity()"
-              [disabled]="item.stockQuantity <= 0 || quantity() >= item.stockQuantity"
-              class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[18px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              +
-            </button>
-          </div>
-                <button type="button" [disabled]="item.stockQuantity <= 0"
-                    class="min-h-[48px] cursor-pointer rounded-[8px] bg-[#E11A45] px-6 py-3 text-[16px] font-medium text-[#ffffff] transition active:bg-[#e00b41] disabled:cursor-not-allowed disabled:bg-[#ffd1da] disabled:text-[#ffffff]"
-                    (click)="onAddToBag(item, quantity())">
-                    {{ item.stockQuantity <= 0 ? 'Sold Out' : 'Buy Now' }} </button>
-                        <button type="button" (click)="goBack()"
-                            class="min-h-[48px] cursor-pointer rounded-[8px] border border-[#222222] bg-[#ffffff] px-5 py-3 text-[16px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]">
-                            Continue Browsing
-                        </button>
             </div>
         </div>
     </div>

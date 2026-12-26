@@ -41,7 +41,7 @@ export class ProductDetails {
   originY = signal<number>(50); // percentage 0 - 100
 
   isZoomed = computed(() => this.zoomScale() > 1);
-  
+
 
   constructor() {
     // const navProduct = history.state?.product as any | undefined;
@@ -52,32 +52,32 @@ export class ProductDetails {
   }
 
   ngOnInit(): void {
-    const idParam = Number(this.route.snapshot.paramMap.get('id'));      
-    if (idParam) {      
-      this.fetchProductById(idParam);             
+    const idParam = Number(this.route.snapshot.paramMap.get('id'));
+    if (idParam) {
+      this.fetchProductById(idParam);
     } else if (!idParam && !this.product()) {
       this.loading.set(false);
       this.error.set('Product not found.');
     }
-    }
+  }
 
-  private async fetchProductById(id: number): Promise<void> {    
+  private async fetchProductById(id: number): Promise<void> {
     this.loading.set(true);
     try {
-    let found = await this.storeService.fetchProductById(id);
-    console.log("found", found);
-     if (!found) {
+      let found = await this.storeService.fetchProductById(id);
+      console.log("found", found);
+      if (!found) {
         this.error.set('Product not found.');
         this.product.set(null);
         this.variants.set([]);
         return;
       }
-      this.loadVariantsByTitle(found.title);      
+      this.loadVariantsByTitle(found.title);
 
       const normalized = normalizeProduct(found);
       this.product.set(normalized);
 
-      
+
       const allRows = await this.storeService.fetchProducts();
       const targetTitle = normalized.title.trim().toLowerCase();
       const matches = allRows
@@ -126,23 +126,23 @@ export class ProductDetails {
     this.originY.set(50);
   }
 
-  onPointerMove(event: PointerEvent): void {
-    if (!this.isZoomed()) return;
-    const el = event.currentTarget as HTMLElement;
-    const rect = el.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 100;
-    const y = ((event.clientY - rect.top) / rect.height) * 100;
+  // onPointerMove(event: PointerEvent): void {
+  //   if (!this.isZoomed()) return;
+  //   const el = event.currentTarget as HTMLElement;
+  //   const rect = el.getBoundingClientRect();
+  //   const x = ((event.clientX - rect.left) / rect.width) * 100;
+  //   const y = ((event.clientY - rect.top) / rect.height) * 100;
 
-    this.originX.set(Math.max(0, Math.min(100, x)));
-    this.originY.set(Math.max(0, Math.min(100, y)));
-  }
+  //   this.originX.set(Math.max(0, Math.min(100, x)));
+  //   this.originY.set(Math.max(0, Math.min(100, y)));
+  // }
 
   goBack(): void {
     this.router.navigate(['/products']);
   }
 
   private readonly cart = inject(CartService);
-onAddToBag(product: any, quantity: number): void {
+  onAddToBag(product: any, quantity: number): void {
     if (product.stockQuantity <= 0) {
       return;
     }
@@ -150,75 +150,102 @@ onAddToBag(product: any, quantity: number): void {
     this.cart.addItem(product, quantity);
   }
 
-readonly variants = signal<any[]>([]);
-readonly activeIndex = signal(0);
+  readonly variants = signal<any[]>([]);
+  readonly activeIndex = signal(0);
 
-readonly activeProduct = computed<any | null>(() => {
-  const list = this.variants();
-  if (list.length > 0) {
-    return list[this.activeIndex()] ?? list[0];
+  readonly activeProduct = computed<any | null>(() => {
+    const list = this.variants();
+    if (list.length > 0) {
+      return list[this.activeIndex()] ?? list[0];
+    }
+    return this.product();
+  });
+
+  // private loadVariantsByTitle(baseProduct: any): void {
+  //   this.storeService.fetchProductsByTitle(baseProduct.title).subscribe((items) => {
+  //     const list = items.length ? items : [baseProduct];
+  //     this.variants.set(list);
+  //     const idx = Math.max(0, list.findIndex((p) => p.id === baseProduct.id));
+  //     this.activeIndex.set(idx);
+  //     this.resetZoom();
+  //   });
+  // }
+
+  private async loadVariantsByTitle(baseProduct: any): Promise<void> {
+    try {
+      const rawItems = await this.storeService.fetchProductsByTitle(baseProduct.title);
+      console.log("rawItems", rawItems);
+      const items = Array.isArray(rawItems) ? rawItems.map(normalizeProduct) : [];
+
+      const list = items.length > 0 ? items : [baseProduct];
+      const hasBase = list.some((p) => Number(p.id) === Number(baseProduct.id));
+      const finalList = hasBase ? list : [baseProduct, ...list];
+
+      this.variants.set(finalList);
+      const idx = Math.max(
+        0,
+        finalList.findIndex((p) => Number(p.id) === Number(baseProduct.id))
+      );
+      this.activeIndex.set(idx);
+      this.resetZoom();
+    } catch {
+      this.variants.set([baseProduct]);
+      this.activeIndex.set(0);
+      this.resetZoom();
+    }
   }
-  return this.product();
-});
 
-// private loadVariantsByTitle(baseProduct: any): void {
-//   this.storeService.fetchProductsByTitle(baseProduct.title).subscribe((items) => {
-//     const list = items.length ? items : [baseProduct];
-//     this.variants.set(list);
-//     const idx = Math.max(0, list.findIndex((p) => p.id === baseProduct.id));
-//     this.activeIndex.set(idx);
-//     this.resetZoom();
-//   });
-// }
 
-private async loadVariantsByTitle(baseProduct: any): Promise<void> {  
-  try {
-    const rawItems = await this.storeService.fetchProductsByTitle(baseProduct.title);
-    console.log("rawItems", rawItems);
-    const items = Array.isArray(rawItems) ? rawItems.map(normalizeProduct) : [];
-
-    const list = items.length > 0 ? items : [baseProduct];
-    const hasBase = list.some((p) => Number(p.id) === Number(baseProduct.id));
-    const finalList = hasBase ? list : [baseProduct, ...list];
-
-    this.variants.set(finalList);
-    const idx = Math.max(
-      0,
-      finalList.findIndex((p) => Number(p.id) === Number(baseProduct.id))
-    );
-    this.activeIndex.set(idx);
-    this.resetZoom();
-  } catch {
-    this.variants.set([baseProduct]);
-    this.activeIndex.set(0);
+  selectVariant(index: number): void {
+    const len = this.variants().length;
+    if (len === 0) return;
+    this.activeIndex.set(((index % len) + len) % len);
     this.resetZoom();
   }
-}
 
+  prevVariant(): void {
+    this.selectVariant(this.activeIndex() - 1);
+  }
 
-selectVariant(index: number): void {
-  const len = this.variants().length;
-  if (len === 0) return;
-  this.activeIndex.set(((index % len) + len) % len);
-  this.resetZoom();
-}
+  nextVariant(): void {
+    this.selectVariant(this.activeIndex() + 1);
+  }
 
-prevVariant(): void {
-  this.selectVariant(this.activeIndex() - 1);
-}
+  readonly quantity = signal(1);
 
-nextVariant(): void {
-  this.selectVariant(this.activeIndex() + 1);
-}    
-  
-readonly quantity = signal(1);
+  decreaseQuantity(): void {
+    this.quantity.update((q) => Math.max(1, q - 1));
+  }
 
-decreaseQuantity(): void {
-  this.quantity.update((q) => Math.max(1, q - 1));
-}
+  increaseQuantity(): void {
+    const maxStock = Math.max(1, this.activeProduct()?.stockQuantity ?? 1);
+    this.quantity.update((q) => Math.min(maxStock, q + 1));
+  }
 
-increaseQuantity(): void {
-  const maxStock = Math.max(1, this.activeProduct()?.stockQuantity ?? 1);
-  this.quantity.update((q) => Math.min(maxStock, q + 1));
-}
+  private lastPointer = 'mouse';
+
+  onPointerEnter(event: PointerEvent): void {
+    this.lastPointer = event.pointerType;
+    if (event.pointerType === 'mouse') {
+      this.zoomScale.set(2);   // change to 2.5 or 3 for more zoom
+    }
+  }
+
+  onPointerMove(event: PointerEvent): void {
+    if (!this.isZoomed()) return;
+    const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    const x = ((event.clientX - box.left) / box.width) * 100;
+    const y = ((event.clientY - box.top) / box.height) * 100;
+    this.originX.set(Math.min(100, Math.max(0, x)));
+    this.originY.set(Math.min(100, Math.max(0, y)));
+  }
+
+  onPointerLeave(event: PointerEvent): void {
+    if (event.pointerType === 'mouse') this.resetZoom();
+  }
+
+  onImageClick(): void {
+    // a mouse already zooms on hover, so only taps toggle
+    if (this.lastPointer !== 'mouse') this.toggleZoom();
+  }
 }
