@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, computed, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, ElementRef, HostListener, inject, input, output, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
@@ -75,4 +75,47 @@ readonly customerEmailLabel = computed(
     void this.router.navigate(['/signin']);
     this.cd.detectChanges();
   }
+
+   readonly avatarUrl = computed<string | null>(() => {
+    const user = this.session().user;
+    return user?.avatarUrl || user?.profileImage || null;
+  });
+
+  readonly userInitials = computed(() => {
+    const name = String(this.session().user?.fullName || '').trim();
+    if (name) {
+      const parts = name.split(/\s+/);
+      return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'U';
+    }
+    const email = String(this.session().user?.email || '').trim();
+    return (email[0] || 'U').toUpperCase();
+  });
+
+  private readonly profileMenuContainer = viewChild<ElementRef<HTMLElement>>('profileMenuContainer');
+  readonly profileMenuOpen = signal(false);
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.profileMenuOpen()) return;
+    const container = this.profileMenuContainer()?.nativeElement;
+    if (container && !container.contains(event.target as Node)) {
+      this.profileMenuOpen.set(false);
+    }
+  }
+
+  toggleProfileMenu(): void {
+    this.profileMenuOpen.update((open) => !open);
+  }
+
+  goToProfile(): void {
+    this.profileMenuOpen.set(false);
+    this.openAccount.emit();
+    void this.router.navigate(['/profile']);
+  }
+
+  goToTransactions(): void {
+    this.profileMenuOpen.set(false);
+    void this.router.navigate(['/transactions']);
+  }
+
+  
 }
