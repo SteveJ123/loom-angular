@@ -1,6 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment.production';
 
 export interface Session {
   token: string | null;
@@ -13,7 +14,8 @@ const USER_KEY = 'cvr_user';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:3000';
+  // private readonly baseUrl = 'http://localhost:3000';
+  private readonly baseUrl = environment.apiBaseUrl;
 
   private readonly session = new BehaviorSubject<Session>(this.readSession());
   readonly session$ = this.session.asObservable();

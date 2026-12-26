@@ -14,10 +14,18 @@ import { toSignal } from '@angular/core/rxjs-interop';
 export class Nav {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly cartService = inject(CartService);
   private readonly cd = inject(ChangeDetectorRef);
 
   readonly activePage = input<'home' | 'products' | 'about' | 'contact' | 'admin' | 'cart'>('home');
-  readonly cartCount = input<number>(0);
+  readonly cartCountOverride = input<number | null>(null, { alias: 'cartCount' });
+  readonly cartCount = computed(() => {
+    const override = this.cartCountOverride();
+    if (override !== null) return override;
+
+    // Example for a signal/getter on CartService:
+    return this.cartService.count?.() ?? 0;
+  });
 
   readonly openAccount = output<void>();
   readonly loggedOut = output<void>();

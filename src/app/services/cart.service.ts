@@ -23,7 +23,7 @@ const STORAGE_KEY = 'cvr_cart_items_v1';
 @Injectable({ providedIn: 'root' })
 export class CartService {
   private readonly itemsSignal = signal<CartItem[]>(this.loadFromStorage());
-
+  
   readonly items = this.itemsSignal.asReadonly();
   readonly isOpen = signal(false);
 
