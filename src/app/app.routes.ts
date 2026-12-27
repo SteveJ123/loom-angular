@@ -11,6 +11,7 @@ import { ProductDetails } from './components/product-details/product-details';
 import { Cart } from './components/cart/cart';
 import { Signin } from './components/signin/signin';
 import { CheckoutSuccessComponent } from './components/checkout/checkout-success';
+import { TransactionHistoryComponent } from './components/transaction-history/transaction-history.component';
 
 
 
@@ -49,6 +50,11 @@ export const routes: Routes = [
     path: 'signup',    
     title: 'Signup — CVR Fashion Club',
     component: Signin
+  },
+  {
+    path: 'transaction-history',    
+    title: 'Transaction History — CVR Fashion Club',
+    component: TransactionHistoryComponent
   },
   {
     path: 'adminlogin',    

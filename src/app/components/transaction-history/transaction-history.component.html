@@ -1,0 +1,204 @@
+<section
+  class="mx-auto max-w-[1080px] bg-[#ffffff] px-4 py-8 text-[#222222] sm:px-6 sm:pb-16"
+  style="font-family: 'Airbnb Cereal VF', Circular, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;"
+>
+  <header class="flex flex-wrap items-end justify-between gap-6 border-b border-[#ebebeb] pb-6">
+    <div>
+      <h1 class="m-0 text-[28px] font-bold leading-[1.43] text-[#222222]">
+        Transactions & purchases
+      </h1>
+      <p class="mt-1 mb-0 text-[14px] leading-[1.43] text-[#6a6a6a]">
+        Receipts, Razorpay references, and delivery status for your account.
+      </p>
+    </div>
+
+    <div
+      *ngIf="!loading() && !error()"
+      class="flex items-center gap-5 rounded-[14px] border border-[#dddddd] bg-[#ffffff] px-5 py-3.5"
+    >
+      <div class="flex flex-col gap-0.5">
+        <span class="text-[12px] font-bold leading-[1.33] text-[#6a6a6a]">Orders</span>
+        <span class="text-[20px] font-semibold leading-[1.2] tracking-[-0.18px] text-[#222222]">
+          {{ purchases().length }}
+        </span>
+      </div>
+      <div class="h-8 w-px bg-[#dddddd]" aria-hidden="true"></div>
+      <div class="flex flex-col gap-0.5">
+        <span class="text-[12px] font-bold leading-[1.33] text-[#6a6a6a]">Total paid</span>
+        <span class="text-[20px] font-semibold leading-[1.2] tracking-[-0.18px] text-[#222222]">
+          {{ totalSpentInr() | currency:'INR':'symbol':'1.0-0' }}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <div class="my-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter transactions">
+    <button
+      type="button"
+      class="cursor-pointer rounded-full border px-[18px] py-2.5 text-[14px] font-medium leading-[1.29]"
+      [ngClass]="
+        activeFilter() === 'all'
+          ? 'border-[#222222] bg-[#222222] text-[#ffffff]'
+          : 'border-[#dddddd] bg-[#ffffff] text-[#222222]'
+      "
+      (click)="setFilter('all')"
+    >All</button>
+
+    <button
+      type="button"
+      class="cursor-pointer rounded-full border px-[18px] py-2.5 text-[14px] font-medium leading-[1.29]"
+      [ngClass]="
+        activeFilter() === 'paid'
+          ? 'border-[#222222] bg-[#222222] text-[#ffffff]'
+          : 'border-[#dddddd] bg-[#ffffff] text-[#222222]'
+      "
+      (click)="setFilter('paid')"
+    >Paid</button>
+
+    <button
+      type="button"
+      class="cursor-pointer rounded-full border px-[18px] py-2.5 text-[14px] font-medium leading-[1.29]"
+      [ngClass]="
+        activeFilter() === 'pending'
+          ? 'border-[#222222] bg-[#222222] text-[#ffffff]'
+          : 'border-[#dddddd] bg-[#ffffff] text-[#222222]'
+      "
+      (click)="setFilter('pending')"
+    >Pending / Failed</button>
+
+    <button
+      type="button"
+      class="cursor-pointer rounded-full border px-[18px] py-2.5 text-[14px] font-medium leading-[1.29]"
+      [ngClass]="
+        activeFilter() === 'delivered'
+          ? 'border-[#222222] bg-[#222222] text-[#ffffff]'
+          : 'border-[#dddddd] bg-[#ffffff] text-[#222222]'
+      "
+      (click)="setFilter('delivered')"
+    >Delivered</button>
+  </div>
+
+  <div *ngIf="loading()" class="flex flex-col gap-4">
+    <div *ngFor="let _ of [1, 2, 3]" class="h-[124px] rounded-[14px] bg-[#f7f7f7]"></div>
+  </div>
+
+  <div
+    *ngIf="!loading() && error()"
+    class="rounded-[14px] border border-[#dddddd] bg-[#ffffff] px-6 py-12 text-center"
+  >
+    <p class="mt-0 mb-4 text-[14px] leading-[1.43] text-[#c13515]">{{ error() }}</p>
+    <button
+      type="button"
+      class="h-12 cursor-pointer rounded-[8px] border-0 bg-[#ff385c] px-6 py-3.5 text-[16px] font-medium leading-[1.25] text-[#ffffff] active:bg-[#e00b41]"
+      (click)="loadPurchases()"
+    >Retry</button>
+  </div>
+
+  <div
+    *ngIf="!loading() && !error() && filteredPurchases().length === 0"
+    class="rounded-[14px] border border-[#dddddd] bg-[#ffffff] px-6 py-12 text-center"
+  >
+    <h2 class="m-0 text-[20px] font-semibold leading-[1.2] tracking-[-0.18px] text-[#222222]">
+      No transactions here yet
+    </h2>
+    <p class="mt-2 mb-0 text-[14px] leading-[1.43] text-[#6a6a6a]">
+      Completed checkouts and Razorpay receipts will appear in this list.
+    </p>
+  </div>
+
+  <div *ngIf="!loading() && !error() && filteredPurchases().length > 0" class="flex flex-col gap-4">
+    <article
+      *ngFor="let order of filteredPurchases()"
+      class="rounded-[14px] border border-[#dddddd] bg-[#ffffff] px-6 py-5 transition-shadow duration-150 hover:shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]"
+    >
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[16px] font-semibold leading-[1.25] text-[#222222]">
+              Order #{{ order.id }}
+            </span>
+            <span
+              class="inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold leading-[1.18]"
+              [ngClass]="{
+                'bg-[#fff0f3] text-[#e00b41]': order.paymentStatus === 'paid',
+                'bg-[#fdf2f0] text-[#c13515]': order.paymentStatus === 'failed',
+                'bg-[#f7f7f7] text-[#3f3f3f]': order.paymentStatus !== 'paid' && order.paymentStatus !== 'failed'
+              }"
+            >
+              {{ order.paymentStatus === 'paid' ? 'Paid' : (order.paymentStatus | titlecase) }}
+            </span>
+            <span
+              class="inline-flex items-center rounded-full bg-[#f7f7f7] px-2.5 py-1 text-[11px] font-semibold leading-[1.18] text-[#3f3f3f]"
+            >
+              {{ statusLabel(order.status) }}
+            </span>
+          </div>
+          <p class="mt-1.5 mb-0 text-[14px] leading-[1.43] text-[#6a6a6a]">
+            {{ order.createdAt | date:'mediumDate' }} · {{ order.items.length }} item(s)
+          </p>
+        </div>
+
+        <div class="flex flex-col items-end gap-1.5 text-right">
+          <span class="text-[16px] font-semibold leading-[1.25] text-[#222222]">
+            {{ order.totalInr | currency:'INR':'symbol':'1.0-0' }}
+          </span>
+          <button
+            type="button"
+            class="cursor-pointer border-0 bg-transparent p-0 text-[14px] leading-[1.43] text-[#222222] underline"
+            (click)="toggleExpanded(order.id)"
+          >
+            {{ isExpanded(order.id) ? 'Hide receipt' : 'View receipt' }}
+          </button>
+        </div>
+      </div>
+
+      <div
+        *ngIf="order.items.length"
+        class="mt-4 flex flex-wrap gap-3 border-t border-[#ebebeb] pt-4"
+      >
+        <div
+          *ngFor="let item of order.items"
+          class="flex items-center gap-2.5 rounded-[8px] bg-[#f7f7f7] px-3 py-2"
+        >
+          <img
+            *ngIf="item.imageUrl"
+            [src]="item.imageUrl"
+            [alt]="item.title"
+            class="h-11 w-11 rounded-[8px] object-cover"
+          />
+          <div class="flex flex-col">
+            <span class="text-[14px] font-medium leading-[1.29] text-[#222222]">
+              {{ item.title }}
+            </span>
+            <span class="text-[13px] leading-[1.23] text-[#6a6a6a]">
+              Qty {{ item.quantity }} · {{ item.priceInr | currency:'INR':'symbol':'1.0-0' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="isExpanded(order.id)" class="mt-4 rounded-[8px] bg-[#f7f7f7] p-4">
+        <div class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+          <div>
+            <span class="text-[12px] font-bold leading-[1.33] text-[#6a6a6a]">Payment ID</span>
+            <p class="mt-1 mb-0 break-all text-[13px] leading-[1.23] text-[#222222]">
+              {{ order.razorpayPaymentId || '—' }}
+            </p>
+          </div>
+          <div>
+            <span class="text-[12px] font-bold leading-[1.33] text-[#6a6a6a]">Razorpay Order ID</span>
+            <p class="mt-1 mb-0 break-all text-[13px] leading-[1.23] text-[#222222]">
+              {{ order.razorpayOrderId || '—' }}
+            </p>
+          </div>
+          <div class="sm:col-span-2">
+            <span class="text-[12px] font-bold leading-[1.33] text-[#6a6a6a]">Delivery address</span>
+            <p class="mt-1 mb-0 text-[14px] leading-[1.43] text-[#3f3f3f]">
+              {{ order.customerName }} · {{ order.customerMobile }}<br />{{ order.shippingAddress }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

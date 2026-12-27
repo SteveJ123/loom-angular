@@ -12,7 +12,7 @@ export class StoreService {
   // private readonly baseUrl = 'http://localhost:3000';
   // private readonly baseUrl = 'https://apiloom.younghappyandhealthy.com/';
   private readonly baseUrl = environment.apiBaseUrl;
-  
+
   getSessionToken(): string {
     return localStorage.getItem('customer_session_token') || '';
   }
@@ -128,4 +128,17 @@ export class StoreService {
       )
     );
   }
+
+  async fetchMyPurchases(): Promise<{
+    purchases: any[];
+    summary: { orderCount: number; totalSpentInr: number };
+  }> {
+    return firstValueFrom(
+      this.http.get<{
+        purchases:any[];
+        summary: { orderCount: number; totalSpentInr: number };
+      }>(`${this.baseUrl}/api/me/purchases`, { headers: this.authHeaders() })
+    );
+  }
+
 }

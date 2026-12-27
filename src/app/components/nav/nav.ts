@@ -114,7 +114,7 @@ readonly customerEmailLabel = computed(
 
   goToTransactions(): void {
     this.profileMenuOpen.set(false);
-    void this.router.navigate(['/transactions']);
+    void this.router.navigate(['/transaction-history']);
   }
 
   
