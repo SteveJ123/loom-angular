@@ -13,7 +13,7 @@ const USER_KEY = 'cvr_user';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly http = inject(HttpClient);
+  private readonly http = inject(HttpClient);  
   // private readonly baseUrl = 'http://localhost:3000';
   private readonly baseUrl = environment.apiBaseUrl;
 

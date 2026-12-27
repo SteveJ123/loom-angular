@@ -3,14 +3,16 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 // import type { CustomerProfile, OrderRecord, Product } from '../models/store.models';
 import { environment } from '../../environments/environment';
+import { AuthService } from './auth.service__';
 
 @Injectable({ providedIn: 'root' })
 export class StoreService {
   private readonly http = inject(HttpClient);
+  private readonly authService = inject(AuthService);
   // private readonly baseUrl = 'http://localhost:3000';
   // private readonly baseUrl = 'https://apiloom.younghappyandhealthy.com/';
   private readonly baseUrl = environment.apiBaseUrl;
-
+  
   getSessionToken(): string {
     return localStorage.getItem('customer_session_token') || '';
   }
@@ -23,9 +25,16 @@ export class StoreService {
     }
   }
 
+  // private authHeaders(): HttpHeaders {
+  //   const token = this.getSessionToken();
+  //   return token ? new HttpHeaders({ Authorization: `Bearer ${token}` }) : new HttpHeaders();
+  // }
+
   private authHeaders(): HttpHeaders {
-    const token = this.getSessionToken();
-    return token ? new HttpHeaders({ Authorization: `Bearer ${token}` }) : new HttpHeaders();
+    const token = this.authService.getToken()?.trim();
+    return token
+      ? new HttpHeaders({ Authorization: `Bearer ${token}` })
+      : new HttpHeaders();
   }
 
   async fetchProducts(): Promise<any[]> {
@@ -93,6 +102,30 @@ export class StoreService {
   }): Promise<void> {
     await firstValueFrom(
       this.http.post(`${this.baseUrl}/api/contact`, payload)
+    );
+  }
+
+  createOrder(payload: any): Promise<any> {
+    return firstValueFrom(
+      this.http.post<any>(
+        `${this.baseUrl}/api/payments/create-order`,
+        payload,
+        { headers: this.authHeaders() }
+      )
+    );
+  }
+
+  verifyPayment(verification: {
+    razorpay_order_id: string;
+    razorpay_payment_id: string;
+    razorpay_signature: string;
+  }): Promise<any> {
+    return firstValueFrom(
+      this.http.post<any>(
+        `${this.baseUrl}/api/payments/verify`,
+        verification,
+        { headers: this.authHeaders() }
+      )
     );
   }
 }
