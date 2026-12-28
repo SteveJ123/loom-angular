@@ -91,7 +91,7 @@
           class="h-[40px] cursor-pointer whitespace-nowrap rounded-full border border-[#222222] bg-[#f2f2f2] px-3.5 text-[13px] font-medium text-[#222222] transition hover:bg-[#ebebeb] sm:px-4 sm:text-[14px]">
           Bag ({{ cartCount() }})
         </button>
-        
+
         @if(adminSession().isLoggedIn) {
         <div class="relative inline-block font-sans text-[#222222]">
           <!-- Trigger Pill (`icon-button-outline` + Rausch badge) -->
@@ -143,7 +143,7 @@
             </div>
 
             <ul class="max-h-80 space-y-2 overflow-y-auto">
-              @for (item of notify.notifications(); track item.id) {
+              <!-- @for (item of notify.notifications(); track item.id) {
               <li class="rounded-[8px] border p-3 text-[14px] leading-[1.43]" [class]="
               item.is_read
                 ? 'border-[#ebebeb] bg-[#ffffff] text-[#3f3f3f]'
@@ -167,7 +167,36 @@
               <li class="rounded-[8px] bg-[#f7f7f7] py-6 text-center text-[14px] text-[#6a6a6a]">
                 No notifications yet.
               </li>
+              } -->
+              @for (item of notify.notifications(); track item.id) {
+              <li role="button" tabindex="0" (click)="openOrderFromNotification(item)"
+                (keydown.enter)="openOrderFromNotification(item)"
+                class="cursor-pointer rounded-[8px] border p-3 text-[14px] leading-[1.43] transition hover:border-[#222222]"
+                [class]="
+      item.is_read
+        ? 'border-[#ebebeb] bg-[#ffffff] text-[#3f3f3f]'
+        : 'border-[#dddddd] bg-[#f7f7f7] text-[#222222]'
+    ">
+                <div class="flex items-start gap-2">
+                  @if (!item.is_read) {
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#ff385c]"></span>
+                  }
+                  <div class="min-w-0 flex-1">
+                    <p class="font-medium">{{ item.message }}</p>
+                    @if (item.created_at || item.createdAt) {
+                    <p class="mt-1 text-[13px] leading-[1.23] text-[#6a6a6a]">
+                      {{ (item.created_at || item.createdAt) | date: 'short' }}
+                    </p>
+                    }
+                  </div>
+                </div>
+              </li>
+              } @empty {
+              <li class="rounded-[8px] bg-[#f7f7f7] py-6 text-center text-[14px] text-[#6a6a6a]">
+                No notifications yet.
+              </li>
               }
+
             </ul>
           </div>
           }

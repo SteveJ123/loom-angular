@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, computed, DestroyRef, effect, ElementRef, HostListener, inject, input, output, signal, viewChild } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { ChangeDetectorRef, Component, computed, DestroyRef, effect, ElementRef, HostListener, inject, input, output, PLATFORM_ID, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
@@ -78,11 +78,41 @@ export class Nav {
   readonly unreadAdminNotifications = this.notify.unreadCount;
   readonly adminNotifications = this.notify.notifications;
 
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly isBrowser = isPlatformBrowser(this.platformId);
+
+  private audioCtx: AudioContext | null = null;
+  private lastAlertKey: string | null = null;
+  private hasInitializedAlertEffect = false;
+
+  readonly soundEnabled = signal<boolean>(true);
+  readonly audioUnlocked = signal<boolean>(false);
+
   constructor() {
     effect(() => {
       const alert = this.notify.latestPurchaseAlert();
-      if (alert) {
-        this.purchaseReceived.emit(alert);
+      if (!alert) return;
+      // if (alert) {
+      //   this.purchaseReceived.emit(alert);
+      // }
+      const alertKey = String(
+        alert?.id ?? alert?.order?.id ?? alert?.timestamp ?? JSON.stringify(alert)
+      );
+
+      // Skip initial/replayed signal state on mount so it only chimes on *new* alerts
+      if (!this.hasInitializedAlertEffect) {
+        this.hasInitializedAlertEffect = true;
+        this.lastAlertKey = alertKey;
+        return;
+      }
+
+      if (alertKey === this.lastAlertKey) return;
+      this.lastAlertKey = alertKey;
+
+      this.purchaseReceived.emit(alert);
+
+      if (this.soundEnabled() && this.adminSession().isLoggedIn) {
+        void this.playAlertChime();
       }
     });
 
@@ -91,6 +121,81 @@ export class Nav {
       .subscribe((session) => {
         this.adminSession.set(session);
       });
+  }
+
+  
+  @HostListener('document:pointerdown')
+  @HostListener('document:keydown')
+  unlockAudio(): void {
+    if (!this.isBrowser) return;
+
+    const AudioCtx =
+      window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+
+    if (!this.audioCtx) {
+      this.audioCtx = new AudioCtx();
+    }
+
+    if (this.audioCtx.state === 'suspended') {
+      void this.audioCtx.resume().then(() => {
+        this.audioUnlocked.set(true);
+      });
+    } else {
+      this.audioUnlocked.set(true);
+    }
+  }
+
+  toggleAlertSound(): void {
+    this.soundEnabled.update((v) => !v);
+    if (this.soundEnabled()) {
+      this.unlockAudio();
+      void this.playAlertChime();
+    }
+  }
+
+  private async playAlertChime(): Promise<void> {
+    if (!this.isBrowser) return;
+
+    const AudioCtx =
+      window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+
+    if (!this.audioCtx) {
+      this.audioCtx = new AudioCtx();
+    }
+
+    if (this.audioCtx.state === 'suspended') {
+      try {
+        await this.audioCtx.resume();
+      } catch {
+        return;
+      }
+    }
+
+    const now = this.audioCtx.currentTime;
+    const notes = [
+      { freq: 880, start: 0, duration: 0.14 },     // A5
+      { freq: 1174.66, start: 0.14, duration: 0.24 }, // D6
+    ];
+
+    for (const note of notes) {
+      const osc = this.audioCtx.createOscillator();
+      const gain = this.audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(note.freq, now + note.start);
+
+      gain.gain.setValueAtTime(0.0001, now + note.start);
+      gain.gain.exponentialRampToValueAtTime(0.14, now + note.start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + note.start + note.duration);
+
+      osc.connect(gain);
+      gain.connect(this.audioCtx.destination);
+
+      osc.start(now + note.start);
+      osc.stop(now + note.start + note.duration + 0.02);
+    }
   }
 
   markAdminNotificationsRead(): void {
@@ -182,5 +287,26 @@ export class Nav {
   toggleDrawer(): void {
     this.drawerOpen.update((v) => !v);
   }
+  
+openOrderFromNotification(item: any): void {
+  const orderId = item?.order_id ?? item?.orderId ?? item?.order?.id ?? null;
+
+  if (item?.id && !item?.is_read) {
+    const token = localStorage.getItem('token');
+    if (token) {
+      void this.notify.markNotificationRead(token, item.id);
+    }
+    this.notify.notifications.update((list) =>
+      list.map((n) => (n.id === item.id ? { ...n, is_read: 1 } : n))
+    );
+  }
+
+  this.drawerOpen.set(false);
+  this.mobileMenuOpen.set(false);
+
+  void this.router.navigate(['/admin/orders'], {
+    queryParams: orderId ? { highlightOrderId: orderId } : {},
+  });
+}
 
 }

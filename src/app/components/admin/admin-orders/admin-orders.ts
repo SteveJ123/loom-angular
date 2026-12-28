@@ -1,8 +1,10 @@
-import { Component, OnInit, inject, signal  } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../../environments/environment'; // adjust path
+import { ActivatedRoute } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 
 interface CourierDraft {
@@ -34,8 +36,48 @@ export class AdminOrders {
     { key: 'delivered' as const, label: 'Delivered' },
   ];
 
+  private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
+  readonly highlightedOrderId = signal<number | null>(null);
+  private highlightTimeout: ReturnType<typeof setTimeout> | null = null;
+
+  // Inside ngOnInit() or constructor() after orders load:
+  constructor() {
+    this.route.queryParamMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((params) => {
+        const rawId = params.get('highlightOrderId');
+        const orderId = rawId ? Number(rawId) : null;
+        console.log("orderId from query params:", orderId);
+        if (!orderId || Number.isNaN(orderId)) return;
+
+        this.filter.set('all');
+        this.triggerOrderHighlight(orderId);
+      });
+  }
+
   ngOnInit(): void {
     this.loadOrders();
+  }
+
+
+
+  private triggerOrderHighlight(orderId: number): void {
+    this.highlightedOrderId.set(orderId);
+
+    if (this.highlightTimeout) {
+      clearTimeout(this.highlightTimeout);
+    }
+
+    // Wait a tick for @for to render the target <article>
+    setTimeout(() => {
+      const el = document.getElementById(`order-${orderId}`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+
+    this.highlightTimeout = setTimeout(() => {
+      this.highlightedOrderId.set(null);
+    }, 4500);
   }
 
   filteredOrders(): any[] {
@@ -63,7 +105,7 @@ export class AdminOrders {
   loadOrders(): void {
     const token = localStorage.getItem('token') || '';
     if (!token) return;
-    this.loading.set(true);``
+    this.loading.set(true); ``
     const headers = new HttpHeaders({ 'X-Admin-Token': token });
     this.http
       .get<{ orders?: any[] }>(`${environment.apiBaseUrl}/api/admin/dashboard`, { headers })
