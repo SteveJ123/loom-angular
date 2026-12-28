@@ -109,7 +109,7 @@ export class Cart {
         key: orderData.key_id,
         amount: orderData.amount,
         currency: orderData.currency || 'INR',
-        name: 'CVR Fashion Club',
+        name: 'CR Fashion Club',
         description: `Order #${orderData.dbOrderId}`,
         order_id: orderData.order_id,
         prefill: {

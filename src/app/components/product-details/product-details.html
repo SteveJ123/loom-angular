@@ -260,7 +260,7 @@
                 <button type="button" [disabled]="item.stockQuantity <= 0"
                     class="min-h-[48px] cursor-pointer rounded-[8px] bg-[#E11A45] px-6 py-3 text-[16px] font-medium text-[#ffffff] transition active:bg-[#e00b41] disabled:cursor-not-allowed disabled:bg-[#ffd1da] disabled:text-[#ffffff]"
                     (click)="onAddToBag(item, quantity())">
-                    {{ item.stockQuantity <= 0 ? 'Sold Out' : 'Buy Now' }} </button>
+                    {{ item.stockQuantity <= 0 ? 'Sold Out' : 'Add to Bag' }} </button>
                         <button type="button" (click)="goBack()"
                             class="min-h-[48px] cursor-pointer rounded-[8px] border border-[#222222] bg-[#ffffff] px-5 py-3 text-[16px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]">
                             Continue Browsing

@@ -20,52 +20,52 @@ import { AdminOrders } from './components/admin/admin-orders/admin-orders';
 export const routes: Routes = [
     {
     path: '',
-    title: 'CVR Fashion Club — Handwoven Heritage & Living Objects',
+    title: 'CR Fashion Club — Handwoven Heritage & Living Objects',
     component: Home
   },
   {
     path: 'products',    
-    title: 'Products — CVR Fashion Club',
+    title: 'Products — CR Fashion Club',
     component: Products
   },
   {
     path: 'products/:id',    
-    title: 'Products — CVR Fashion Club',
+    title: 'Products — CR Fashion Club',
     component: ProductDetails
   },
   {
     path: 'about',    
-    title: 'About — CVR Fashion Club',
+    title: 'About — CR Fashion Club',
     component: About
   },
   {
     path: 'contact',    
-    title: 'Contact — CVR Fashion Club',
+    title: 'Contact — CR Fashion Club',
     component: Contact
   },
   {
     path: 'signin',    
-    title: 'Signin — CVR Fashion Club',
+    title: 'Signin — CR Fashion Club',
     component: Signin
   },
   {
     path: 'signup',    
-    title: 'Signup — CVR Fashion Club',
+    title: 'Signup — CR Fashion Club',
     component: Signin
   },
   {
     path: 'transaction-history',    
-    title: 'Transaction History — CVR Fashion Club',
+    title: 'Transaction History — CR Fashion Club',
     component: TransactionHistory
   },
   {
     path: 'profile',    
-    title: 'Profile — CVR Fashion Club',
+    title: 'Profile — CR Fashion Club',
     component: Profile
   },
   {
     path: 'adminlogin',    
-    title: 'Admin Portal — CVR Fashion Club',
+    title: 'Admin Portal — CR Fashion Club',
     component: AdminPortalComponent   
   },
   {
@@ -75,12 +75,12 @@ export const routes: Routes = [
   },
   {
     path: 'checkout',
-    title: 'Checkout — CVR Fashion Club',
+    title: 'Checkout — CR Fashion Club',
     component: CheckoutSuccessComponent 
   },
   {
     path: 'admin',    
-    title: 'Admin Portal — CVR Fashion Club',
+    title: 'Admin Portal — CR Fashion Club',
     component: Adminlayout,
     children: [
       { path: '', redirectTo: 'products', pathMatch: 'full' },
