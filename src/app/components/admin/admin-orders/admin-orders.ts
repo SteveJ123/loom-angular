@@ -63,13 +63,14 @@ export class AdminOrders {
   loadOrders(): void {
     const token = localStorage.getItem('token') || '';
     if (!token) return;
-    this.loading.set(true);
+    this.loading.set(true);``
     const headers = new HttpHeaders({ 'X-Admin-Token': token });
     this.http
       .get<{ orders?: any[] }>(`${environment.apiBaseUrl}/api/admin/dashboard`, { headers })
       .subscribe({
         next: (res) => {
           this.orders.set(res.orders ?? []);
+          console.log("Orders loaded:", res.orders);
           this.loading.set(false);
         },
         error: () => this.loading.set(false),
