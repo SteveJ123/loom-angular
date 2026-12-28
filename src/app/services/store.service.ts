@@ -141,4 +141,16 @@ export class StoreService {
     );
   }
 
+  getProfile() {
+    return this.http.get<{ user: any }>(this.baseUrl + '/api/me', { headers: this.authHeaders() });
+  }
+
+  updateProfile(data: any) {
+    return this.http.put<{ user: any }>(this.baseUrl + '/api/me', data, { headers: this.authHeaders() });
+  }
+
+  removeProfile(password: string) {
+    return this.http.delete(this.baseUrl + '/api/me', { headers: this.authHeaders(), body: { password } });
+  }
+
 }

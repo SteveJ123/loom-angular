@@ -46,6 +46,14 @@
         >
           Inventory
         </a>
+        <a
+          routerLink="/admin/orders"
+          routerLinkActive="bg-[#E11A45] text-[#ffffff]"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="flex-1 whitespace-nowrap rounded-[8px] px-4 py-2.5 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] lg:flex-none"
+        >
+          Ordes
+        </a>
       </nav>
     </aside>
 
@@ -56,4 +64,42 @@
       </div>
     </div>
   </div>
+  <!-- Admin Purchases Modal -->
+  <app-admin-purchases
+     [open]="purchasesModalOpen()"
+    [orders]="orders()"
+    (close)="purchasesModalOpen.set(false)"
+  />
+
+  <!-- Real-time Purchase Toast -->
+  @if (notifier.toast(); as toast) {
+    <div class="fixed bottom-5 right-5 z-50 w-full max-w-sm rounded-xl border border-emerald-200 bg-white p-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-emerald-700">New Purchase</p>
+          <p class="mt-0.5 text-sm font-medium text-slate-900">{{ toast.message }}</p>
+          <p class="mt-1 text-xs text-slate-500">
+            {{ toast.order.items.length || 0 }} item(s) · {{ toast.order.customer_mobile }}
+          </p>
+        </div>
+        <button
+          type="button"
+          (click)="notifier.dismissToast()"
+          class="text-xs text-slate-400 hover:text-slate-700"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="mt-3 flex gap-2">
+        <button
+          type="button"
+          (click)="openPurchasesModal(); notifier.dismissToast(); notifier.markAllRead()"
+          class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+        >
+          View Order & Items
+        </button>
+      </div>
+    </div>
+  }
 </section>
+

@@ -117,5 +117,14 @@ readonly customerEmailLabel = computed(
     void this.router.navigate(['/transaction-history']);
   }
 
+  readonly mobileMenuOpen = signal(false);
+
+toggleMobileMenu(): void {
+  this.mobileMenuOpen.update((v) => !v);
+}
+
+closeMobileMenu(): void {
+  this.mobileMenuOpen.set(false);
+}
   
 }

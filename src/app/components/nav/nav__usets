@@ -1,0 +1,234 @@
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  Injectable,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { DatePipe, isPlatformBrowser } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
+import { AdminNotificationsService } from '../../services/admin-notifications.service';
+// import {
+//   AdminNotificationsService,
+//   PurchaseToastEvent,
+// } from './admin-notifications.service'; // adjust path
+
+export interface UserNotificationItem {
+  id: string;
+  title: string;
+  message: string;
+  createdAt: string;
+  read: boolean;
+  orderId?: number;
+}
+
+@Injectable({ providedIn: 'root' })
+export class UserNotificationsService {
+  readonly notifications = signal<UserNotificationItem[]>([]);
+  readonly unreadCount = computed(
+    () => this.notifications().filter((n) => !n.read).length
+  );
+
+  push(title: string, message: string, orderId?: number): void {
+    const entry: UserNotificationItem = {
+      id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      title,
+      message,
+      createdAt: new Date().toISOString(),
+      read: false,
+      orderId,
+    };
+    this.notifications.update((list) => [entry, ...list].slice(0, 30));
+  }
+
+  markAllRead(): void {
+    this.notifications.update((list) => list.map((n) => ({ ...n, read: true })));
+  }
+}
+
+@Component({
+  selector: 'app-nav',
+  standalone: true,
+  imports: [RouterLink, DatePipe],
+  templateUrl: './nav.html',
+})
+export class Nav implements OnInit, OnDestroy {
+  private readonly router = inject(Router);
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly hostRef = inject(ElementRef<HTMLElement>);
+
+  readonly adminNotifier = inject(AdminNotificationsService);
+  readonly userNotifier = inject(UserNotificationsService);
+
+  // Inputs aligned with your existing template bindings
+  readonly activePage = input<string>('home');
+  readonly cartCount = input<number>(0);
+  readonly isCustomerSignedIn = input<boolean>(false);
+  readonly session = input<{ user?: { fullName?: string; email?: string } } | null>(null);
+  readonly avatarUrl = input<string | null>(null);
+  readonly userInitials = input<string>('U');
+  readonly customerEmailLabel = input<string>('');
+
+  // Outputs
+  readonly navigate = output<string>();
+  readonly openProfile = output<void>();
+  readonly openTransactions = output<void>();
+  readonly logout = output<void>();
+  readonly openAdminPurchases = output<void>();
+
+  readonly mobileMenuOpen = signal(false);
+  readonly profileMenuOpen = signal(false);
+  readonly notificationMenuOpen = signal(false);
+
+  private readonly adminTokenState = signal<string>('');
+  private readonly adminHistory = signal<any[]>([]);
+  private lastTrackedOrderId: number | null = null;
+
+  readonly isAdminSignedIn = computed(() => {
+    const t = this.adminTokenState();
+    return Boolean(t && t !== 'null' && t !== 'undefined');
+  });
+
+  readonly adminFeed = computed(() =>
+    this.adminHistory().map((ev) => ({
+      ...ev,
+      is_read: this.adminNotifier.unreadCount() === 0,
+    }))
+  );
+
+  readonly userNotifications = this.userNotifier.notifications;
+
+  readonly activeUnreadCount = computed(() =>
+    this.isAdminSignedIn()
+      ? this.adminNotifier.unreadCount()
+      : this.userNotifier.unreadCount()
+  );
+
+  constructor() {
+    effect(() => {
+      const toast = this.adminNotifier.toast();
+      if (!toast || toast.orderId === this.lastTrackedOrderId) return;
+      this.lastTrackedOrderId = toast.orderId;
+      this.adminHistory.update((list) => [toast, ...list].slice(0, 25));
+    });
+  }
+
+  ngOnInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    this.syncAdminSession();
+  }
+
+  ngOnDestroy(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    this.adminNotifier.disconnectStream();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.hostRef.nativeElement.contains(event.target)) {
+      this.profileMenuOpen.set(false);
+      this.notificationMenuOpen.set(false);
+    }
+  }
+
+  syncAdminSession(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const token = localStorage.getItem('token') || '';
+    this.adminTokenState.set(token);
+
+    if (this.isAdminSignedIn()) {
+      this.adminNotifier.connectStream();
+    } else {
+      this.adminNotifier.disconnectStream();
+    }
+  }
+
+  navigateTo(target: string): void {
+    this.profileMenuOpen.set(false);
+    this.notificationMenuOpen.set(false);
+    this.navigate.emit(target);
+  }
+
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen.update((v) => !v);
+  }
+
+  closeMobileMenu(): void {
+    this.mobileMenuOpen.set(false);
+  }
+
+  toggleProfileMenu(): void {
+    this.notificationMenuOpen.set(false);
+    this.profileMenuOpen.update((v) => !v);
+  }
+
+  toggleNotificationMenu(): void {
+    this.profileMenuOpen.set(false);
+    this.adminNotifier.unlockAudio();
+    this.notificationMenuOpen.update((v) => !v);
+  }
+
+  toggleAdminSound(): void {
+    const next = !this.adminNotifier.soundEnabled();
+    this.adminNotifier.soundEnabled.set(next);
+    if (next) {
+      this.adminNotifier.unlockAudio();
+      this.adminNotifier.playChime();
+    }
+  }
+
+  markNotificationsRead(): void {
+    if (this.isAdminSignedIn()) {
+      this.adminNotifier.markAllRead();
+    } else {
+      this.userNotifier.markAllRead();
+    }
+  }
+
+  onAdminNotificationClick(item: any): void {
+    this.notificationMenuOpen.set(false);
+    this.adminNotifier.markAllRead();
+    this.openAdminPurchases.emit();
+    void this.router.navigate(['/admin/products'], {
+      queryParams: { highlightOrder: item.orderId },
+    });
+  }
+
+  onUserNotificationClick(note: UserNotificationItem): void {
+    note.read = true;
+    this.notificationMenuOpen.set(false);
+    this.goToTransactions();
+  }
+
+  openAdminPurchasesFromNav(): void {
+    this.notificationMenuOpen.set(false);
+    this.adminNotifier.markAllRead();
+    this.openAdminPurchases.emit();
+  }
+
+  goToProfile(): void {
+    this.profileMenuOpen.set(false);
+    this.openProfile.emit();
+  }
+
+  goToTransactions(): void {
+    this.profileMenuOpen.set(false);
+    this.openTransactions.emit();
+  }
+
+  onLogout(): void {
+    this.profileMenuOpen.set(false);
+    this.notificationMenuOpen.set(false);
+    this.adminNotifier.disconnectStream();
+    this.adminTokenState.set('');
+    this.logout.emit();
+  }
+}

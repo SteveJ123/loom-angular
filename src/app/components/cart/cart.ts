@@ -1,9 +1,10 @@
-import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, NgZone, signal } from '@angular/core';
 import { CommonModule, DecimalPipe, Location } from '@angular/common';
 import { CartService } from '../../services/cart.service';
 import { Router } from '@angular/router';
 import { StoreService } from '../../services/store.service';
 import { AuthService } from '../../services/auth.service';
+
 
 
 @Component({
@@ -19,6 +20,11 @@ export class Cart {
   private readonly storeService = inject(StoreService);
   private readonly authService = inject(AuthService);
   private readonly cd = inject(ChangeDetectorRef);
+  private readonly ngZone = inject(NgZone);
+  readonly processingPayment = signal(false);
+  readonly checkoutError = signal<string | null>(null);  
+  readonly verifyingPayment = signal(false);
+  
 
   goBack(): void {
     if (window.history.length > 1) {
@@ -28,8 +34,7 @@ export class Cart {
     }
   }
 
-  readonly processingPayment = signal(false);
-  readonly checkoutError = signal<string | null>(null);
+  
 
   // proceedToCheckout() {    
   //   if (!this.authService.hasValidToken()) {
@@ -124,7 +129,7 @@ export class Cart {
             const verifyRes = await this.storeService.verifyPayment(paymentResponse);
             if (verifyRes.success) {
               this.cart.clear();
-              await this.router.navigate(['/orders'], {
+              await this.router.navigate(['/checkout'], {
                 queryParams: { orderId: verifyRes.orderId, status: 'paid' },
               });
             } else {

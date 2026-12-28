@@ -1,0 +1,274 @@
+
+<section
+  class="mx-auto w-full max-w-[800px] space-y-8 px-4 py-8 text-warm-900 sm:px-6 sm:py-10"
+>
+
+  <!-- Page Header -->
+  <header class="border-b border-[#dddddd] pb-6">
+    <p class="text-xs font-semibold uppercase tracking-wider text-warm-800/70">
+      Blouse Atelier · Account
+    </p>
+
+    <h1 class="mt-1 font-serif text-3xl font-bold text-warm-900 sm:text-4xl">
+      My Profile
+    </h1>
+
+    <p class="mt-2 text-sm text-warm-800/80">
+      Manage your personal information and account settings.
+    </p>
+  </header>
+
+  <!-- Error Message -->
+  @if (error()) {
+    <div
+      role="alert"
+      class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+    >
+      {{ error() }}
+    </div>
+  }
+
+  <!-- Success Message -->
+  @if (message()) {
+    <div
+      role="status"
+      class="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800"
+    >
+      {{ message() }}
+    </div>
+  }
+
+  @if (user(); as u) {
+
+    <!-- Profile Card -->
+    <div
+      class="overflow-hidden rounded-2xl border border-[#dddddd] bg-white shadow-sm transition-shadow hover:shadow-md"
+    >
+
+      <!-- Card Header -->
+      <div class="border-b border-[#dddddd] bg-warm-50 px-5 py-5 sm:px-7">
+        <h2 class="font-serif text-xl font-bold text-warm-900">
+          Personal Information
+        </h2>
+
+        <p class="mt-1 text-sm text-warm-800/70">
+          Your personal and contact details.
+        </p>
+      </div>
+
+      <div class="p-5 sm:p-7">
+
+        <!-- Edit Mode -->
+        @if (mode() === 'edit') {
+
+          <form
+            [formGroup]="form"
+            (ngSubmit)="save()"
+            class="grid gap-5 sm:grid-cols-2"
+          >
+
+            @for (field of fields; track field.key) {
+
+              <label
+                class="block min-w-0 text-sm font-semibold text-warm-800"
+                [class.sm:col-span-2]="field.key === 'addressLine1'"
+              >
+                {{ field.label }}
+
+                <input
+                  [formControlName]="field.key"
+                  class="mt-2 h-12 w-full rounded-xl border border-[#dddddd] bg-warm-50 px-4 text-sm font-normal text-warm-900 outline-none transition focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20"
+                />
+
+                @if (
+                  form.controls[field.key].touched &&
+                  form.controls[field.key].invalid
+                ) {
+                  <span class="mt-1 block text-xs font-normal text-red-600">
+                    Enter a valid {{ field.label.toLowerCase() }}.
+                  </span>
+                }
+              </label>
+
+            }
+
+            <!-- Form Actions -->
+            <div class="mt-2 flex flex-col gap-3 sm:col-span-2 sm:flex-row">
+
+              <button
+                type="submit"
+                [disabled]="busy()"
+                class="bg-[#E11A45] text-white h-12 cursor-pointer border border-[#dddddd] rounded-xl bg-terracotta-600 px-7 text-sm font-semibold transition hover:bg-terracotta-700 disabled:cursor-not-allowed disabled:opacity-50 active:bg-[#e00b41]"
+              >
+                {{ busy() ? 'Saving...' : 'Save Changes' }}
+              </button>
+
+              <button
+                type="button"
+                (click)="setMode('view')"
+                class="bg-[#E11A45] text-white h-12 cursor-pointer rounded-xl border border-[#dddddd] bg-terracotta-600 px-7 text-sm font-semibold transition hover:bg-terracotta-700 disabled:cursor-not-allowed disabled:opacity-50 active:bg-[#e00b41]"
+              >
+                Cancel
+              </button>
+
+            </div>
+
+          </form>
+
+        } @else {
+
+          <!-- View Mode -->
+          <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+
+            <!-- Full Name -->
+            <div class="min-w-0">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-warm-800/60">
+                Full Name
+              </dt>
+
+              <dd class="mt-2 text-sm font-medium text-warm-900">
+                {{ u.fullName }}
+              </dd>
+            </div>
+
+            <!-- Mobile -->
+            <div class="min-w-0">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-warm-800/60">
+                Mobile Number
+              </dt>
+
+              <dd class="mt-2 text-sm font-medium text-warm-900">
+                {{ u.mobileNumber }}
+              </dd>
+            </div>
+
+            <!-- Email -->
+            <div class="min-w-0 sm:col-span-2">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-warm-800/60">
+                Email Address
+              </dt>
+
+              <dd class="mt-2 break-all text-sm font-medium text-warm-900">
+                {{ u.email }}
+              </dd>
+            </div>
+
+            <!-- Address -->
+            <div class="min-w-0 sm:col-span-2">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-warm-800/60">
+                Address
+              </dt>
+
+              <dd class="mt-2 text-sm leading-6 text-warm-800 [overflow-wrap:anywhere]">
+                {{ u.address.addressLine1 }},
+                {{ u.address.city }},
+                {{ u.address.state }} -
+                {{ u.address.pincode }}
+              </dd>
+            </div>
+
+          </dl>
+
+          <!-- Edit Profile Button -->
+          <div class="mt-8 border-t border-[#dddddd] pt-6">
+            <button
+              type="button"
+              (click)="edit()"
+              class="bg-[#E11A45] text-white h-12 w-full cursor-pointer border border-[#dddddd] rounded-xl bg-terracotta-600 px-7 text-sm font-semibold transition hover:bg-terracotta-700 sm:w-auto"
+            >
+              Edit Profile
+            </button>
+          </div>
+
+        }
+
+      </div>
+    </div>
+
+    <!-- Account Settings -->
+    <div class="rounded-2xl border border-[#dddddd] bg-white p-5 sm:p-7">
+
+      <h2 class="font-serif text-xl font-bold text-warm-900">
+        Account Settings
+      </h2>
+
+      <p class="mt-1 text-sm text-warm-800/70">
+        Manage your account and permanently remove your profile.
+      </p>
+
+      <div class="mt-5 border-t border-[#dddddd] pt-5">
+
+        @if (mode() === 'delete') {
+
+          <!-- Delete Confirmation -->
+          <div class="rounded-xl border border-red-200 bg-red-50 p-4 sm:p-5">
+
+            <h3 class="text-base font-semibold text-red-800">
+              Delete Account
+            </h3>
+
+            <p class="mt-2 text-sm leading-6 text-red-700">
+              This permanently removes your profile. Enter your password to confirm.
+              This action cannot be undone.
+            </p>
+
+            <input
+              type="password"
+              [formControl]="password"
+              autocomplete="current-password"
+              aria-label="Password"
+              placeholder="Enter your password"
+              class="mt-4 h-12 w-full rounded-xl border border-red-200 bg-white px-4 text-sm text-warm-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
+            />
+
+            <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+
+              <button
+                type="button"
+                (click)="deleteAccount()"
+                [disabled]="busy() || password.invalid"
+                class="h-12 cursor-pointer rounded-xl bg-red-600 px-6 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {{ busy() ? 'Deleting...' : 'Delete My Account' }}
+              </button>
+
+              <button
+                type="button"
+                (click)="setMode('view')"
+                class="h-12 cursor-pointer rounded-xl border border-[#dddddd] bg-white px-6 text-sm font-semibold text-warm-900 transition hover:bg-warm-50"
+              >
+                Cancel
+              </button>
+
+            </div>
+
+          </div>
+
+        } @else {
+
+          <button
+            type="button"
+            (click)="setMode('delete')"
+            class="cursor-pointer text-sm font-semibold text-red-600 underline underline-offset-4 transition hover:text-red-800"
+          >
+            Delete Account
+          </button>
+
+        }
+
+      </div>
+    </div>
+
+  } @else if (busy()) {
+
+    <!-- Loading Skeleton -->
+    <div class="animate-pulse space-y-4 rounded-2xl border border-[#dddddd] bg-white p-6">
+      <div class="h-6 w-1/3 rounded-lg bg-warm-100"></div>
+      <div class="h-12 rounded-xl bg-warm-100"></div>
+      <div class="h-12 rounded-xl bg-warm-100"></div>
+      <div class="h-12 rounded-xl bg-warm-100"></div>
+    </div>
+
+  }
+
+</section>

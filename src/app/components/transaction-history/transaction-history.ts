@@ -34,10 +34,10 @@ type FilterTab = 'all' | 'paid' | 'pending' | 'delivered';
   selector: 'app-transaction-history',
   standalone: true,
   imports: [CommonModule, CurrencyPipe, DatePipe],
-  templateUrl: './transaction-history.component.html',
-  styleUrl: './transaction-history.component.css',
+  templateUrl: './transaction-history.html',
+  styleUrl: './transaction-history.css',
 })
-export class TransactionHistoryComponent implements OnInit {
+export class TransactionHistory implements OnInit {
   private readonly store = inject(StoreService);
 
   readonly loading = signal(true);

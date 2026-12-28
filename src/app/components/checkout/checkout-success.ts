@@ -53,7 +53,7 @@ export class CheckoutSuccessComponent {
       return {
         orderId: queryOrderId ?? '—',
         paymentId: queryPaymentId ?? 'pay_dummy_confirmed',
-        paymentGateway: 'dummy_razorpay',
+        paymentGateway: 'razorpay',
         totalInr: Number.isFinite(queryTotal) ? queryTotal : 0,
         items: [],
       };

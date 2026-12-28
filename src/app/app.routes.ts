@@ -11,7 +11,9 @@ import { ProductDetails } from './components/product-details/product-details';
 import { Cart } from './components/cart/cart';
 import { Signin } from './components/signin/signin';
 import { CheckoutSuccessComponent } from './components/checkout/checkout-success';
-import { TransactionHistoryComponent } from './components/transaction-history/transaction-history.component';
+import { TransactionHistory } from './components/transaction-history/transaction-history';
+import { Profile } from './components/profile/profile';
+import { AdminOrders } from './components/admin/admin-orders/admin-orders';
 
 
 
@@ -54,7 +56,12 @@ export const routes: Routes = [
   {
     path: 'transaction-history',    
     title: 'Transaction History — CVR Fashion Club',
-    component: TransactionHistoryComponent
+    component: TransactionHistory
+  },
+  {
+    path: 'profile',    
+    title: 'Profile — CVR Fashion Club',
+    component: Profile
   },
   {
     path: 'adminlogin',    
@@ -79,6 +86,7 @@ export const routes: Routes = [
       { path: '', redirectTo: 'products', pathMatch: 'full' },
       { path: 'products', component: Adminproduct },
       { path: 'inventory', component: Admininventory },
+      { path: 'orders', component: AdminOrders },
     ],
   },
   {

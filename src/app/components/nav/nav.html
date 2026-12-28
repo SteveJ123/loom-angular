@@ -1,92 +1,139 @@
 <div class="flex flex-col bg-[#ffffff] text-[#222222]">
   <!-- Top Navigation -->
   <header class="sticky top-0 z-30 h-20 border-b border-[#dddddd] bg-[#ffffff]/95 backdrop-blur">
-    <div class="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-4 px-6">
-      <button type="button" (click)="navigateTo('home')" aria-label="CVR Fashion Club Home"
-        class="group flex cursor-pointer items-center gap-2.5 focus:outline-none">
-        <img src="/images/logo.jpeg" alt="CVR Fashion Club logo"
-          class="h-9 w-9 rounded-full border border-[#ebebeb] bg-[#f7f7f7] object-contain p-0.5 transition-transform duration-200 group-hover:scale-105" />
-      </button>
+    <div class="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6">
+      <!-- Left: Logos + Mobile Hamburger -->
+      <div class="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          (click)="toggleMobileMenu()"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+          class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#dddddd] bg-[#ffffff] text-[#222222] transition hover:border-[#222222] md:hidden"
+        >
+          @if (mobileMenuOpen()) {
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          } @else {
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          }
+        </button>
 
-      <nav class="hidden items-center gap-6 md:flex">
-        <button type="button" (click)="navigateTo('home')" [class]="
+        <button
+          type="button"
+          (click)="navigateTo('home'); closeMobileMenu()"
+          aria-label="CR Fashion Club Home"
+          class="group flex shrink-0 cursor-pointer items-center focus:outline-none"
+        >
+          <img
+            src="/images/logo.jpeg"
+            alt="CR monogram logo"
+            class="h-10 w-10 border border-[#ebebeb] bg-[#000000] object-contain p-0.5 transition-transform duration-200 group-hover:scale-105"
+          />
+        </button>
+
+        <button
+          type="button"
+          (click)="navigateTo('home'); closeMobileMenu()"
+          aria-label="CR Fashion Club Emblem"
+          class="group hidden shrink-0 cursor-pointer items-center focus:outline-none sm:flex"
+        >
+          <img
+            src="/images/logo2.jpeg"
+            alt="CR Fashion Club emblem"
+            class="h-10 w-auto max-w-[140px] border border-[#ebebeb] bg-[#000000] object-contain px-1.5 py-0.5 transition-transform duration-200 group-hover:scale-[1.02] sm:max-w-[170px]"
+          />
+        </button>
+      </div>
+
+      <!-- Center: Desktop Primary Navigation -->
+      <nav class="hidden items-center gap-6 md:flex" aria-label="Primary navigation">
+        <button
+          type="button"
+          (click)="navigateTo('home')"
+          [class]="
             activePage() === 'home'
-              ? 'border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
-              : 'pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
-          " class="cursor-pointer whitespace-nowrap">
+              ? 'cursor-pointer whitespace-nowrap border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
+              : 'cursor-pointer whitespace-nowrap pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
+          "
+        >
           Home
         </button>
-        <button type="button" (click)="navigateTo('products')" [class]="
+        <button
+          type="button"
+          (click)="navigateTo('products')"
+          [class]="
             activePage() === 'products'
-              ? 'border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
-              : 'pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
-          " class="cursor-pointer whitespace-nowrap">
+              ? 'cursor-pointer whitespace-nowrap border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
+              : 'cursor-pointer whitespace-nowrap pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
+          "
+        >
           Products
         </button>
-        <button type="button" (click)="navigateTo('about')" [class]="
+        <button
+          type="button"
+          (click)="navigateTo('about')"
+          [class]="
             activePage() === 'about'
-              ? 'border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
-              : 'pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
-          " class="cursor-pointer whitespace-nowrap">
+              ? 'cursor-pointer whitespace-nowrap border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
+              : 'cursor-pointer whitespace-nowrap pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
+          "
+        >
           About
         </button>
-        <button type="button" (click)="navigateTo('contact')" [class]="
+        <button
+          type="button"
+          (click)="navigateTo('contact')"
+          [class]="
             activePage() === 'contact'
-              ? 'border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
-              : 'pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
-          " class="cursor-pointer whitespace-nowrap">
+              ? 'cursor-pointer whitespace-nowrap border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
+              : 'cursor-pointer whitespace-nowrap pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
+          "
+        >
           Contact
         </button>
-        <button type="button" (click)="navigateTo('adminlogin')" [class]="
+        <button
+          type="button"
+          (click)="navigateTo('adminlogin')"
+          [class]="
             activePage() === 'admin'
-              ? 'border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
-              : 'pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
-          " class="cursor-pointer whitespace-nowrap">
+              ? 'cursor-pointer whitespace-nowrap border-b-2 border-[#222222] pb-1 text-[16px] font-semibold leading-[1.25] text-[#222222]'
+              : 'cursor-pointer whitespace-nowrap pb-1 text-[16px] font-semibold leading-[1.25] text-[#6a6a6a] transition hover:text-[#222222]'
+          "
+        >
           Admin
         </button>
       </nav>
 
-      <!-- <div class="flex items-center gap-2.5">
-        <div class="flex flex-wrap items-center gap-2">
-          @if (isCustomerSignedIn()) {          
-          <button type="button" (click)="onLogout()"
-            class="h-[40px] cursor-pointer whitespace-nowrap rounded-full border border-[#dddddd] bg-[#f7f7f7] px-4 text-[14px] font-medium text-[#222222] transition hover:border-[#222222] hover:bg-[#ebebeb]">
-            Log out
-          </button>
-          } @else {
-          <a routerLink="/signin"
-            class="inline-flex h-[40px] cursor-pointer items-center whitespace-nowrap rounded-full border border-[#dddddd] bg-[#ffffff] px-4 text-[14px] font-medium text-[#222222] transition hover:border-[#222222]">
-            Sign In
-          </a>
-          <a routerLink="/signin" [queryParams]="{ mode: 'signup' }"
-            class="inline-flex h-[40px] cursor-pointer items-center whitespace-nowrap rounded-full bg-[#E11A45] px-5 text-[14px] font-medium text-[#ffffff] transition active:bg-[#e00b41]">
-            Sign Up
-          </a>
-          }
-        </div>
-
-        <button type="button" (click)="navigateTo('cart')"
-          class="h-[40px] cursor-pointer whitespace-nowrap rounded-full border border-[#222222] bg-[#f2f2f2] px-4 text-[14px] font-medium text-[#222222] transition hover:bg-[#ebebeb]">
-          Bag ({{ cartCount() }})
-        </button>
-      </div> -->
-
-            <div class="flex items-center gap-2.5">
+      <!-- Right: Auth, Bag, Profile -->
+      <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
         @if (!isCustomerSignedIn()) {
-          <div class="flex flex-wrap items-center gap-2">
-            <a routerLink="/signin"
-              class="inline-flex h-[40px] cursor-pointer items-center whitespace-nowrap rounded-full border border-[#dddddd] bg-[#ffffff] px-4 text-[14px] font-medium text-[#222222] transition hover:border-[#222222]">
+          <div class="hidden items-center gap-2 sm:flex">
+            <a
+              routerLink="/signin"
+              class="inline-flex h-[40px] cursor-pointer items-center whitespace-nowrap rounded-full border border-[#dddddd] bg-[#ffffff] px-4 text-[14px] font-medium text-[#222222] transition hover:border-[#222222]"
+            >
               Sign In
             </a>
-            <a routerLink="/signin" [queryParams]="{ mode: 'signup' }"
-              class="inline-flex h-[40px] cursor-pointer items-center whitespace-nowrap rounded-full bg-[#E11A45] px-5 text-[14px] font-medium text-[#ffffff] transition active:bg-[#e00b41]">
+            <a
+              routerLink="/signin"
+              [queryParams]="{ mode: 'signup' }"
+              class="inline-flex h-[40px] cursor-pointer items-center whitespace-nowrap rounded-full bg-[#E11A45] px-5 text-[14px] font-medium text-[#ffffff] transition active:bg-[#e00b41]"
+            >
               Sign Up
             </a>
           </div>
         }
 
-        <button type="button" (click)="navigateTo('cart')"
-          class="h-[40px] cursor-pointer whitespace-nowrap rounded-full border border-[#222222] bg-[#f2f2f2] px-4 text-[14px] font-medium text-[#222222] transition hover:bg-[#ebebeb]">
+        <button
+          type="button"
+          (click)="navigateTo('cart'); closeMobileMenu()"
+          class="h-[40px] cursor-pointer whitespace-nowrap rounded-full border border-[#222222] bg-[#f2f2f2] px-3.5 text-[13px] font-medium text-[#222222] transition hover:bg-[#ebebeb] sm:px-4 sm:text-[14px]"
+        >
           Bag ({{ cartCount() }})
         </button>
 
@@ -101,11 +148,7 @@
               class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-[#222222] bg-[#f7f7f7] text-[13px] font-semibold text-[#222222] transition hover:ring-2 hover:ring-[#222222]/20 focus:outline-none"
             >
               @if (avatarUrl()) {
-                <img
-                  [src]="avatarUrl()"
-                  [alt]="customerEmailLabel()"
-                  class="h-full w-full object-cover"
-                />
+                <img [src]="avatarUrl()" [alt]="customerEmailLabel()" class="h-full w-full object-cover" />
               } @else {
                 <span>{{ userInitials() }}</span>
               }
@@ -128,7 +171,7 @@
                 <button
                   type="button"
                   role="menuitem"
-                  (click)="goToProfile()"
+                  (click)="goToProfile(); closeMobileMenu()"
                   class="flex w-full cursor-pointer items-center px-4 py-2.5 text-left text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]"
                 >
                   Profile
@@ -137,7 +180,7 @@
                 <button
                   type="button"
                   role="menuitem"
-                  (click)="goToTransactions()"
+                  (click)="goToTransactions(); closeMobileMenu()"
                   class="flex w-full cursor-pointer items-center px-4 py-2.5 text-left text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]"
                 >
                   Transaction History
@@ -148,7 +191,7 @@
                 <button
                   type="button"
                   role="menuitem"
-                  (click)="onLogout()"
+                  (click)="onLogout(); closeMobileMenu()"
                   class="flex w-full cursor-pointer items-center px-4 py-2.5 text-left text-[14px] font-medium text-[#E11A45] transition hover:bg-[#fff5f7]"
                 >
                   Log out
@@ -158,7 +201,92 @@
           </div>
         }
       </div>
-
     </div>
+
+    <!-- Mobile Drawer Menu -->
+    @if (mobileMenuOpen()) {
+      <div
+        id="mobile-nav-drawer"
+        class="border-b border-[#dddddd] bg-[#ffffff] px-4 pb-5 pt-3 shadow-lg md:hidden"
+      >
+        <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
+          <button
+            type="button"
+            (click)="navigateTo('home'); closeMobileMenu()"
+            [class]="
+              activePage() === 'home'
+                ? 'flex w-full cursor-pointer items-center rounded-[8px] bg-[#f7f7f7] px-3 py-2.5 text-left text-[15px] font-semibold text-[#222222]'
+                : 'flex w-full cursor-pointer items-center rounded-[8px] px-3 py-2.5 text-left text-[15px] font-medium text-[#6a6a6a] hover:bg-[#f7f7f7] hover:text-[#222222]'
+            "
+          >
+            Home
+          </button>
+          <button
+            type="button"
+            (click)="navigateTo('products'); closeMobileMenu()"
+            [class]="
+              activePage() === 'products'
+                ? 'flex w-full cursor-pointer items-center rounded-[8px] bg-[#f7f7f7] px-3 py-2.5 text-left text-[15px] font-semibold text-[#222222]'
+                : 'flex w-full cursor-pointer items-center rounded-[8px] px-3 py-2.5 text-left text-[15px] font-medium text-[#6a6a6a] hover:bg-[#f7f7f7] hover:text-[#222222]'
+            "
+          >
+            Products
+          </button>
+          <button
+            type="button"
+            (click)="navigateTo('about'); closeMobileMenu()"
+            [class]="
+              activePage() === 'about'
+                ? 'flex w-full cursor-pointer items-center rounded-[8px] bg-[#f7f7f7] px-3 py-2.5 text-left text-[15px] font-semibold text-[#222222]'
+                : 'flex w-full cursor-pointer items-center rounded-[8px] px-3 py-2.5 text-left text-[15px] font-medium text-[#6a6a6a] hover:bg-[#f7f7f7] hover:text-[#222222]'
+            "
+          >
+            About
+          </button>
+          <button
+            type="button"
+            (click)="navigateTo('contact'); closeMobileMenu()"
+            [class]="
+              activePage() === 'contact'
+                ? 'flex w-full cursor-pointer items-center rounded-[8px] bg-[#f7f7f7] px-3 py-2.5 text-left text-[15px] font-semibold text-[#222222]'
+                : 'flex w-full cursor-pointer items-center rounded-[8px] px-3 py-2.5 text-left text-[15px] font-medium text-[#6a6a6a] hover:bg-[#f7f7f7] hover:text-[#222222]'
+            "
+          >
+            Contact
+          </button>
+          <button
+            type="button"
+            (click)="navigateTo('adminlogin'); closeMobileMenu()"
+            [class]="
+              activePage() === 'admin'
+                ? 'flex w-full cursor-pointer items-center rounded-[8px] bg-[#f7f7f7] px-3 py-2.5 text-left text-[15px] font-semibold text-[#222222]'
+                : 'flex w-full cursor-pointer items-center rounded-[8px] px-3 py-2.5 text-left text-[15px] font-medium text-[#6a6a6a] hover:bg-[#f7f7f7] hover:text-[#222222]'
+            "
+          >
+            Admin
+          </button>
+        </nav>
+
+        @if (!isCustomerSignedIn()) {
+          <div class="mt-3 grid grid-cols-2 gap-2 border-t border-[#ebebeb] pt-3 sm:hidden">
+            <a
+              routerLink="/signin"
+              (click)="closeMobileMenu()"
+              class="inline-flex h-11 items-center justify-center rounded-full border border-[#dddddd] bg-[#ffffff] px-4 text-[14px] font-medium text-[#222222]"
+            >
+              Sign In
+            </a>
+            <a
+              routerLink="/signin"
+              [queryParams]="{ mode: 'signup' }"
+              (click)="closeMobileMenu()"
+              class="inline-flex h-11 items-center justify-center rounded-full bg-[#E11A45] px-4 text-[14px] font-medium text-[#ffffff] active:bg-[#e00b41]"
+            >
+              Sign Up
+            </a>
+          </div>
+        }
+      </div>
+    }
   </header>
 </div>

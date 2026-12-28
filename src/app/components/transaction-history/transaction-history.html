@@ -1,0 +1,141 @@
+<section class="mx-auto max-w-[1080px] bg-white px-4 py-8 text-[#222222] sm:px-6 sm:py-16"
+  style="font-family: 'Airbnb Cereal VF', Circular, Inter, -apple-system, system-ui, Roboto, 'Helvetica Neue', sans-serif;">
+
+  <header class="flex flex-wrap items-end justify-between gap-6 pb-6">
+    <div>
+      <h1 class="m-0 text-[28px] font-bold leading-[1.43]">Transactions & purchases</h1>
+      <p class="mb-0 mt-1 text-[14px] leading-[1.43] text-[#6a6a6a]">
+        Receipts, Razorpay references, and delivery status for your account.
+      </p>
+    </div>
+
+    <div *ngIf="!loading() && !error()"
+      class="flex items-center gap-6 rounded-[14px] border border-[#dddddd] px-6 py-4">
+      <div class="flex flex-col gap-0.5">
+        <span class="text-[12px] font-bold leading-[1.33] text-[#6a6a6a]">Orders</span>
+        <span class="text-[20px] font-semibold leading-[1.2] tracking-[-0.18px]">{{ purchases().length }}</span>
+      </div>
+      <div class="h-8 w-px bg-[#dddddd]" aria-hidden="true"></div>
+      <div class="flex flex-col gap-0.5">
+        <span class="text-[12px] font-bold leading-[1.33] text-[#6a6a6a]">Total paid</span>
+        <span class="text-[20px] font-semibold leading-[1.2] tracking-[-0.18px]">
+          {{ totalSpentInr() | currency:'INR':'symbol':'1.0-0' }}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category tabs: ink underline when active -->
+  <div class="mb-8 flex gap-8 overflow-x-auto border-b border-[#ebebeb]" role="group" aria-label="Filter transactions">
+    <button type="button" (click)="setFilter('all')" [attr.aria-pressed]="activeFilter() === 'all'"
+      class="h-12 shrink-0 cursor-pointer border-b-2 text-[14px] font-medium leading-[1.29]"
+      [ngClass]="activeFilter() === 'all' ? 'border-[#222222] text-[#222222]' : 'border-transparent text-[#6a6a6a]'">All</button>
+    <button type="button" (click)="setFilter('paid')" [attr.aria-pressed]="activeFilter() === 'paid'"
+      class="h-12 shrink-0 cursor-pointer border-b-2 text-[14px] font-medium leading-[1.29]"
+      [ngClass]="activeFilter() === 'paid' ? 'border-[#222222] text-[#222222]' : 'border-transparent text-[#6a6a6a]'">Paid</button>
+    <button type="button" (click)="setFilter('pending')" [attr.aria-pressed]="activeFilter() === 'pending'"
+      class="h-12 shrink-0 cursor-pointer border-b-2 text-[14px] font-medium leading-[1.29]"
+      [ngClass]="activeFilter() === 'pending' ? 'border-[#222222] text-[#222222]' : 'border-transparent text-[#6a6a6a]'">Pending
+      / Failed</button>
+    <button type="button" (click)="setFilter('delivered')" [attr.aria-pressed]="activeFilter() === 'delivered'"
+      class="h-12 shrink-0 cursor-pointer border-b-2 text-[14px] font-medium leading-[1.29]"
+      [ngClass]="activeFilter() === 'delivered' ? 'border-[#222222] text-[#222222]' : 'border-transparent text-[#6a6a6a]'">Delivered</button>
+  </div>
+
+  <div *ngIf="loading()" class="flex flex-col gap-4">
+    <div *ngFor="let _ of [1, 2, 3]" class="h-[160px] animate-pulse rounded-[14px] bg-[#f7f7f7]"></div>
+  </div>
+
+  <div *ngIf="!loading() && error()" class="rounded-[14px] border border-[#dddddd] px-6 py-12 text-center">
+    <p class="mb-4 mt-0 text-[14px] leading-[1.43] text-[#c13515]">{{ error() }}</p>
+    <button type="button" (click)="loadPurchases()"
+      class="h-12 cursor-pointer rounded-[8px] border-0 bg-[#ff385c] px-6 text-[16px] font-medium text-white active:bg-[#e00b41]">
+      Retry
+    </button>
+  </div>
+
+  <div *ngIf="!loading() && !error() && filteredPurchases().length === 0"
+    class="rounded-[14px] border border-[#dddddd] px-6 py-12 text-center">
+    <h2 class="m-0 text-[20px] font-semibold leading-[1.2] tracking-[-0.18px]">No transactions here yet</h2>
+    <p class="mb-0 mt-2 text-[14px] leading-[1.43] text-[#6a6a6a]">
+      Completed checkouts and Razorpay receipts will appear in this list.
+    </p>
+  </div>
+
+  <div *ngIf="!loading() && !error() && filteredPurchases().length > 0" class="flex flex-col gap-4">
+    <article *ngFor="let order of filteredPurchases()"
+      class="rounded-[14px] border border-[#dddddd] p-6 transition-shadow duration-150 hover:shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[16px] font-semibold leading-[1.25]">Order #{{ order.id }}</span>
+            <span class="rounded-full border px-2.5 py-1 text-[11px] font-semibold leading-[1.18]" [ngClass]="{
+                'border-[#222222] text-[#222222]': order.paymentStatus === 'paid',
+                'border-[#c13515] text-[#c13515]': order.paymentStatus === 'failed',
+                'border-[#dddddd] text-[#3f3f3f]': order.paymentStatus !== 'paid' && order.paymentStatus !== 'failed'
+              }">
+              {{ order.paymentStatus | titlecase }}
+            </span>
+            <span class="rounded-full bg-[#f2f2f2] px-2.5 py-1 text-[11px] font-semibold leading-[1.18] text-[#3f3f3f]">
+              {{ statusLabel(order.status) }}
+            </span>
+          </div>
+          <p class="mb-0 mt-2 text-[14px] leading-[1.43] text-[#6a6a6a]">
+            {{ order.createdAt | date:'mediumDate' }} · {{ order.items.length }} item(s)
+          </p>
+        </div>
+        <span class="text-[21px] font-bold leading-[1.43]">
+          {{ order.totalInr | currency:'INR':'symbol':'1.0-0' }}
+        </span>
+      </div>
+
+      <!-- <div *ngIf="order.items.length" class="mt-4 grid gap-4 border-t border-[#ebebeb] pt-4 sm:grid-cols-2">
+        <div *ngFor="let item of order.items" class="flex items-center gap-3">
+          <img *ngIf="item.imageUrl" [src]="item.imageUrl" [alt]="item.title"
+            class="h-16 w-16 shrink-0 rounded-[14px] bg-[#f7f7f7] object-cover" />
+          <div class="min-w-0">
+            <p class="m-0 truncate text-[16px] font-semibold leading-[1.25]">{{ item.title }}</p>
+            <p class="mb-0 mt-1 text-[14px] leading-[1.43] text-[#6a6a6a]">
+              Qty {{ item.quantity }} · {{ item.priceInr | currency:'INR':'symbol':'1.0-0' }}
+            </p>
+          </div>
+        </div>
+      </div> -->
+      <div *ngIf="order.items.length" class="mt-4 flex flex-col gap-4 border-t border-[#ebebeb] pt-4">
+        <div *ngFor="let item of order.items" class="flex items-start gap-3">
+          <img *ngIf="item.imageUrl" [src]="item.imageUrl" [alt]="item.title"
+            class="h-16 w-16 shrink-0 rounded-[14px] bg-[#f7f7f7] object-cover" />
+          <div class="min-w-0 flex-1">
+            <p class="m-0 break-words text-[16px] font-semibold leading-[1.25]">{{ item.title }}</p>
+            <p class="mb-0 mt-1 text-[14px] leading-[1.43] text-[#6a6a6a]">
+              Qty {{ item.quantity }} · {{ item.priceInr | currency:'INR':'symbol':'1.0-0' }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" (click)="toggleExpanded(order.id)" [attr.aria-expanded]="isExpanded(order.id)"
+        class="bg-[#E11A45] text-white mt-4 h-12 cursor-pointer rounded-[8px]  px-6 text-[16px] font-medium active:bg-[#e00b41]">
+        {{ isExpanded(order.id) ? 'Hide receipt' : 'View receipt' }}
+      </button>
+
+      <dl *ngIf="isExpanded(order.id)"
+        class="mt-4 grid grid-cols-1 gap-4 border-t border-[#ebebeb] pt-4 sm:grid-cols-2">
+        <div>
+          <dt class="text-[12px] font-bold leading-[1.33] text-[#6a6a6a]">Payment ID</dt>
+          <dd class="m-0 mt-1 break-all text-[14px] leading-[1.43]">{{ order.razorpayPaymentId || '—' }}</dd>
+        </div>
+        <div>
+          <dt class="text-[12px] font-bold leading-[1.33] text-[#6a6a6a]">Razorpay Order ID</dt>
+          <dd class="m-0 mt-1 break-all text-[14px] leading-[1.43]">{{ order.razorpayOrderId || '—' }}</dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="text-[12px] font-bold leading-[1.33] text-[#6a6a6a]">Delivery address</dt>
+          <dd class="m-0 mt-1 text-[14px] leading-[1.43] text-[#3f3f3f]">
+            {{ order.customerName }} · {{ order.customerMobile }}<br />{{ order.shippingAddress }}
+          </dd>
+        </div>
+      </dl>
+    </article>
+  </div>
+</section>

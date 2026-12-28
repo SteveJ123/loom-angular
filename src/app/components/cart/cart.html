@@ -116,3 +116,16 @@
   </aside> 
 
 </div>
+@if (processingPayment() || verifyingPayment()) {
+  <div
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/85 backdrop-blur-xs"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-[#E11A45]"></div>
+    <p class="mt-3 text-sm font-medium text-gray-900">
+      {{ verifyingPayment() ? 'Confirming your payment...' : 'Opening Razorpay...' }}
+    </p>
+    <p class="mt-1 text-xs text-gray-500">Please do not close or refresh this page.</p>
+  </div>
+}

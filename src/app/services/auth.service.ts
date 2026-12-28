@@ -67,6 +67,12 @@ export class AuthService {
     this.sync();
   }
 
+  updateUser(user: any): void {
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+    this.currentUser.set(user);
+    this.session.next({ token: this.getToken(), user }); // refreshes the nav
+  }
+
   private async post(url: string, body: any): Promise<any> {
     const res = await firstValueFrom(this.http.post<any>(`${this.baseUrl}${url}`, body));
     console.log('auth response', res);
