@@ -6,6 +6,7 @@ import { environment } from '../../../../environments/environment'; // adjust pa
 
 import { AdminNotificationsService } from '../../../services/admin-notifications.service';
 import { AdminPurchases } from '../admin-purchases/admin-purchases';
+import { AdminService } from '../../../services/admin.service';
 
 @Component({
   imports: [RouterOutlet, RouterLink, RouterLinkActive, AdminPurchases],
@@ -19,6 +20,7 @@ export class Adminlayout implements OnInit, OnDestroy {
   private readonly http = inject(HttpClient);
 
   readonly notifier = inject(AdminNotificationsService);
+  private readonly adminService = inject(AdminService);
   readonly adminLabel = signal<string>('Store Manager');
   readonly orders = signal<any[]>([]);
   readonly purchasesModalOpen = signal<boolean>(false);
@@ -82,8 +84,7 @@ export class Adminlayout implements OnInit, OnDestroy {
   logout(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.notifier.disconnectStream();
-      localStorage.removeItem('token');
-      localStorage.removeItem('adminEmail');
+      this.adminService.logout();
     }
 
     void this.router.navigate(['/adminlogin']);
