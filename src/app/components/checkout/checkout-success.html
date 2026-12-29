@@ -15,13 +15,16 @@
         </div>
 
         <p class="mt-4 text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">
-          CR Fashion Club · {{ data.paymentGateway }}
+          CR Fashion Club · {{ data.paymentGateway || 'Razorpay' }}
+          @if (data.status) {
+            · {{ data.status | uppercase }}
+          }
         </p>
         <h1 class="mt-1 text-[24px] font-bold leading-[1.3] text-[#222222] sm:text-[28px]">
           Payment successful
         </h1>
         <p class="mx-auto mt-2 max-w-xl text-[15px] leading-[1.5] text-[#3f3f3f]">
-          Your order is confirmed and product stock quantities have been updated. You will receive an email confirmation shortly.
+          Your order is confirmed. You will receive an email confirmation shortly.
         </p>
       </div>
 
@@ -34,8 +37,8 @@
           </div>
           <div class="rounded-[14px] border border-[#ebebeb] bg-[#f7f7f7] p-4">
             <dt class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">Payment ID</dt>
-            <dd class="mt-1 truncate font-mono text-[14px] font-semibold text-[#222222]" [title]="data.paymentId">
-              {{ data.paymentId }}
+            <dd class="mt-1 truncate font-mono text-[14px] font-semibold text-[#222222]" [title]="data.paymentId || '—'">
+              {{ data.paymentId || '—' }}
             </dd>
           </div>
           <div class="rounded-[14px] border border-[#ebebeb] bg-[#f7f7f7] p-4">
@@ -54,7 +57,7 @@
             </div>
 
             <div class="divide-y divide-[#ebebeb] rounded-[14px] border border-[#dddddd] bg-[#ffffff]">
-              @for (item of data.items; track item.productId) {
+              @for (item of data.items; track item.productId + '-' + $index) {
                 <div class="flex items-center justify-between gap-4 p-4">
                   <div class="flex min-w-0 items-center gap-3.5">
                     @if (item.imageUrl) {
@@ -92,7 +95,7 @@
             Continue Shopping
           </a>
           <a
-            routerLink="/bag"
+            routerLink="/cart"
             class="inline-flex min-h-[48px] items-center justify-center rounded-[8px] border border-[#222222] bg-[#ffffff] px-5 py-3 text-[16px] font-medium text-[#222222] transition hover:bg-[#f7f7f7]"
           >
             View Bag

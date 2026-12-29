@@ -1,6 +1,6 @@
 import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { BehaviorSubject, firstValueFrom } from 'rxjs';
+import { BehaviorSubject, firstValueFrom, Observable } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 import { isPlatformBrowser } from '@angular/common';
@@ -29,7 +29,7 @@ export class AdminService {
   readonly unreadCount = signal<number>(0);
   readonly latestPurchaseAlert = signal<any | null>(null);
   readonly connected = signal<boolean>(false);
-  
+
 
   private headers(adminToken?: string): HttpHeaders {
     let h = new HttpHeaders({ 'Content-Type': 'application/json' });
@@ -47,7 +47,7 @@ export class AdminService {
     // );
   }
 
-   private readonly platformId = inject(PLATFORM_ID);
+  private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
   private readonly sessionSubject = new BehaviorSubject<any>(
@@ -64,7 +64,7 @@ export class AdminService {
 
   // ...keep your existing signals & methods...
   // private readonly ADMIN_TOKEN_KEY = 'token';
-  
+
 
   private readInitialSession(): any {
     if (!this.isBrowser) {
@@ -74,7 +74,7 @@ export class AdminService {
     const validToken = token && token !== 'null' && token !== 'undefined' ? token : '';
     // const email = localStorage.getItem(ADMIN_EMAIL_KEY) || '';
     return {
-      isLoggedIn: Boolean(validToken),      
+      isLoggedIn: Boolean(validToken),
       token: validToken,
     };
   }
@@ -119,7 +119,7 @@ export class AdminService {
     this.setSession({ isLoggedIn: false, email: '', token: '' });
   }
 
-   getAdminTokenAlert(): string {
+  getAdminTokenAlert(): string {
     return this.sessionSubject.value.token || (this.isBrowser ? localStorage.getItem(ADMIN_TOKEN_KEY) || '' : '');
   }
 
@@ -137,7 +137,7 @@ export class AdminService {
   //   );
   // }
 
-   async bootstrapOrLogin(
+  async bootstrapOrLogin(
     endpoint: '/api/admin/bootstrap' | '/api/admin/login',
     email: string,
     password: string
@@ -247,7 +247,7 @@ export class AdminService {
     );
   }
 
-   private getAdminToken(): string {
+  private getAdminToken(): string {
     return localStorage.getItem('token') || '';
   }
 
@@ -268,7 +268,7 @@ export class AdminService {
   // 2. Subscribe to real-time `purchase_completed` SSE events
   connectStream(): void {
     this.disconnectStream();
-    const token = this.getAdminToken();    
+    const token = this.getAdminToken();
     if (!token) return;
 
     const controller = new AbortController();
@@ -363,18 +363,43 @@ export class AdminService {
   }
 
   logout(): void {
-  this.disconnectStream();
+    this.disconnectStream();
 
-  if (this.isBrowser) {
-    localStorage.removeItem(ADMIN_TOKEN_KEY);
-    // localStorage.removeItem(ADMIN_EMAIL_KEY);
+    if (this.isBrowser) {
+      localStorage.removeItem(ADMIN_TOKEN_KEY);
+      // localStorage.removeItem(ADMIN_EMAIL_KEY);
+    }
+
+    this.notifications.set([]);
+    this.unreadCount.set(0);
+    this.latestPurchaseAlert.set(null);
+
+    this.setSession({ isLoggedIn: false, email: '', token: '' });
   }
 
-  this.notifications.set([]);
-  this.unreadCount.set(0);
-  this.latestPurchaseAlert.set(null);
+  // In AdminService
+  readonly alertSoundTrigger = signal<{ seq: number; alert: any } | null>(null);
+  private alertSeq = 0;
 
-  this.setSession({ isLoggedIn: false, email: '', token: '' });
+  private pushPurchaseAlert(payload: any): void {
+    this.latestPurchaseAlert.set(payload);
+    this.notifications.update((list) => [payload, ...list.slice(0, 99)]);
+    this.unreadCount.update((c) => c + 1);
+    this.alertSoundTrigger.set({ seq: ++this.alertSeq, alert: payload });
+  }
+
+  private authHeaders(): HttpHeaders {
+  const token =
+    localStorage.getItem('token')    
+  return new HttpHeaders(token ? { 'X-Admin-Token': token } : {});
 }
+
+  refundOrder(orderId: number, payload: any): Observable<any> {
+    return this.http.post<any>(
+      `${this.baseUrl}/api/admin/orders/${orderId}/refund`,
+      payload,
+      { headers: this.authHeaders() }
+    );
+  }
 
 }
