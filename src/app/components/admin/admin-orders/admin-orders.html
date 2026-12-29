@@ -99,18 +99,15 @@
           </p>
 
           @if (order.refunded_inr > 0) {
-            <p class="mt-0.5 text-[12px] font-medium text-[#c13515]">
-              Refunded: {{ order.refunded_inr | currency:'INR':'symbol':'1.0-0' }}
-            </p>
+          <p class="mt-0.5 text-[12px] font-medium text-[#c13515]">
+            Refunded: {{ order.refunded_inr | currency:'INR':'symbol':'1.0-0' }}
+          </p>
           }
           @if (order.payment_status === 'paid' || order.payment_status === 'partially_refunded') {
-            <button
-              type="button"
-            (click)="openRefundModal(order)"
-              class="mt-2 h-[36px] cursor-pointer rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3 text-[13px] font-medium text-[#222222] transition hover:border-[#222222] hover:bg-[#f7f7f7]"
-            >
-              Refund
-            </button>
+          <button type="button" (click)="openRefundModal(order)"
+            class="mt-2 h-[36px] cursor-pointer rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3 text-[13px] font-medium text-[#222222] transition hover:border-[#222222] hover:bg-[#f7f7f7]">
+            Refund
+          </button>
           }
         </div>
       </div>
@@ -120,15 +117,46 @@
         <table class="min-w-full border-collapse text-left text-[13px]">
           <thead class="bg-[#f7f7f7] text-[12px] font-bold uppercase tracking-[0.04em] text-[#6a6a6a]">
             <tr>
+              <th class="px-4 py-2.5">Image</th>
               <th class="px-4 py-2.5">Item</th>
               <th class="px-3 py-2.5 text-right">Price</th>
               <th class="px-3 py-2.5 text-center">Qty</th>
               <th class="px-4 py-2.5 text-right">Subtotal</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#ebebeb] bg-[#ffffff]">
+          <!-- <tbody class="divide-y divide-[#ebebeb] bg-[#ffffff]">
             @for (item of order.items; track item.productId + '-' + item.title) {
             <tr>
+              <td class="px-4 py-3 font-medium text-[#222222]">                
+                <img [src]="item.imageUrl" [alt]="item.title" class="h-[48px] w-[48px] object-contain" />
+              </td>
+              <td class="px-4 py-3 font-medium text-[#222222]">{{ item.title }}</td>
+              <td class="px-3 py-3 text-right text-[#3f3f3f]">
+                {{ item.priceInr | currency:'INR':'symbol':'1.0-0' }}
+              </td>
+              <td class="px-3 py-3 text-center text-[#3f3f3f]">{{ item.quantity }}</td>
+              <td class="px-4 py-3 text-right font-semibold text-[#222222]">
+                {{ (item.lineTotalInr ?? item.priceInr * item.quantity) | currency:'INR':'symbol':'1.0-0' }}
+              </td>
+            </tr>
+            }
+          </tbody> -->
+          <tbody class="divide-y divide-[#ebebeb] bg-[#ffffff]">
+            @for (item of order.items; track item.productId + '-' + item.title) {
+            @let itemImg = item.imageUrl || item.image_url || item.product?.imageUrl || '';
+            <tr>
+              <td class="px-4 py-3 font-medium text-[#222222]">
+                <button type="button" (click)="openImagePreview(item, order)" [disabled]="!itemImg"
+                  [attr.aria-label]="'View full image of ' + item.title"
+                  class="group relative flex h-[48px] w-[48px] cursor-pointer items-center justify-center overflow-hidden rounded-[8px] border border-[#ebebeb] bg-[#f7f7f7] transition hover:border-[#222222] disabled:cursor-default disabled:opacity-60">
+                  @if (itemImg) {
+                  <img [src]="itemImg" [alt]="item.title" referrerPolicy="no-referrer"
+                    class="h-full w-full object-contain" />
+                  } @else {
+                  <span class="text-[10px] font-medium text-[#6a6a6a]">No img</span>
+                  }
+                </button>
+              </td>
               <td class="px-4 py-3 font-medium text-[#222222]">{{ item.title }}</td>
               <td class="px-3 py-3 text-right text-[#3f3f3f]">
                 {{ item.priceInr | currency:'INR':'symbol':'1.0-0' }}
@@ -140,6 +168,7 @@
             </tr>
             }
           </tbody>
+
         </table>
       </div>
 
@@ -201,45 +230,32 @@
   }
 </div>
 @if (refundOrderTarget(); as order) {
-<div
-  class="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4 sm:p-6"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="refund-modal-title"
-  (click)="onBackdropClick($event)"
->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4 sm:p-6" role="dialog"
+  aria-modal="true" aria-labelledby="refund-modal-title" (click)="onBackdropClick($event)">
   <div
     class="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[14px] border border-[#dddddd] bg-[#ffffff] text-[#222222] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]"
-    (click)="$event.stopPropagation()"
-  >
+    (click)="$event.stopPropagation()">
     <!-- Header -->
     <div class="flex items-start justify-between gap-4 border-b border-[#ebebeb] px-6 py-5">
       <div>
         <p class="text-[12px] font-bold uppercase tracking-[0.04em] leading-[1.33] text-[#6a6a6a]">
           Razorpay Refund &amp; Stock Restock
         </p>
-        <h3
-          id="refund-modal-title"
-          class="mt-1 text-[22px] font-medium leading-[1.18] tracking-[-0.44px] text-[#222222]"
-        >
+        <h3 id="refund-modal-title"
+          class="mt-1 text-[22px] font-medium leading-[1.18] tracking-[-0.44px] text-[#222222]">
           Refund Order #{{ order.id }}
         </h3>
         <p class="mt-1 text-[13px] leading-[1.23] text-[#6a6a6a]">
           {{ order.customer_name }}
           @if (order.razorpay_payment_id) {
-            <span class="mx-1.5 text-[#c1c1c1]">·</span>
-            <span>{{ order.razorpay_payment_id }}</span>
+          <span class="mx-1.5 text-[#c1c1c1]">·</span>
+          <span>{{ order.razorpay_payment_id }}</span>
           }
         </p>
       </div>
 
-      <button
-        type="button"
-        (click)="cancel.emit()"
-        [disabled]="submitting"
-        aria-label="Close refund modal"
-        class="inline-flex h-[32px] w-[32px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f2f2f2] text-[14px] font-medium text-[#222222] transition hover:bg-[#ebebeb] disabled:cursor-not-allowed disabled:text-[#929292]"
-      >
+      <button type="button" (click)="cancel.emit()" [disabled]="submitting" aria-label="Close refund modal"
+        class="inline-flex h-[32px] w-[32px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f2f2f2] text-[14px] font-medium text-[#222222] transition hover:bg-[#ebebeb] disabled:cursor-not-allowed disabled:text-[#929292]">
         ✕
       </button>
     </div>
@@ -272,31 +288,21 @@
 
       <!-- Mode Toggle Pills -->
       <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Refund type">
-        <button
-          type="button"
-          (click)="setMode('full')"
-          [disabled]="submitting"
-          class="h-[40px] cursor-pointer rounded-full px-4 text-[14px] font-medium leading-[1.29] transition"
-          [class]="
+        <button type="button" (click)="setMode('full')" [disabled]="submitting"
+          class="h-[40px] cursor-pointer rounded-full px-4 text-[14px] font-medium leading-[1.29] transition" [class]="
             mode() === 'full'
               ? 'border border-[#222222] bg-[#222222] text-[#ffffff]'
               : 'border border-[#dddddd] bg-[#ffffff] text-[#222222] hover:border-[#222222]'
-          "
-        >
+          ">
           Full remaining refund
         </button>
 
-        <button
-          type="button"
-          (click)="setMode('partial')"
-          [disabled]="submitting"
-          class="h-[40px] cursor-pointer rounded-full px-4 text-[14px] font-medium leading-[1.29] transition"
-          [class]="
+        <button type="button" (click)="setMode('partial')" [disabled]="submitting"
+          class="h-[40px] cursor-pointer rounded-full px-4 text-[14px] font-medium leading-[1.29] transition" [class]="
             mode() === 'partial'
               ? 'border border-[#222222] bg-[#222222] text-[#ffffff]'
               : 'border border-[#dddddd] bg-[#ffffff] text-[#222222] hover:border-[#222222]'
-          "
-        >
+          ">
           Partial item refund
         </button>
       </div>
@@ -314,38 +320,32 @@
           </thead>
           <tbody class="divide-y divide-[#ebebeb] bg-[#ffffff]">
             @for (item of order.items || []; track item.id ?? (item.productId + '-' + item.title)) {
-              @let remainingQty = getRemainingQty(item);
-              <tr>
-                <td class="px-4 py-3 font-medium text-[#222222]">
-                  {{ item.title }}
-                  @if ((item.refunded_quantity || 0) > 0) {
-                    <span class="ml-1.5 text-[11px] font-normal text-[#6a6a6a]">
-                      ({{ item.refunded_quantity }} refunded)
-                    </span>
-                  }
-                </td>
-                <td class="px-3 py-3 text-right text-[#3f3f3f]">
-                  {{ item.priceInr | currency:'INR':'symbol':'1.0-0' }}
-                </td>
-                <td class="px-3 py-3 text-center text-[#3f3f3f]">
-                  {{ remainingQty }}
-                </td>
-                <td class="px-4 py-3 text-right">
-                  @if (mode() === 'full') {
-                    <span class="font-semibold text-[#222222]">{{ remainingQty }}</span>
-                  } @else {
-                    <input
-                      type="number"
-                      min="0"
-                      [max]="remainingQty"
-                      [disabled]="submitting || remainingQty === 0"
-                      [value]="getSelectedQty(item)"
-                      (input)="onQtyChange(item, $event)"
-                      class="h-[40px] w-20 rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-2.5 text-right text-[14px] text-[#222222] focus:border-[2px] focus:border-[#222222] focus:outline-none disabled:bg-[#f7f7f7] disabled:text-[#929292]"
-                    />
-                  }
-                </td>
-              </tr>
+            @let remainingQty = getRemainingQty(item);
+            <tr>
+              <td class="px-4 py-3 font-medium text-[#222222]">
+                {{ item.title }}
+                @if ((item.refunded_quantity || 0) > 0) {
+                <span class="ml-1.5 text-[11px] font-normal text-[#6a6a6a]">
+                  ({{ item.refunded_quantity }} refunded)
+                </span>
+                }
+              </td>
+              <td class="px-3 py-3 text-right text-[#3f3f3f]">
+                {{ item.priceInr | currency:'INR':'symbol':'1.0-0' }}
+              </td>
+              <td class="px-3 py-3 text-center text-[#3f3f3f]">
+                {{ remainingQty }}
+              </td>
+              <td class="px-4 py-3 text-right">
+                @if (mode() === 'full') {
+                <span class="font-semibold text-[#222222]">{{ remainingQty }}</span>
+                } @else {
+                <input type="number" min="0" [max]="remainingQty" [disabled]="submitting || remainingQty === 0"
+                  [value]="getSelectedQty(item)" (input)="onQtyChange(item, $event)"
+                  class="h-[40px] w-20 rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-2.5 text-right text-[14px] text-[#222222] focus:border-[2px] focus:border-[#222222] focus:outline-none disabled:bg-[#f7f7f7] disabled:text-[#929292]" />
+                }
+              </td>
+            </tr>
             }
           </tbody>
         </table>
@@ -353,59 +353,118 @@
 
       <!-- Reason Input (`text-input` style) -->
       <div>
-        <label
-          for="refund-reason"
-          class="mb-1.5 block text-[14px] font-medium leading-[1.29] text-[#6a6a6a]"
-        >
+        <label for="refund-reason" class="mb-1.5 block text-[14px] font-medium leading-[1.29] text-[#6a6a6a]">
           Refund reason (optional)
         </label>
-        <input
-          id="refund-reason"
-          type="text"
-          maxlength="255"
-          [disabled]="submitting"
-          [value]="reason()"
-          (input)="reason.set($any($event.target).value)"
-          placeholder="Customer cancelled, damaged item, wrong size..."
-          class="h-[56px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[16px] text-[#222222] placeholder:text-[#929292] focus:border-[2px] focus:border-[#222222] focus:outline-none disabled:bg-[#f7f7f7]"
-        />
+        <input id="refund-reason" type="text" maxlength="255" [disabled]="submitting" [value]="reason()"
+          (input)="reason.set($any($event.target).value)" placeholder="Customer cancelled, damaged item, wrong size..."
+          class="h-[56px] w-full rounded-[8px] border border-[#dddddd] bg-[#ffffff] px-3.5 text-[16px] text-[#222222] placeholder:text-[#929292] focus:border-[2px] focus:border-[#222222] focus:outline-none disabled:bg-[#f7f7f7]" />
       </div>
 
       <!-- Error Banner -->
       @if (error) {
-        <div
-          role="alert"
-          class="rounded-[8px] border border-[#c13515]/30 bg-[#f7f7f7] px-4 py-3 text-[14px] font-medium text-[#c13515] hover:text-[#b32505]"
-        >
-          {{ error }}
-        </div>
+      <div role="alert"
+        class="rounded-[8px] border border-[#c13515]/30 bg-[#f7f7f7] px-4 py-3 text-[14px] font-medium text-[#c13515] hover:text-[#b32505]">
+        {{ error }}
+      </div>
       }
     </div>
 
     <!-- Footer (`button-secondary` + `button-primary`) -->
-    <div class="flex flex-col-reverse gap-3 border-t border-[#ebebeb] bg-[#ffffff] px-6 py-4 sm:flex-row sm:items-center sm:justify-end">
-      <button
-        type="button"
-        (click)="cancel.emit()"
-        [disabled]="submitting"
-        class="h-[48px] cursor-pointer rounded-[8px] border border-[#222222] bg-[#ffffff] px-5 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:border-[#c1c1c1] disabled:text-[#929292]"
-      >
+    <div
+      class="flex flex-col-reverse gap-3 border-t border-[#ebebeb] bg-[#ffffff] px-6 py-4 sm:flex-row sm:items-center sm:justify-end">
+      <button type="button" (click)="cancel.emit()" [disabled]="submitting"
+        class="h-[48px] cursor-pointer rounded-[8px] border border-[#222222] bg-[#ffffff] px-5 text-[14px] font-medium text-[#222222] transition hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:border-[#c1c1c1] disabled:text-[#929292]">
         Cancel
       </button>
 
-      <button
-        type="button"
-        (click)="submit()"
-        [disabled]="submitting || estimatedRefundInr() <= 0"
-        class="h-[48px] cursor-pointer rounded-[8px] bg-[#ff385c] px-6 text-[14px] font-medium text-[#ffffff] transition hover:bg-[#e00b41] active:bg-[#e00b41] disabled:cursor-not-allowed disabled:bg-[#ffd1da]"
-      >
+      <button type="button" (click)="submit()" [disabled]="submitting || estimatedRefundInr() <= 0"
+        class="h-[48px] cursor-pointer rounded-[8px] bg-[#ff385c] px-6 text-[14px] font-medium text-[#ffffff] transition hover:bg-[#e00b41] active:bg-[#e00b41] disabled:cursor-not-allowed disabled:bg-[#ffd1da]">
         @if (submitting) {
-          Processing refund...
+        Processing refund...
         } @else {
-          Confirm Refund ({{ estimatedRefundInr() | currency:'INR':'symbol':'1.0-0' }})
+        Confirm Refund ({{ estimatedRefundInr() | currency:'INR':'symbol':'1.0-0' }})
         }
       </button>
     </div>
   </div>
 </div>
+}
+
+@if (previewImage(); as preview) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/50 p-4 font-['Airbnb_Cereal_VF',Circular,-apple-system,system-ui,Roboto,'Helvetica_Neue',sans-serif] sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="order-image-preview-title"
+    (click)="closeImagePreview()"
+  >
+    <div
+      class="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-[14px] border border-[#dddddd] bg-[#ffffff] text-[#222222] shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.04)_0_2px_6px_0,rgba(0,0,0,0.1)_0_4px_8px_0]"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="flex items-start justify-between gap-4 border-b border-[#ebebeb] bg-[#ffffff] px-6 py-5">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full border border-[#dddddd] bg-[#ffffff] px-2.5 py-0.5 text-[11px] font-semibold leading-[1.18] text-[#222222]">
+              Order #{{ preview.orderId }}
+            </span>
+            <span class="text-[12px] font-bold uppercase tracking-[0.04em] leading-[1.33] text-[#6a6a6a]">
+              Qty {{ preview.quantity }}
+            </span>
+          </div>
+
+          <h3
+            id="order-image-preview-title"
+            class="mt-2 truncate text-[22px] font-medium leading-[1.18] tracking-[-0.44px] text-[#222222]"
+          >
+            {{ preview.title }}
+          </h3>
+
+          <p class="mt-1 text-[14px] font-normal leading-[1.43] text-[#3f3f3f]">
+            <span class="font-semibold text-[#222222]">
+              {{ preview.priceInr | currency:'INR':'symbol':'1.0-0' }}
+            </span>
+            <span class="text-[#6a6a6a]"> each</span>
+            @if (preview.category) {
+              <span class="mx-1.5 text-[#c1c1c1]">·</span>
+              <span class="text-[#6a6a6a]">{{ preview.category }}</span>
+            }
+          </p>
+        </div>
+
+        <button
+          type="button"
+          (click)="closeImagePreview()"
+          aria-label="Close image preview"
+          class="inline-flex h-[32px] w-[32px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f2f2f2] text-[14px] font-medium leading-[1.29] text-[#222222] focus:border-[2px] focus:border-[#222222] focus:outline-none"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="flex flex-1 items-center justify-center overflow-auto bg-[#f7f7f7] p-6">
+        <img
+          [src]="preview.imageUrl"
+          [alt]="preview.title"
+          referrerPolicy="no-referrer"
+          class="max-h-[70vh] w-auto max-w-full rounded-[14px] border border-[#ebebeb] bg-[#ffffff] object-contain"
+        />
+      </div>
+
+      <div class="flex items-center justify-between gap-4 border-t border-[#ebebeb] bg-[#ffffff] px-6 py-4">
+        <p class="text-[13px] font-normal leading-[1.23] text-[#6a6a6a]">
+          Click outside or press Esc to close
+        </p>
+
+        <button
+          type="button"
+          (click)="closeImagePreview()"
+          class="inline-flex h-[48px] cursor-pointer items-center justify-center rounded-[8px] border border-[#222222] bg-[#ffffff] px-6 text-[16px] font-medium leading-[1.25] text-[#222222] focus:border-[2px] focus:border-[#222222] focus:outline-none"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
 }

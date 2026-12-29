@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, HostListener, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -366,4 +366,39 @@ submit(): void {
 private getItemKey(item: any): string {
   return String(item.id ?? item.orderItemId ?? `${item.productId}-${item.title}`);
 }
+
+protected readonly previewImage = signal<{
+  orderId: number | string;
+  title: string;
+  imageUrl: string;
+  priceInr: number;
+  quantity: number;
+  category?: string | null;
+} | null>(null);
+
+protected openImagePreview(item: any, order: any): void {
+  const imageUrl = item?.imageUrl || item?.image_url || item?.product?.imageUrl || '';
+  if (!imageUrl) return;
+
+  this.previewImage.set({
+    orderId: order?.id ?? '',
+    title: item?.title ?? 'Ordered item',
+    imageUrl,
+    priceInr: Number(item?.priceInr ?? 0),
+    quantity: Number(item?.quantity ?? 1),
+    category: item?.category ?? item?.product?.category ?? null,
+  });
+}
+
+protected closeImagePreview(): void {
+  this.previewImage.set(null);
+}
+
+@HostListener('document:keydown.escape')
+protected onEscapeKey(): void {
+  if (this.previewImage()) {
+    this.closeImagePreview();
+  }
+}
+
 }
