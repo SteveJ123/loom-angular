@@ -26,7 +26,7 @@ export class Adminlayout implements OnInit, OnDestroy {
   readonly purchasesModalOpen = signal<boolean>(false);
 
   private lastPrependedOrderId: number | null = null;
-
+protected readonly sidebarCollapsed = signal(false);
   constructor() {
     effect(() => {
       const incoming = this.notifier.latestOrder();
@@ -104,5 +104,9 @@ export class Adminlayout implements OnInit, OnDestroy {
           // keep existing list if refresh fails
         },
       });
+      
+  }
+   protected toggleSidebar(): void {
+    this.sidebarCollapsed.update((collapsed) => !collapsed);
   }
 }

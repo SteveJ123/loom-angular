@@ -31,18 +31,34 @@ export class AdminService {
   readonly connected = signal<boolean>(false);
 
 
-  private headers(adminToken?: string): HttpHeaders {
-    let h = new HttpHeaders({ 'Content-Type': 'application/json' });
-    if (adminToken) {
-      h = h.set('X-Admin-Token', adminToken);
-    }
-    return h;
+  // private headers(adminToken?: string): HttpHeaders {
+  //   let h = new HttpHeaders({ 'Content-Type': 'application/json' });
+  //   if (adminToken) {
+  //     h = h.set('X-Admin-Token', adminToken);
+  //   }
+  //   return h;
+  // }
+
+  private getAdminHeaders(): HttpHeaders {
+  const token =
+    localStorage.getItem('token') ||
+    sessionStorage.getItem('admin_token') ||
+    '';
+
+  let headers = new HttpHeaders();
+  if (token) {
+    headers = headers
+      .set('X-Admin-Token', token)
+      .set('Authorization', `Bearer ${token}`);
   }
+  return headers;
+}
+  
 
   async getStatus(adminToken?: string): Promise<any> {
     // return firstValueFrom(
     //   this.http.get<AdminStatusResponse>(`${this.baseUrl}/api/admin/status`, {
-    //     headers: this.headers(adminToken),
+    //     headers: this.getAdminHeaders(),
     //   })
     // );
   }
@@ -132,7 +148,7 @@ export class AdminService {
   //     this.http.post<{ token: string; adminEmail?: string }>(
   //       `${this.baseUrl}${endpoint}`,
   //       { email: email.trim(), password },
-  //       { headers: this.headers() }
+  //       { headers: this.getAdminHeaders() }
   //     )
   //   );
   // }
@@ -146,7 +162,7 @@ export class AdminService {
       this.http.post<{ token: string; adminEmail?: string }>(
         `${this.baseUrl}${endpoint}`,
         { email: email.trim(), password },
-        { headers: this.headers() }
+        { headers: this.getAdminHeaders() }
       )
     );
 
@@ -162,7 +178,7 @@ export class AdminService {
   async getDashboard(adminToken: string): Promise<any> {
     return firstValueFrom(
       this.http.get<any>(`${this.baseUrl}/api/admin/dashboard`, {
-        headers: this.headers(adminToken),
+        headers: this.getAdminHeaders(),
       })
     );
   }
@@ -187,8 +203,8 @@ export class AdminService {
 
     return firstValueFrom(
       editingId
-        ? this.http.put<{ product: any }>(url, payload, { headers: this.headers(adminToken) })
-        : this.http.post<{ product: any }>(url, payload, { headers: this.headers(adminToken) })
+        ? this.http.put<{ product: any }>(url, payload, { headers: this.getAdminHeaders() })
+        : this.http.post<{ product: any }>(url, payload, { headers: this.getAdminHeaders() })
     );
   }
 
@@ -199,7 +215,7 @@ export class AdminService {
   ): Promise<void> {
     await firstValueFrom(
       this.http.put(`${this.baseUrl}/api/admin/products/${productId}`, patch, {
-        headers: this.headers(adminToken),
+        headers: this.getAdminHeaders(),
       })
     );
   }
@@ -207,7 +223,7 @@ export class AdminService {
   async deleteProduct(adminToken: string, productId: number): Promise<{ archived?: boolean }> {
     return firstValueFrom(
       this.http.delete<{ archived?: boolean }>(`${this.baseUrl}/api/admin/products/${productId}`, {
-        headers: this.headers(adminToken),
+        headers: this.getAdminHeaders(),
       })
     );
   }
@@ -221,7 +237,7 @@ export class AdminService {
       this.http.patch<{ order: { status: string } }>(
         `${this.baseUrl}/api/admin/orders/${orderId}`,
         { status },
-        { headers: this.headers(adminToken) }
+        { headers: this.getAdminHeaders() }
       )
     );
   }
@@ -231,7 +247,7 @@ export class AdminService {
       this.http.patch(
         `${this.baseUrl}/api/admin/notifications/${id}/read`,
         {},
-        { headers: this.headers(adminToken) }
+        { headers: this.getAdminHeaders() }
       )
     );
   }
@@ -242,7 +258,7 @@ export class AdminService {
   ): Promise<void> {
     await firstValueFrom(
       this.http.put(`${this.baseUrl}/api/admin/settings`, payload, {
-        headers: this.headers(adminToken),
+        headers: this.getAdminHeaders(),
       })
     );
   }
@@ -254,7 +270,7 @@ export class AdminService {
   // 1. Hydrate persisted notifications from DB on dashboard load
   loadFromDashboard(): void {
     this.http
-      .get<any>(`${this.baseUrl}/api/admin/dashboard`, { headers: this.headers() })
+      .get<any>(`${this.baseUrl}/api/admin/dashboard`, { headers: this.getAdminHeaders() })
       .subscribe({
         next: (res) => {
           const rows: any[] = Array.isArray(res?.notifications) ? res.notifications : [];
@@ -331,7 +347,7 @@ export class AdminService {
   // 3. Mark all notifications read in MySQL
   markAllRead(): void {
     this.http
-      .patch(`${this.baseUrl}/api/admin/notifications/read-all`, {}, { headers: this.headers() })
+      .patch(`${this.baseUrl}/api/admin/notifications/read-all`, {}, { headers: this.getAdminHeaders() })
       .subscribe({
         next: () => {
           this.notifications.update((list) => list.map((n) => ({ ...n, is_read: 1 })));
@@ -401,5 +417,59 @@ export class AdminService {
       { headers: this.authHeaders() }
     );
   }
+
+  markAsRead(id: number): void {
+  const prevNotifications = this.notifications();
+  const prevUnread = this.unreadCount();
+
+  // Optimistic UI update so badge & row state respond immediately
+  this.notifications.set(
+    prevNotifications.map((n) => (n.id === id ? { ...n, is_read: 1 } : n))
+  );
+  if (prevNotifications.some((n) => n.id === id && !n.is_read)) {
+    this.unreadCount.set(Math.max(0, prevUnread - 1));
+  }
+
+  this.http
+    .patch<{ success: boolean; id: number; is_read: number; unreadCount?: number }>(
+      `${this.baseUrl}/admin/notifications/${id}/read`,
+      {},
+      { headers: this.authHeaders() } // replace with your actual auth header method
+    )
+    .subscribe({
+      next: (res) => {
+        if (typeof res.unreadCount === 'number') {
+          this.unreadCount.set(res.unreadCount);
+        }
+      },
+      error: () => {
+        // Revert if the server update failed
+        this.notifications.set(prevNotifications);
+        this.unreadCount.set(prevUnread);
+      },
+    });
+}
+
+loadNotifications(adminToken = this.getAdminToken()): void {
+  if (!adminToken) return;
+
+  this.http
+    .get<{ notifications?: any[] }>(`${this.baseUrl}/admin/dashboard`, {
+      headers: this.getAdminHeaders(),
+    })
+    .subscribe({
+      next: (res) => {
+        const list = (res.notifications ?? []).map((n) => ({
+          ...n,
+          is_read: Number(n.is_read) === 1 ? 1 : 0,
+        }));
+        this.notifications.set(list);
+        this.unreadCount.set(list.filter((n) => !n.is_read).length);
+      },
+      error: () => {
+        // Keep current state if transient network error; check 401 if token expired
+      },
+    });
+}
 
 }

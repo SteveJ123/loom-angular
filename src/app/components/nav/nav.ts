@@ -278,6 +278,12 @@ export class Nav {
           this.notify.disconnectStream();
         }
       });
+
+      const session = this.adminSession();
+  if (session.isLoggedIn && session.token) {
+    this.notify.loadNotifications(session.token);
+    this.notify.connectStream(); // reconnect SSE if you use one
+  }
   }
 
   ngOnInit(): void {
@@ -555,6 +561,13 @@ testAlertSound(): void {
     message: 'Test order alert',
     order: { items: [], customer_mobile: '9999999999' },
   });
+}
+
+onNotificationClick(item: { id: number; is_read?: boolean | number; order_id?: number }) {
+  if (!item.is_read) {
+    this.notify.markAsRead(item.id);
+  }
+  this.openOrderFromNotification(item);
 }
 
 }
